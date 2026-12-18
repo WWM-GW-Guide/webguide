@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="build_site.py（由 chapters/ 自动生成，请勿直接修改）">
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+{{OG}}
+<meta name="theme-color" content="#9c2f24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%239c2f24'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif'%3E百%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css?v={{STAMP}}">
+</head>
+<body data-page="{{PAGE}}" data-cid="{{CID}}" data-stamp="{{STAMP}}">
+<header id="topbar">
+  <button class="btn" id="menuBtn" aria-label="打开目录">☰ 目录</button>
+  <a class="t" href="index.html">{{SITE_TITLE}}</a>
+  <button class="btn" id="searchBtn" aria-label="搜索">🔍</button>
+</header>
+<div id="scrim"></div>
+<aside id="side">
+  <div class="head">
+    <div class="brand"><a href="index.html">{{SITE_TITLE}}</a><small>{{VERSION}} · 更新于 {{DATE}}</small></div>
+    <input id="q" type="search" placeholder="搜索全文，如：大鹅、护城、奶妈" autocomplete="off">
+    <div class="lvbar" title="只显示勾选层级的小节（没有颜色标记的小节总是显示）">
+      <label><input type="checkbox" data-lv="g" checked><span class="dot g"></span>新手</label>
+      <label><input type="checkbox" data-lv="y" checked><span class="dot y"></span>进阶</label>
+      <label><input type="checkbox" data-lv="r" checked><span class="dot r"></span>指挥</label>
+    </div>
+  </div>
+  <nav id="toc">{{TOC}}</nav>
+  <div id="results"></div>
+</aside>
+<main><div class="wrap">
+{{CONTENT}}
+<footer class="foot">{{SITE_TITLE}} · {{VERSION}} · 更新于 {{DATE}} · 时间、数值以游戏内为准</footer>
+</div></main>
+<button id="totop" aria-label="回到顶部">↑</button>
+<div id="viewer" class="fit"><div class="bar"><button id="vZoom">原图大小</button><button id="vClose">关闭 ✕</button></div><img alt=""><div class="tip">点图片切换适应屏幕 / 原图大小，按 Esc 关闭</div></div>
+<script src="assets/app.js?v={{STAMP}}"></script>
+</body>
+</html>
