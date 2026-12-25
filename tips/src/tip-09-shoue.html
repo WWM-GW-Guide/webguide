@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- 一图流：怎么守鹅。对面家在上，我们家在下，所以广场跟「怎么打鹅」上下颠倒：三个入口在上，大殿和发财树在下。
+     广场照战场地图描的，地图裁图 1 像素 = 这里 1.7 像素。
+     依据：basics#defense（把人堵在门外打）、advanced#hold（陌刀站鹅旁、先杀鹅两侧的）、rules#home（广场里有增益）。
+     还没问过的：一二三队各守哪个门、别追出门。小队搭配照「怎么守塔」：近战 1、远程 3、奶妈 1。 -->
+<meta charset="utf-8"><link rel="stylesheet" href="tip.css"><body></body><script src="tip.js"></script>
+<script>
+const S=1.7,Y0=430,GX=540,GY=736,K=.7;
+// 地图裁图坐标 → 画面坐标（跟「怎么打鹅」比转了 180 度）
+const p=(x,y)=>[540-(y-505)*S,Y0+(x-305)*S];
+const poly=(pts,o)=>`<path d="M${pts.map(a=>p(...a).join(' ')).join('L')}Z" ${o}/>`;
+const go=(a,b,r0=40,r1=44)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0]),C=Math.cos(t),N=Math.sin(t),x1=a[0]+C*r0,y1=a[1]+N*r0,x2=b[0]-C*r1,y2=b[1]-N*r1;
+ return `<path d="M${x1} ${y1}L${x2-C*22} ${y2-N*22}" stroke="#fff" stroke-width="19"/><path d="M${x1} ${y1}L${x2-C*22} ${y2-N*22}" stroke="${BLUE}" stroke-width="11"/><path transform="translate(${x2} ${y2}) rotate(${t*180/Math.PI})" d="M0 0L-32 -20V20Z" fill="${BLUE}" stroke="#fff" stroke-width="7" paint-order="stroke"/>`};
+const shot=(a,b,r0,r1)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0]),C=Math.cos(t),N=Math.sin(t),x1=a[0]+C*r0,y1=a[1]+N*r0,x2=b[0]-C*r1,y2=b[1]-N*r1;
+ return `<path d="M${x1} ${y1}L${x2-C*14} ${y2-N*14}" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2-C*14} ${y2-N*14}" stroke="${BLUE}" stroke-width="8" stroke-dasharray="12 17" stroke-linecap="round"/><path transform="translate(${x2} ${y2}) rotate(${t*180/Math.PI})" d="M0 0L-26 -16V16Z" fill="${BLUE}" stroke="#fff" stroke-width="6" paint-order="stroke"/>`};
+const mk=(q,l,c=BLUE,k=K)=>man(q[0],q[1],c,l,k);
+
+layer('路和房子');
+const road='#fffdf8',edge='#c9b792';
+const path=(d,w)=>`<path d="${d}" fill="none" stroke="${edge}" stroke-width="${w+14}"/><path d="${d}" fill="none" stroke="${road}" stroke-width="${w}"/>`;
+const L1=p(357,758),R1=p(357,252);
+h+=path(`M${L1}L${L1[0]-240} ${L1[1]-165}M${R1}L${R1[0]+240} ${R1[1]-165}`,84)+path('M540 160V460',150);
+layer('广场');
+h+=poly([[305,295],[305,690],[412,785],[435,765],[735,765],[735,695],[690,695],[690,315],[735,315],[735,240],[435,240],[410,225]],`fill="#dfe9f4" stroke="#55637a" stroke-width="20" stroke-linejoin="round"`);
+layer('大殿和门');
+const roof=(x,y,w,hh,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}" rx="6" fill="#7b8a9d" stroke="#55637a" stroke-width="5"/><path d="M${-w/2+12} 0H${w/2-12}" stroke="#55637a" stroke-width="6" stroke-linecap="round"/></g>`;
+h+=roof(540,1152,646,134);
+h+=roof(540,Y0-16,220,44)+roof(L1[0]-2,L1[1]-8,196,56,-56)+roof(R1[0]+2,R1[1]-8,196,56,56);
+marks([250,960],[850,950]);
+layer('三个队的位置');
+// 圆心、半径
+const Z=[[232,642,122],[540,552,106],[848,642,122]];
+for(const [x,y,r] of Z) h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#a9c7e8" fill-opacity=".7" stroke="${BLUE}" stroke-width="5"/>`;
+layer('鹅和树');
+h+=img('tree_blue',540,1086,116,116)+`<circle cx="${GX}" cy="${GY}" r="54" fill="${RED}" fill-opacity=".16" stroke="${RED}" stroke-width="6" stroke-dasharray="16 11"/>`+img('goose_blue',GX,GY-2,84,84);
+layer('箭头');
+const A1=[284,592],A2=[540,500],A3=[796,592],L=[428,776],R=[652,776];
+const RL=[306,680],RR=[774,680];
+h+=shot(A1,[84,432],40,0)+shot(A2,[540,352],46,0)+shot(A3,[996,432],40,0)+shot(RL,L,38,38)+shot(RR,R,38,38);
+layer('人');
+// 我们：每队近战 1、远程 3、奶妈 1；二队的近战是陌刀，守在鹅旁边
+h+=mk(A1,'远')+mk([168,590],'近')+mk([160,672],'远')+mk([232,700],'奶')+mk(RL,'远');
+h+=mk(A2,'远')+mk([474,560],'远')+mk([606,560],'远')+mk([540,612],'奶');
+h+=mk(A3,'远')+mk([912,590],'近')+mk([920,672],'远')+mk([848,700],'奶')+mk(RR,'远');
+h+=mk([540,846],'陌');
+// 对面：左右各 5 个人，各漏进来一个
+for(const q of [[60,330,'近'],[126,352,'近'],[42,256,'远'],[108,272,'奶']]) h+=mk(q,q[2],RED,.62)+mk([1080-q[0],q[1]],q[2],RED,.62);
+for(const q of [[500,318,'近'],[580,318,'近'],[470,238,'远'],[540,226,'奶'],[610,238,'远']]) h+=mk(q,q[2],RED,.62);
+h+=mk(L,'敌',RED)+mk(R,'敌',RED);
+layer('文字');
+const bl=fill('#174a80'),rd=fill(RED);
+h+=pill(232,790,'一队',BLUE,36,18)+pill(690,520,'二队',BLUE,36,18)+pill(848,790,'三队',BLUE,36,18);
+h+=T(540,922,'陌刀守在鹅旁边',36,`${mid} ${bl} ${halo}`)+T(540,966,'鹅放红圈，马上大吸',36,`${mid} ${bl} ${halo}`);
+layer('两边的家');
+h+=T(306,344,'对面家',54,`${mid} ${rd} ${halo}`)+big(306,240,-90,RED,.8);
+h+=T(320,1176,'我们家',56,`${mid} ${fill(BLUE)} ${halo}`);
+frame('怎么守鹅','站在广场里，把人堵在门外打','防守队看','漏进来的，先打鹅两侧的，再打鹅下面的。','广场里有增益，门外没有，别追出门','自家在左在右，都这样看');
+draw();
+</script>
