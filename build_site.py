@@ -1,17 +1,19 @@
-"""把 chapters/ 下的各章生成多页网站（GitHub Pages 用）。
+"""把 chapters/ 下的各页生成网站（GitHub Pages 用）。
 
 用法（在仓库根目录）：python build_site.py
-输出：_site/ 目录（首页 index.html、每章一页 ch0.html … ch10.html、appendix.html、图片、样式和搜索索引）。
+输出：_site/ 目录（首页 index.html、每页一个 html、图片、样式和搜索索引）。
 推送到 main 分支后，GitHub Actions 会自动运行本脚本并发布，平时不需要在本地运行。
 
-规则（和原来的单文件版一致）：
-- 章节文件是唯一的编辑源：改内容请改 chapters/*.md。_site/ 是生成的，不要提交、不要手改。
-- 按文件名排序（00 导读 … 10 设置，99 附录）；文件名开头的数字决定网址：00 → ch0.html，99 → appendix.html。
-- 去掉每章末尾的「## 待补充（编写组用，发布前删除）」一节。
-- 「🖼️ 【附图：名称】」一行换成图片（名称 → 文件的对照表见 IMAGES；新增配图时把图片放进 images/ 并在这里加一行）。
-  连续几张配图合成一组可切换的标签页（例如战场地图「自家在左 / 自家在右」）。
-- 正文里的「第X章」自动变成跳转链接；标题前的 🟢🟡🔴 决定该小节的「新手 / 进阶 / 指挥」层级筛选。
-- 装了 Pillow（pip install pillow）时，配图会另存一份较小的 WebP 用于网页显示，点开大图时看原图；没有 Pillow 就直接用原图。
+规则：
+- 改内容请改 chapters/*.md。_site/ 是生成的，不要提交、不要手改。
+- 文件名「序号-网址名-标题.md」：序号决定先后，网址名决定网址（03-basics-基本打法.md → basics.html）。
+  下划线开头的文件（如 _待办.md）不会发布。每页属于哪一组见 GROUPS。
+- 标题后面的 {#名字} 是固定锚点，网址就是 basics.html#名字。发到 Discord 的链接靠它，标题可以改，名字不要改。
+  {#名字 fold} 的小节默认折叠。
+- 站内链接写 [文字](网址名#锚点)，例如 [拆塔](advanced#tower)。指向不存在的小节时，脚本会报错。
+- 「🖼️ 【附图：名称】」一行换成图片（名称 → 文件的对照表见 IMAGES）。连续几张配图合成一组可切换的标签页。
+- 旧网址（ch0.html … appendix.html）会自动跳到新位置，对照表见 REDIRECTS。
+- 装了 Pillow（pip install pillow）时，配图会另存一份较小的 WebP 用于网页显示，点开大图时看原图。
 - 环境变量 SITE_URL：网站地址，用于 Discord 链接预览图；GitHub Actions 里自动填写。
 """
 import os, re, sys, html, json, shutil, datetime, subprocess
@@ -23,8 +25,8 @@ SITE_SRC = os.path.join(HERE, "site")
 OUT = os.path.join(HERE, "_site")
 
 TITLE = "燕云十六声 · 百业战指南"
-VERSION = "v1.0"
-DESCRIPTION = "燕云十六声（国际服 Where Winds Meet）百业战指南：地图与目标、流程、分工、流派配装、指挥、游戏设置。新手到指挥都能用。"
+VERSION = "v2.0"
+DESCRIPTION = "燕云十六声（国际服 Where Winds Meet）百业战指南：规则和地图、战前准备、基本打法、进阶打法、各流派怎么打、指挥。"
 IMG_MAX_W = 1600      # 网页里显示的 WebP 最大宽度（像素）；点开大图时用原图
 IMG_QUALITY = 80
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
@@ -39,52 +41,83 @@ IMAGES = {  # 配图名称 → 相对 images/ 的路径
     "防守站位": "tactics/gvg-tactic-4-defense.jpg",
     "野区与首领": "tactics/gvg-tactic-5-jungle.jpg",
     "清人组合（3-2-1）": "tactics/gvg-tactic-6-wipe.jpg",
+    "看懂屏幕": "screenshots/hud-guide.jpg",
     "百业战性能设置": "screenshots/settings-gvg-performance.jpg",
     "画面设置（止戈场景）": "screenshots/settings-graphics-zhige.jpg",
 }
-CN_NUM = {"零": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
-INTERNAL = re.compile(r"^## 待补充（编写组用，发布前删除）")
-EMOJI = re.compile(r"^[\U0001F000-\U0001FAFF☀-➿️\s]+")
+GROUPS = [  # 目录分组：组名 → 网址名
+    ("上场前", ["rules", "prep"]),
+    ("打法", ["basics", "advanced", "classes"]),
+    ("查阅", ["command", "glossary"]),
+]
+ENTRIES = [  # 首页的大按钮：文字、说明、链接
+    ("第一次打", "看这一页就能上场", "basics"),
+    ("今晚要开打", "照着清单准备", "prep#checklist"),
+    ("查我的流派", "带什么、怎么打", "classes"),
+    ("今晚我指挥", "技能、逗币、喊人", "command"),
+]
+REDIRECTS = {  # 旧网址 → 新位置；键 "" 是整页，其他是旧锚点里的小节序号
+    "ch0": {"": "index"},
+    "ch1": {"": "rules", 1: "rules#win", 2: "rules#schedule", 3: "rules#schedule", 4: "rules#schedule", 5: "rules#time",
+            6: "rules#win", 7: "basics", 8: "prep#affix"},
+    "ch2": {"": "rules", 1: "rules#map", 2: "rules#map", 3: "rules#tower", 4: "rules#goose", 5: "rules#tree", 6: "rules#home",
+            7: "rules#boss", 8: "rules#boss", 9: "rules#outpost", 10: "rules#halftime", 11: "rules#coin", 12: "rules#time"},
+    "ch3": {"": "basics", 1: "prep#five", 2: "basics#move", 3: "basics#attack", 4: "advanced#goose", 5: "advanced#hucheng",
+            6: "advanced#halftime", 7: "advanced#carry", 8: "advanced#hold", 9: "rules#revive", 10: "advanced#tricks", 11: "rules#boss"},
+    "ch4": {"": "advanced", 1: "basics#survive", 2: "advanced#counter", 3: "advanced#fudi", 4: "advanced#combo", 5: "basics#teams"},
+    "ch5": {"": "classes", 2: "classes#find", 3: "classes#wuming", 4: "classes#modao", 5: "classes#jiujian", 6: "classes#naima",
+            7: "classes#shuangjian", 8: "classes#shuangdao", 9: "classes#qiansi", 10: "classes#chenchen", 11: "classes#other"},
+    "ch6": {"": "prep#arts", 4: "advanced#arts", 5: "classes", 6: "advanced#arts"},
+    "ch7": {"": "prep#affix", 4: "prep#buff", 5: "classes"},
+    "ch8": {"": "command", 2: "command#check", 4: "command#skills", 5: "command#heal", 6: "command#calls", 7: "command#lineup",
+            8: "command#halftime", 9: "command#voice"},
+    "ch9": {"": "index"},
+    "ch10": {"": "prep#settings"},
+    "appendix": {"": "glossary", 2: "basics#see", 3: "index"},
+}
+PAGE_FILE = re.compile(r"^(\d\d)-([a-z]+)-(.+)\.md$")
+HEAD_ID = re.compile(r"\s*\{#([a-z][a-z0-9-]*)(\s+fold)?\}\s*$")
 FIG = re.compile(r"^🖼️\s*【附图：(.+?)】\s*$")
-LEVELS = {"🟢": "g", "🟡": "y", "🔴": "r"}
 LIST = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+(.*)$")
-CH_REF = re.compile(r"第(十[一二三四五六七八九]?|[零一二三四五六七八九])章")
 
 
-def cn_num(s):
-    if len(s) == 2:
-        return 10 + CN_NUM[s[1]]
-    return CN_NUM[s]
-
-
-def chapter_id(fn):
-    n = fn.split("-", 1)[0]
-    return "appendix" if n == "99" else f"ch{int(n)}"
-
-
-def strip_internal(lines):
-    out, skip = [], False
-    for l in lines:
-        if INTERNAL.match(l):
-            skip = True; continue
-        if skip and (l.startswith("## ") or l.startswith("# ")):
-            skip = False
-        if not skip:
-            out.append(l)
-    while out and out[-1].strip() in ("", "---"):  # 去掉章尾多余的分隔线
-        out.pop()
-    return out
+def page_href(ref):
+    """站内链接 basics#tower → basics.html#tower。"""
+    page, _, anchor = ref.partition("#")
+    return f"{page}.html" + (f"#{anchor}" if anchor else "")
 
 
 def load_chapters():
-    files = sorted(f for f in os.listdir(CH_DIR) if re.match(r"\d\d-.*\.md$", f))
-    chs = [(chapter_id(f), f, strip_internal(open(os.path.join(CH_DIR, f), encoding="utf-8").read().splitlines()))
+    files = sorted(f for f in os.listdir(CH_DIR) if PAGE_FILE.match(f))
+    chs = [(PAGE_FILE.match(f).group(2), f, open(os.path.join(CH_DIR, f), encoding="utf-8").read().splitlines())
            for f in files]
+    grouped = [cid for _, cids in GROUPS for cid in cids]
+    if sorted(grouped) != sorted(c[0] for c in chs):
+        sys.exit("chapters/ 里的页面和 build_site.py 的 GROUPS 对不上：" + "、".join(sorted(set(grouped) ^ {c[0] for c in chs})))
+    chs.sort(key=lambda c: grouped.index(c[0]))
     missing = [f"{fn}: {m.group(1)}" for _, fn, ls in chs for l in ls
                if (m := FIG.match(l)) and m.group(1) not in IMAGES]
     if missing:
         sys.exit("未知配图名称（请在 build_site.py 的 IMAGES 里补上）：\n" + "\n".join(missing))
+    check_links(chs)
     return chs
+
+
+def check_links(chs):
+    """检查站内链接、首页按钮和旧网址跳转指向的小节都存在，锚点不重名。"""
+    known, bad = {"index"}, []
+    for cid, fn, ls in chs:
+        known.add(cid)
+        for l in ls:
+            if re.match(r"#{2,3} ", l) and (m := HEAD_ID.search(l)):
+                if f"{cid}#{m.group(1)}" in known: bad.append(f"{fn}: 锚点重名 {m.group(1)}")
+                known.add(f"{cid}#{m.group(1)}")
+            elif l.startswith("## "):
+                bad.append(f"{fn}: 小节缺少固定锚点 {{#名字}}：{l}")
+    refs = [(fn, r) for _, fn, ls in chs for l in ls for r in re.findall(r"\]\(([^)\s]+)\)", l) if not re.match(r"https?:", r)]
+    refs += [("ENTRIES", e[2]) for e in ENTRIES] + [("REDIRECTS", r) for m in REDIRECTS.values() for r in m.values()]
+    bad += [f"{where}: 链接指向不存在的小节 {r}" for where, r in refs if r not in known]
+    if bad: sys.exit("\n".join(bad))
 
 
 # ---------------------------------------------------------------- 图片
@@ -129,30 +162,25 @@ def figure_html(names, imgs):
 
 
 # ---------------------------------------------------------------- Markdown → HTML
-def inline(s, ids, link=True):
+def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![*\w])\*(?=\S)(.+?)(?<=\S)\*(?!\*)", r"<em>\1</em>", s)
-    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{html.escape(m.group(2))}">{m.group(1)}</a>', s)
-    if link:
-        def rep(m):
-            cid = f"ch{cn_num(m.group(1))}"
-            return f'<a href="{cid}.html">{m.group(0)}</a>' if cid in ids else m.group(0)
-        s = CH_REF.sub(rep, s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{html.escape(m.group(2) if "://" in m.group(2) else page_href(m.group(2)))}">{m.group(1)}</a>', s)
     return s
 
 
-def render_blocks(lines, ids):
+def render_blocks(lines):
     """Discord 风格 Markdown 的块级转换：换行即换行；支持列表（可嵌套）、引用、分隔线、粗体等。"""
     out, para, stack = [], [], []  # stack: [(indent, tag)]
 
     def flush_para():
         if not para: return
         if len(para) == 1 and re.fullmatch(r"\*\*[^*]+\*\*[：:]?", para[0].strip()):
-            out.append(f'<p class="label">{inline(para[0].strip(), ids)}</p>')
+            out.append(f'<p class="label">{inline(para[0].strip())}</p>')
         else:
-            out.append("<p>" + "<br>".join(inline(p.strip(), ids) for p in para) + "</p>")
+            out.append("<p>" + "<br>".join(inline(p.strip()) for p in para) + "</p>")
         para.clear()
 
     def close_lists(indent=-1):
@@ -173,7 +201,7 @@ def render_blocks(lines, ids):
             q = []
             while i < len(lines) and lines[i].lstrip().startswith(">"):
                 q.append(re.sub(r"^\s*>\s?", "", lines[i])); i += 1
-            out.append("<blockquote>" + render_blocks(q, ids) + "</blockquote>")
+            out.append("<blockquote>" + render_blocks(q) + "</blockquote>")
             continue
         m = LIST.match(l)
         if m:
@@ -194,10 +222,10 @@ def render_blocks(lines, ids):
             t = re.match(r"\[( |x|X)\]\s+(.*)", text)
             if t:
                 text = ("☑ " if t.group(1).lower() == "x" else "☐ ") + t.group(2); cls = ' class="task"'
-            out.append(f"<li{cls}>{inline(text, ids)}")
+            out.append(f"<li{cls}>{inline(text)}")
             i += 1; continue
         if stack and l.startswith(" "):        # 列表项的续行
-            out.append("<br>" + inline(l.strip(), ids)); i += 1; continue
+            out.append("<br>" + inline(l.strip())); i += 1; continue
         close_lists()
         para.append(l); i += 1
     flush_para(); close_lists()
@@ -229,19 +257,20 @@ def to_text(fragment):
     return re.sub(r"\s+", " ", html.unescape(t)).strip()
 
 
-def build_chapter(cid, lines, ids, imgs):
+def build_chapter(cid, lines, imgs):
     """返回 (正文 HTML, 本章小节目录项, 搜索索引条目)。"""
     page = f"{cid}.html"
     parts, buf, toc_items, index = [], [], [], []
     sec = sub = 0
-    intro_open = open_l2 = open_l3 = False
+    intro_open = False
+    closers = []    # 还没关闭的小节：[(级别, 结束标签)]
     ch_title = next((l[2:].strip() for l in lines if l.startswith("# ")), cid)
     cur = None      # 当前搜索条目
     l2_title = ""
 
     def flush():
         if buf:
-            h = render_blocks(buf, ids)
+            h = render_blocks(buf)
             parts.append(h)
             if cur is not None: cur["h"].append(h)
             buf.clear()
@@ -251,45 +280,52 @@ def build_chapter(cid, lines, ids, imgs):
         index.append(e)
         return e
 
+    def close(level):
+        while closers and closers[-1][0] >= level:
+            parts.append(closers.pop()[1])
+
     for l in preprocess(lines, imgs):
         if l.startswith("# "):
             flush()
-            parts.append(f'<h1 id="{cid}">{inline(l[2:].strip(), ids, False)}<a class="anchor" href="#{cid}">#</a></h1><div class="intro">')
+            parts.append(f'<h1 id="{cid}">{inline(l[2:].strip())}</h1><div class="intro">')
             intro_open = True
             cur = new_entry(cid, ch_title)
             continue
         if l.startswith("## ") or l.startswith("### "):
             flush()
-            lvl3 = l.startswith("### ")
-            text = l[4:].strip() if lvl3 else l[3:].strip()
-            lv = LEVELS.get(text[:1])
-            attr = f' data-lv="{lv}"' if lv else ""
-            plain = EMOJI.sub("", text).strip()
-            if intro_open: parts.append("</div>"); intro_open = False
-            if open_l3: parts.append("</section>"); open_l3 = False
-            if lvl3:
-                sub += 1; hid = f"{cid}-{sec}-{sub}"
-                parts.append(f'<section class="sec l3"{attr}><h3 id="{hid}">{inline(text, ids, False)}<a class="anchor" href="#{hid}">#</a></h3>')
-                open_l3 = True
-                cur = new_entry(hid, f"{l2_title} › {plain}" if l2_title else plain)
+            if intro_open: parts.append("</div>\x01"); intro_open = False
+            level = 3 if l.startswith("### ") else 2
+            text = l[level + 1:].strip()
+            m = HEAD_ID.search(text)
+            text = HEAD_ID.sub("", text)
+            close(level)
+            if level == 2:
+                sec += 1; sub = 0
+                hid = m.group(1)
+                l2_title = text
+                toc_items.append((f"{page}#{hid}", text))
             else:
-                if open_l2: parts.append("</section>")
-                sec += 1; sub = 0; hid = f"{cid}-{sec}"
-                parts.append(f'<section class="sec l2"{attr}><h2 id="{hid}">{inline(text, ids, False)}<a class="anchor" href="#{hid}">#</a></h2>')
-                open_l2 = True
-                l2_title = plain
-                cur = new_entry(hid, plain)
-                toc_items.append(f'<li{attr}><a href="{page}#{hid}"><span class="dot {lv or "n"}"></span>{html.escape(plain)}</a></li>')
+                sub += 1
+                hid = m.group(1) if m else f"{toc_items[-1][0].split('#')[1]}-{sub}"
+            head = f'<h{level} id="{hid}">{inline(text)}<a class="anchor" href="#{hid}" title="复制这一节的链接">🔗</a></h{level}>'
+            if m and m.group(2):
+                parts.append(f'<section class="sec l{level}"><details><summary>{head}</summary>')
+                closers.append((level, "</details></section>"))
+            else:
+                parts.append(f'<section class="sec l{level}">{head}')
+                closers.append((level, "</section>"))
+            cur = new_entry(hid, text if level == 2 else f"{l2_title} › {text}")
             continue
         buf.append(l)
     flush()
-    if intro_open: parts.append("</div>")
-    if open_l3: parts.append("</section>")
-    if open_l2: parts.append("</section>")
+    if intro_open: parts.append("</div>\x01")
+    close(2)
     for e in index:
         e["x"] = to_text("\n".join(e.pop("h")))
     index = [e for e in index if e["x"] or e["u"] != f"{page}#{cid}"]  # 去掉没有导语的章首条目
-    return "\n".join(parts), toc_items, index
+    jump = '<nav class="jump" aria-label="本页内容">' + "".join(
+        f'<a href="#{u.split("#")[1]}">{html.escape(t)}</a>' for u, t in toc_items) + "</nav>"
+    return "\n".join(parts).replace("\x01", jump, 1), toc_items, index
 
 
 # ---------------------------------------------------------------- 页面
@@ -322,23 +358,26 @@ def main():
     stamp = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
     chs = load_chapters()
     imgs = prepare_images()
-    ids = {c[0] for c in chs}
     titles = {cid: next((l[2:].strip() for l in ls if l.startswith("# ")), fn) for cid, fn, ls in chs}
     order = [c[0] for c in chs]
 
     built, index = {}, []
     for cid, fn, lines in chs:
-        body, items, idx = build_chapter(cid, lines, ids, imgs)
+        body, items, idx = build_chapter(cid, lines, imgs)
         built[cid] = (body, items)
         index += idx
 
     def toc_html(current):
-        lis = []
-        for cid in order:
-            cls = "ch open" if cid == current else "ch"
-            cur = ' aria-current="page"' if cid == current else ""
-            lis.append(f'<li class="{cls}"><a href="{cid}.html"{cur}>{html.escape(titles[cid])}</a><ol>{"".join(built[cid][1])}</ol></li>')
-        return "<ol>" + "".join(lis) + "</ol>"
+        out = []
+        for name, cids in GROUPS:
+            lis = []
+            for cid in cids:
+                cls = "ch open" if cid == current else "ch"
+                cur = ' aria-current="page"' if cid == current else ""
+                subs = "".join(f'<li><a href="{u}">{html.escape(t)}</a></li>' for u, t in built[cid][1])
+                lis.append(f'<li class="{cls}"><a href="{cid}.html"{cur}>{html.escape(titles[cid])}</a><ol>{subs}</ol></li>')
+            out.append(f'<p class="grp">{name}</p><ol>{"".join(lis)}</ol>')
+        return "".join(out)
 
     tpl = open(os.path.join(SITE_SRC, "page.html"), encoding="utf-8").read()
 
@@ -361,34 +400,38 @@ def main():
         if n + 1 < len(order):
             nav += f'<a class="nx" href="{order[n+1]}.html">{html.escape(titles[order[n+1]])} →</a>'
         nav += "</nav>"
-        secs = [re.sub(r"<[^>]+>", "", i) for i in items][:6]
-        desc = f"{titles[cid]}：" + "、".join(html.unescape(s) for s in secs) if secs else DESCRIPTION
+        desc = f"{titles[cid]}：" + "、".join(t for _, t in items[:6]) if items else DESCRIPTION
         write_page(f"{cid}.html", f"{titles[cid]} | {TITLE}", desc,
                    f'<article class="chapter">\n{body}\n{nav}</article>', cid)
 
     # 首页
-    cards = []
-    for cid in order:
-        secs = [html.unescape(re.sub(r"<[^>]+>", "", i)) for i in built[cid][1]]
-        brief = " · ".join(secs[:4]) + (" …" if len(secs) > 4 else "")
-        cards.append(f'<a class="card" href="{cid}.html"><b>{html.escape(titles[cid])}</b><span>{html.escape(brief)}</span></a>')
+    entries = "".join(f'<a class="entry" href="{page_href(ref)}"><b>{t}</b><span>{d}</span></a>' for t, d, ref in ENTRIES)
+    groups = ""
+    for name, cids in GROUPS:
+        cards = "".join(f'<a class="card" href="{cid}.html"><b>{html.escape(titles[cid])}</b>'
+                        f'<span>{html.escape(" · ".join(t for _, t in built[cid][1][:5]))}</span></a>' for cid in cids)
+        groups += f'<h2 class="cards-h">{name}</h2>\n<div class="cards">{cards}</div>\n'
     home = f"""<div class="cover" id="top">
   <h1>{TITLE}</h1>
-  <div class="meta">{VERSION} · 更新于 {today} · 国际服（Where Winds Meet）简体中文客户端</div>
-  <ul>
-    <li>时间、数值以游戏内为准；标 ⚠️ 的内容待游戏内核实。</li>
-    <li>左边（手机点左上角「☰ 目录」）是目录，最上面的搜索框可以搜全文；勾选「新手 / 进阶 / 指挥」只看对应层级的小节。</li>
-    <li>点图片可以看大图；地图和示意图都可以放大看细节。</li>
-  </ul>
-  <a class="start" href="{order[0]}.html">第一次来？先读「{html.escape(titles[order[0]])}」→</a>
+  <p>拆塔，打鹅，把对面的树搬回家。你现在要找什么？</p>
+  <div class="entries">{entries}</div>
 </div>
-<h2 class="cards-h">全部章节</h2>
-<div class="cards">{"".join(cards)}</div>"""
+{groups}<p class="home-note">国际服简体中文客户端。时间和数值以游戏内为准，标 ⚠️ 的还没在游戏里确认。写错了，在频道里说一声。</p>"""
     write_page("index.html", TITLE, DESCRIPTION, home)
 
     # 404
     write_page("404.html", f"页面不存在 | {TITLE}", DESCRIPTION,
                '<div class="cover"><h1>页面不存在</h1><p>链接可能已经变了。<a href="index.html">回到首页</a>，或者用左边的搜索框找一找。</p></div>')
+
+    # 旧网址跳转：ch3.html#ch3-7 → advanced.html#carry
+    for old, m in REDIRECTS.items():
+        table = json.dumps({str(k): page_href(v) for k, v in m.items()}, ensure_ascii=False)
+        first = page_href(m[""])
+        open(os.path.join(OUT, f"{old}.html"), "w", encoding="utf-8").write(
+            f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>{TITLE}</title><meta name="robots" content="noindex">'
+            f'<script>var m={table},k=(location.hash.match(/-(\\d+)/)||[])[1];location.replace(m[k]||m[""])</script>'
+            f'<noscript><meta http-equiv="refresh" content="0;url={first}"></noscript></head>'
+            f'<body><a href="{first}">这一页搬家了，点这里</a></body></html>')
 
     # 样式、脚本、搜索索引
     for f in ("style.css", "app.js"):
@@ -397,7 +440,7 @@ def main():
         f.write("window.GUIDE_INDEX=" + json.dumps(index, ensure_ascii=False, separators=(",", ":")) + ";\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
 
-    print(f"wrote {OUT}: {len(order)} 章 + 首页，{len(index)} 条搜索索引，{len(imgs)} 张配图")
+    print(f"wrote {OUT}: {len(order)} 页 + 首页，{len(index)} 条搜索索引，{len(imgs)} 张配图")
 
 
 if __name__ == "__main__":
