@@ -25,7 +25,7 @@ layer('控制圈');
 h+=`<circle cx="${CX}" cy="${CY}" r="${15*M}" fill="#cfe6d2" stroke="${GREEN}" stroke-width="9"/>`;
 layer('危险区');
 h+=`<defs><pattern id="hz" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="30" fill="#f6c9c1"/><rect width="15" height="30" fill="#dc6a5c"/></pattern></defs><circle cx="${CX}" cy="${CY}" r="122" fill="url(#hz)" stroke="${RED}" stroke-width="7"/>`;
-marks([176,1150],[800,1140]);
+marks([206,1128],[800,1140]);
 layer('塔');
 h+=tower(CX,CY+60,.25,BLUE);
 layer('箭头');
