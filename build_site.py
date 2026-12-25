@@ -28,11 +28,11 @@ DESCRIPTION = "燕云十六声（国际服 Where Winds Meet）百业战指南：
 IMG_MAX_W = 1600      # 网页里显示的 WebP 最大宽度（像素）；点开大图时用原图
 IMG_QUALITY = 80
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
-OG_IMAGE = "images/maps/gvg-map-original-light-marked.jpg"
+OG_IMAGE = "images/maps/gvg-map-marked.jpg"
 
 IMAGES = {  # 配图名称 → 相对 images/ 的路径
-    "战场地图 · 自家在左": "maps/gvg-map-original-light-marked.jpg",
-    "战场地图 · 自家在右": "maps/gvg-map-original-light-marked-mirror.jpg",
+    "战场地图 · 自家在左": "maps/gvg-map-marked.jpg",
+    "战场地图 · 自家在右": "maps/gvg-map-marked-mirror.jpg",
     "拆塔分路与站位": "tactics/gvg-tactic-1-towers.jpg",
     "打鹅站位": "tactics/gvg-tactic-2-goose.jpg",
     "搬树路线与护树阵型": "tactics/gvg-tactic-3-tree.jpg",
