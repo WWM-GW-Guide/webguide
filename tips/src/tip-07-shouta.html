@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- 一图流：怎么守塔。和「拆塔站哪」一套画法：我们家在下，对面家在上，1 米 = 24 像素。塔是自家的，正面朝对面。
+     数字以 chapters/01-rules（#tower）为准，打法对应 03-basics（#defense）、04-advanced（#hold）。 -->
+<meta charset="utf-8"><link rel="stylesheet" href="tip.css"><body></body><script src="tip.js"></script>
+<script>
+const CX=540,CY=690,M=24,L=128,R=952,LRED='#e9b3a8';
+const P=(deg,m)=>[CX+Math.sin(deg*Math.PI/180)*m*M,CY-Math.cos(deg*Math.PI/180)*m*M];   // 0° = 塔的正面（上），顺时针
+const arc=(a,b,r,sw=1)=>`${P(a,r)} A${r*M} ${r*M} 0 ${Math.abs(b-a)>180?1:0} ${sw} ${P(b,r)}`;
+const ring=(r0,r1,c,o=1)=>`<path fill-rule="evenodd" fill="${c}" fill-opacity="${o}" stroke="#fff" stroke-width="6" d="M${arc(0,179.9,r1)}A${r1*M} ${r1*M} 0 0 1 ${P(0,r1)}ZM${arc(0,179.9,r0)}A${r0*M} ${r0*M} 0 0 1 ${P(0,r0)}Z"/>`;
+const m=(deg,r,c,l,k)=>man(...P(deg,r),c,l,k);
+const hit=(a,b,c=BLUE)=>{const [x1,y1]=P(...a),[x2,y2]=P(...b),t=Math.atan2(y2-y1,x2-x1),C=Math.cos(t),S=Math.sin(t),e=(d)=>[x2-C*d,y2-S*d];const [sx,sy]=[x1+C*34,y1+S*34],[bx,by]=e(70),[tx,ty]=e(48);
+ return `<path d="M${sx} ${sy}L${bx} ${by}" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M${sx} ${sy}L${bx} ${by}" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path transform="translate(${tx} ${ty}) rotate(${t*180/Math.PI})" d="M0 0L-27 -16V16Z" fill="${c}" stroke="#fff" stroke-width="7" paint-order="stroke"/>`};
+layer('街道和房子');
+for(const [y,hh] of [[150,186],[448,250],[724,190],[940,140]]) h+=house(-50,y,L+34,hh);
+for(const [y,hh] of [[150,186],[448,170],[644,280],[950,290]]) h+=house(R+16,y,L+34,hh);
+h+=`<rect x="${L}" y="170" width="${R-L}" height="1050" fill="#fffdf8"/><path d="M${L} 170V1220M${R} 170V1220" stroke="#c9b792" stroke-width="8"/>`;
+for(let i=1;i<6;i++) h+=`<path d="M${L+i*(R-L)/6} ${i%2?120:180}V1220" stroke="#ebe2cd" stroke-width="5" stroke-dasharray="112 16"/>`;
+layer('距离圈');
+h+=`<circle cx="${CX}" cy="${CY}" r="${14*M}" fill="#fffaf0"/>`+ring(11,14,LRED)+ring(4.6,10,GREEN);
+marks([232,620],[815,1010]);
+layer('塔');
+h+=tower(CX,CY+82,.33,BLUE);
+for(const [d,r] of [[0,180],[-34,146],[34,214]]){const [x,y]=P(d,d?5.9:6.5);h+=`<g transform="translate(${x} ${y}) rotate(${r}) scale(.56)"><path d="M-20 -8H20V44H-12Q-20 30 -20 -8Z" fill="#f7f3ec" stroke="#173f6e" stroke-width="5"/><rect x="6" y="-46" width="12" height="38" rx="5" fill="#173f6e"/></g>`}
+h+=man(CX,CY-96,BLUE,'',.7);
+layer('人');
+// 三个人一起打一个
+h+=`<circle cx="${P(88,13.1)[0]}" cy="${P(88,13.1)[1]}" r="50" fill="#fff" fill-opacity=".55" stroke="${RED}" stroke-width="7"/>`;
+h+=hit([61,7.4],[88,13.1])+hit([90,6.9],[88,13.1])+hit([119,7.4],[88,13.1]);
+h+=m(88,13.1,RED,'拆')+m(61,7.4,BLUE,'',.76)+m(90,6.9,BLUE,'',.76)+m(119,7.4,BLUE,'',.76);
+// 左边：抓奶妈
+h+=hit([-88,7.4],[-68,15.2])+m(-68,15.2,RED,'奶')+m(-88,7.4,BLUE,'',.76);
+h+=m(-122,7.6,BLUE,'',.76)+m(-46,12.5,RED,'拆')+m(42,12.5,RED,'拆')+m(124,12.5,RED,'拆')+m(-119,12.5,RED,'拆');
+layer('文字');
+h+=`<path id="t10" d="M${arc(-80,80,8.35)}" fill="none"/><text font-size="33" ${mid} style="fill:#fff"><textPath href="#t10" startOffset="50%">塔上的人把塔转向敌人</textPath></text>`;
+h+=T(CX,CY+128,'别挤在塔脚下',31,`${mid} ${fill(ORANGE)} ${halo}`);
+h+=pill(CX,CY+202,'我们站 10 米内',GREEN,46)+pill(CX,CY-302,'对面远程 11–14 米',RED,40);
+h+=T(22,384,'打塔的人',36,halo)+T(22,425,'治疗少一半',36,halo);
+h+=T(1060,384,'几个人',36,`${end} ${halo}`)+T(1060,425,'打同一个',36,`${end} ${halo}`);
+layer('两边的家');
+h+=T(CX-76,272,'对面家',62,`${end} ${fill(RED)} ${halo}`)+big(CX,252,-90,RED);
+h+=T(CX-76,1160,'我们家',62,`${end} ${fill(BLUE)} ${halo}`)+big(CX,1138,90,BLUE);
+frame('怎么守塔','贴着塔打，先抓拆塔手和奶妈','防守队看','守住了去帮别的路，塔边留一个人。','站塔边，你受伤少 20%，塔也更硬','自家在左在右，都这样看');
+draw();
+</script>
