@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<!-- 一图流 3：拆塔站哪。1080×1350。数字以 chapters/01-rules（#tower）为准。圈按比例画：1 米 = 24 像素。
+<!-- 一图流 3：拆塔站哪。1080×1410。数字以 chapters/01-rules（#tower）为准。圈按比例画：1 米 = 24 像素。
      街道竖着走：我们家在下，对面家在上，塔的正面朝下。街道和房子只是示意。
      塔前面能站、只是更疼，所以用淡橙色，不画成红色禁区（LiChen 2026-12-25）。 -->
 <meta charset="utf-8">
 <style>
 *{margin:0;box-sizing:border-box}
-body{width:1080px;height:1350px;font-family:"Noto Sans SC";background:#efe5d0}
+body{width:1080px;height:1410px;font-family:"Noto Sans SC";background:#efe5d0}
 svg{display:block}
 text{font-weight:700;fill:#2a2320}
 </style>
-<svg id="s" width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
+<svg id="s" width="1080" height="1410" viewBox="0 0 1080 1410" xmlns="http://www.w3.org/2000/svg">
 <defs>
   <radialGradient id="fire"><stop offset="0" stop-color="#ffb13b"/><stop offset=".6" stop-color="#f58a2a" stop-opacity=".75"/><stop offset="1" stop-color="#f0702a" stop-opacity=".25"/></radialGradient>
   <symbol id="man" viewBox="-40 -44 80 84" overflow="visible"><path d="M-34 38C-34 8 -18 0 0 0S34 8 34 38Z"/><circle cy="-20" r="20"/></symbol>
@@ -67,5 +67,9 @@ h+=`<rect width="1080" height="170" fill="#9c2f24"/>`+T(40,92,'拆塔站哪',80,
 h+=`<rect x="846" y="34" width="194" height="70" rx="35" fill="#ffe9c9"/>`+T(943,84,'进攻队看',40,`${mid} style="fill:#9c2f24"`);
 h+=`<rect y="1218" width="1080" height="132" fill="#2a2320"/>`+T(40,1274,'塔上有敌人，塔才会转。转了就跟着换位置。',44,'style="fill:#fff"')
  +T(40,1326,'看距离：设置里打开「首领距离显示」',32,'style="fill:#e9d9bd"')+T(1040,1326,'自家在左在右，都这样看',28,`${end} style="fill:#e9d9bd"`);
+// 署名条 + 水印（每张一图流都一样）
+h+=`<rect y="1350" width="1080" height="60" fill="#9c2f24"/>`+T(40,1391,'© 雪钰儿',30,'style="fill:#fff"')+T(1040,1391,'北美百业「乱世尘湮」· 百业战指南',30,`${end} style="fill:#ffe9c9"`);
+for(const [x,y] of [[232,620],[815,1010]])
+  h+=`<g transform="rotate(-24 ${x} ${y})" opacity=".12" pointer-events="none">`+T(x,y,'雪钰儿 · 乱世尘湮',46,`${mid} style="fill:#2a2320"`)+`</g>`;
 document.getElementById('s').insertAdjacentHTML('beforeend',h);
 </script>
