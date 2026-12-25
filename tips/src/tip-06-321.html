@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- 一图流 6：听到 3-2-1。对应 chapters/04-advanced（#combo）。蛤蟆 = 金蟾腾跃。 -->
+<meta charset="utf-8"><link rel="stylesheet" href="tip.css"><body></body><script src="tip.js"></script>
+<script>
+const DARK='#7d2018',PUR='#6b3fa0',ORG='#c96a12';
+layer('卡片');
+h+='<rect x="20" y="182" width="1040" height="248" rx="18" fill="#fffdf8"/><rect x="20" y="442" width="1040" height="552" rx="18" fill="#fffdf8"/><rect x="20" y="1006" width="1040" height="200" rx="18" fill="#fffdf8"/>';
+for(const [y,hh] of [[182,248],[442,552],[1006,200]]) h+=`<rect x="20" y="${y}" width="150" height="${hh}" rx="18" fill="${HEAD}"/>`;
+const CX=610,CY=702;
+layer('大饼');
+h+=`<circle cx="${CX}" cy="${CY}" r="212" fill="${RED}" fill-opacity=".14" stroke="${RED}" stroke-width="7"/>`;
+marks([330,690],[880,850]);
+layer('图形');
+// 喊 3
+h+=pill(270,240,'双刀',DARK,34)+pill(392,240,'九剑',PUR,34)+pill(514,240,'尘尘',ORG,34)+pill(652,240,'陌刀 2',RED,34);
+h+=pill(270,312,'奶妈',GREEN,34)+pill(270,384,'无名',BLUE,34);
+// 喊 1
+h+=pill(CX,CY-10,'陌刀 1',RED,50);
+const A=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),bx=x2-26*Math.cos(a),by=y2-26*Math.sin(a);return `<path d="M${x1} ${y1}L${bx} ${by}" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path transform="translate(${x2} ${y2}) rotate(${a*180/Math.PI})" d="M0 0L-34 -19V19Z" fill="${c}"/>`};
+h+=A(345,556,414,590,ORG)+A(345,790,412,762,BLUE)+A(890,600,822,630,INK);
+h+=pill(CX-92,CY-128,'双刀',DARK,32,18)+pill(CX+92,CY-128,'九剑',PUR,32,18)+pill(CX,CY+122,'陌刀 2',RED,30,18);
+h+=pill(268,540,'尘尘',ORG,34)+pill(268,800,'无名',BLUE,34)+pill(960,580,'其他人',INK,34);
+// 5 秒后
+h+=pill(300,1072,'陌刀 2',RED,38)+pill(300,1154,'陌刀 1',RED,38);
+layer('文字');
+h+=T(95,350,'3',130,`${mid} ${fill('#fff')}`)+T(95,772,'1',170,`${mid} ${fill('#fff')}`)+T(95,1096,'5 秒',50,`${mid} ${fill('#fff')}`)+T(95,1150,'后',50,`${mid} ${fill('#fff')}`);
+h+=T(745,254,'往大饼的位置靠',40)+T(345,325,'切伞开回耐力的绝技，站开一点',38)+T(345,397,'站到奶妈旁边，别进大饼',38);
+const S=(x,y,t,c=INK)=>T(x,y,t,30,`${mid} ${fill(c)} ${halo}`);
+h+=T(CX,CY+74,'大吸 5 秒',42,`${mid} ${fill(RED)} ${halo}`);
+h+=S(CX-92,CY-74,'禁疗')+S(CX+92,CY-74,'易伤')+S(CX,CY+176,'蛤蟆两段');
+h+=T(268,602,'投伞减疗',34,mid)+T(268,862,'朝大饼',34,mid)+T(268,904,'打剑气',34,mid)+T(960,642,'朝大饼',34,mid)+T(960,684,'狮吼',34,mid);
+h+=T(CX,966,'大饼 = 陌刀大吸的圈',34,`${mid} ${fill(RED)}`);
+h+=T(400,1086,'接着大吸 5 秒',44)+T(400,1168,'换成蛤蟆两段',44);
+frame('听到 3-2-1','大家一起往大饼里打','所有人看','第一次狮吼没赶上，第二次一定跟上。','喊 1 时，指挥同时开釜底抽薪','谁是陌刀 1、2，开打前说好');
+draw();
+</script>

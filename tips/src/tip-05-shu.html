@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- 一图流 5：搬树和挡树。对应 chapters/04-advanced（#carry、#block）。街道竖着走：对面家在上，我们家在下。1 米 = 19 像素。 -->
+<meta charset="utf-8"><link rel="stylesheet" href="tip.css"><body></body><script src="tip.js"></script>
+<script>
+const R=190,Y=690;
+function half(x0,c,cx){
+ layer('街道和房子');
+ h+=`<rect x="${x0+62}" y="170" width="416" height="1050" fill="#fffdf8"/><path d="M${x0+62} 170V1220M${x0+478} 170V1220" stroke="#c9b792" stroke-width="7"/>`;
+ for(const [y,hh] of [[250,230],[500,180],[700,240],[960,250]]) h+=house(x0-20,y,72,hh)+house(x0+488,y,72,hh);
+ for(let i=1;i<4;i++) h+=`<path d="M${x0+62+i*104} 170V1220" stroke="#ebe2cd" stroke-width="5" stroke-dasharray="112 16"/>`;
+ h+=`<rect x="${x0}" y="170" width="540" height="78" fill="${c}"/>`;
+ layer('圈');
+ h+=`<circle cx="${cx}" cy="${Y}" r="${R}" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-width="6" stroke-dasharray="18 12"/>`;
+}
+half(0,RED,270);half(540,BLUE,810);
+marks([270,1000],[800,1010]);
+layer('图形');
+// 左：我们搬红树，往下走
+h+=big(270,824,90,BLUE,.62)+img('tree_red',270,Y-10,120,116)+man(270,Y+58,BLUE,'车',.72);
+h+=man(270,930,BLUE,'陌')+man(168,950,RED,'敌',.76)+man(372,950,RED,'敌',.76);
+for(const [x,y] of [[128,650],[128,760],[412,650],[412,760]]) h+=man(x,y,BLUE,'',.76);
+h+=man(205,540,GREEN,'奶',.76)+man(335,540,GREEN,'奶',.76);
+// 右：对面搬蓝树，往上走
+h+=big(810,Y-128,-90,RED,.5)+img('tree_blue',810,Y-4,120,112)+man(810,Y+62,RED,'车',.72);
+h+=man(810,492,BLUE,'陌')+`<path d="M752 542Q810 516 868 542" fill="none" stroke="${BLUE}" stroke-width="13" stroke-linecap="round"/>`;
+for(const [x,y] of [[676,640],[676,752],[944,640],[944,752],[810,846]]) h+=man(x,y,BLUE,'',.76);
+h+=man(930,470,GREEN,'奶',.76);
+// 两边的家
+h+=big(540,300,-90,RED,.72)+big(540,1140,90,BLUE,.72);
+layer('文字');
+h+=T(270,228,'搬对面的树',52,`${mid} ${fill('#fff')}`)+T(810,228,'挡我们的树',52,`${mid} ${fill('#fff')}`);
+h+=T(490,322,'对面家',44,`${end} ${fill(RED)} ${halo}`)+T(490,1160,'我们家',44,`${end} ${fill(BLUE)} ${halo}`);
+const C=(x,y,t,s=34,c=INK)=>T(x,y,t,s,`${mid} ${fill(c)} ${halo}`);
+h+=C(270,440,'人站两侧和后面',36)+C(270,482,'往树前打',36);
+h+=C(270,1024,'陌刀先清前面的人',38,BLUE)+C(270,1070,'清干净，再开急行',36);
+h+=C(810,406,'陌刀按住防御，顶在前面',38,BLUE);
+h+=C(810,934,'其他人贴到 10 米内',38,BLUE)+C(810,980,'站开点，一起打车夫',36);
+frame('搬树和挡树','树 10 米内有对手，就走得慢','所有人看','车夫倒了，后面的人马上接。','圈是树周围 10 米','自家在左在右，都这样看');
+draw();
+</script>

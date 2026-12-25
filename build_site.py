@@ -29,7 +29,7 @@ VERSION = "v2.0"
 OWNER = "雪钰儿"  # 署名：页脚、首页和网页信息都用这两个
 GUILD = "乱世尘湮"
 DESCRIPTION = "北美百业「乱世尘湮」的燕云十六声（国际服 Where Winds Meet）百业战指南：规则和地图、战前准备、基本打法、进阶打法、各流派怎么打、指挥。"
-IMG_MAX_W = 1600      # 网页里显示的 WebP 最大宽度（像素）；点开大图时用原图
+IMG_MAX_W = 1600      # 网页里显示的小图（JPG，手机长按就能存）最大宽度；点开大图时用原图
 IMG_QUALITY = 80
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 OG_IMAGE = "images/maps/gvg-map-marked.jpg"
@@ -124,13 +124,13 @@ def check_links(chs):
 
 # ---------------------------------------------------------------- 图片
 def prepare_images():
-    """把 images/ 整个复制到 _site/images/；有 Pillow 时为配图另存 WebP。返回 名称 → (显示用, 原图, 宽, 高)。"""
+    """把 images/ 整个复制到 _site/images/；有 Pillow 时为配图另存小图 JPG。返回 名称 → (显示用, 原图, 宽, 高)。"""
     shutil.copytree(IMG_DIR, os.path.join(OUT, "images"))
     try:
         from PIL import Image
     except ImportError:
         Image = None
-        print("没有 Pillow：配图直接用原图（pip install pillow 可以生成更小的 WebP）")
+        print("没有 Pillow：配图直接用原图（pip install pillow 可以生成更小的 JPG）")
     out = {}
     for name, rel in IMAGES.items():
         src = os.path.join(IMG_DIR, rel)
@@ -143,8 +143,8 @@ def prepare_images():
         im = Image.open(src).convert("RGB")
         if im.width > IMG_MAX_W:
             im = im.resize((IMG_MAX_W, round(im.height * IMG_MAX_W / im.width)), Image.LANCZOS)
-        web_rel = os.path.splitext(rel)[0] + ".webp"
-        im.save(os.path.join(OUT, "images", web_rel), "WEBP", quality=IMG_QUALITY, method=6)
+        web_rel = os.path.splitext(rel)[0] + "-lite.jpg"
+        im.save(os.path.join(OUT, "images", web_rel), "JPEG", quality=IMG_QUALITY, optimize=True)
         out[name] = ("images/" + web_rel, full, im.width, im.height)
     return out
 

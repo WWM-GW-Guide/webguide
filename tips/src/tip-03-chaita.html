@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- 一图流 3：拆塔站哪。1080×1410。数字以 chapters/01-rules（#tower）为准。圈按比例画：1 米 = 24 像素。
      街道竖着走：我们家在下，对面家在上，塔的正面朝下。街道和房子只是示意。
-     塔前面能站、只是更疼，所以用淡橙色，不画成红色禁区（LiChen 2026-12-25）。 -->
+     塔前面能站、只是更疼，所以用淡橙色，不画成红色禁区。 -->
 <meta charset="utf-8">
 <style>
 *{margin:0;box-sizing:border-box}
@@ -17,7 +17,12 @@ text{font-weight:700;fill:#2a2320}
 </defs>
 </svg>
 <script>
-const CX=540,CY=690,M=24,L=128,R=952;let h='';
+// 图层：和 tip.js 同一套写法，导出分层文件时按这个拆
+const LAYERS=new Map();let cur='';
+const layer=n=>{cur=n;if(!LAYERS.has(n))LAYERS.set(n,'')};
+Object.defineProperty(window,'h',{get:()=>LAYERS.get(cur),set:v=>LAYERS.set(cur,v)});
+layer('底色');h+='<rect width="1080" height="1410" fill="#efe5d0"/>';
+const CX=540,CY=690,M=24,L=128,R=952;
 const BLUE='#2563a8',RED='#b3261e',GREEN='#1f8a4c',LGREEN='#7dbb92';
 const P=(deg,m)=>[CX+Math.sin(deg*Math.PI/180)*m*M,CY-Math.cos(deg*Math.PI/180)*m*M]; // 0°=塔的正后方（上），顺时针
 const arc=(a,b,r,sweep=1)=>`${P(a,r)} A${r*M} ${r*M} 0 ${Math.abs(b-a)>180?1:0} ${sweep} ${P(b,r)}`;
@@ -28,6 +33,7 @@ const mid='text-anchor="middle"',end='text-anchor="end"';
 const manAt=(x,y,c,label='',k=.84)=>`<g transform="translate(${x} ${y}) scale(${k})"><g fill="${c}" stroke="#fff" stroke-width="6" paint-order="stroke"><use href="#man" x="-40" y="-44" width="80" height="84"/></g>${label?`<text y="31" font-size="30" ${mid} style="fill:#fff">${label}</text>`:''}</g>`;
 const man=(deg,m,...a)=>manAt(...P(deg,m),...a);
 
+layer('街道和房子');
 // 房子：只画轮廓和一条屋脊
 const house=(x,y,w,hh)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" fill="#7b8a9d"/><path d="M${x+w/2} ${y}H${x+w-6}Q${x+w} ${y} ${x+w} ${y+6}V${y+hh-6}Q${x+w} ${y+hh} ${x+w-6} ${y+hh}H${x+w/2}Z" fill="#6a798c"/><path d="M${x+w/2} ${y+14}V${y+hh-14}" stroke="#55637a" stroke-width="6" stroke-linecap="round"/>`;
 for(const [y,hh] of [[150,186],[448,250],[724,190],[940,140]]) h+=house(-50,y,L+34,hh);
@@ -35,6 +41,7 @@ for(const [y,hh] of [[150,186],[448,170],[644,280],[950,290]]) h+=house(R+16,y,L
 // 竖街
 h+=`<rect x="${L}" y="170" width="${R-L}" height="1050" fill="#fffdf8"/><path d="M${L} 170V1220M${R} 170V1220" stroke="#c9b792" stroke-width="8"/>`;
 for(let i=1;i<6;i++) h+=`<path d="M${L+i*(R-L)/6} ${i%2?120:180}V1220" stroke="#ebe2cd" stroke-width="5" stroke-dasharray="112 16"/>`;
+layer('距离圈');
 // 塔前（下半）淡橙
 h+=`<circle cx="${CX}" cy="${CY}" r="${15*M}" fill="#fffaf0" fill-opacity=".6"/><path d="M${CX} ${CY}L${arc(90,270,15)}Z" fill="#f2b25a" fill-opacity=".38"/>`;
 h+=`<circle cx="${CX}" cy="${CY}" r="${15*M}" fill="none" stroke="#8b7a5c" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>`;
@@ -42,18 +49,22 @@ h+=`<circle cx="${CX}" cy="${CY}" r="${15*M}" fill="none" stroke="#8b7a5c" strok
 h+=band(-87,87,GREEN)+band(93,267,LGREEN);
 h+=`<circle cx="${CX}" cy="${CY}" r="${10*M}" fill="none" stroke="#5b4a35" stroke-width="5" stroke-dasharray="18 12"/>`;
 h+=`<path id="t10" d="M${arc(-80,80,8.35)}" fill="none"/><text font-size="32" ${mid}><textPath href="#t10" startOffset="50%">10 米内人越多，塔越硬</textPath></text>`;
+layer('塔');
 // 塔、喷火、菜刀
 h+=`<circle cx="${CX}" cy="${CY}" r="${4*M}" fill="url(#fire)"/>`;
 h+=`<g transform="translate(${CX-59} ${CY-84}) scale(.32)"><path d="M85 0L135 22H235L283 0V62L353 105L310 122L270 127L272 165L277 190H290L295 200L303 385L366 490H0L65 385L75 200L90 190L95 165V127L60 124L14 105L85 62Z" fill="${RED}" stroke="#fff" stroke-width="20" paint-order="stroke" stroke-linejoin="round"/></g>`;
 for(const [d,m,r] of [[180,4.5,0],[140,5.4,-40],[220,5.4,40]]){const [x,y]=P(d,m);h+=`<use href="#knife" x="-30" y="-50" width="60" height="100" transform="translate(${x} ${y}) rotate(${r}) scale(.56)"/>`}
+layer('文字');
 // 前 / 后
 h+=T(CX,CY+180,'前面能站，但更疼',38,`${mid} style="fill:#9a4a08" ${halo}`)+T(CX,CY+224,'塔会自动扔菜刀',35,`${mid} ${halo}`);
 h+=T(CX+150,CY-20,'后面更安全',34,`${mid} style="fill:#17703c" ${halo}`);
 h+=T(CX-34,CY-92,'近战可贴近',31,`${end} ${halo}`)+T(CX+34,CY-92,'小心喷火',31,`style="fill:#b4530f" ${halo}`);
+layer('人');
 // 自己人
 h+=man(0,5.1,BLUE,'',.74);
 for(const d of [-50,47,118]) h+=man(d,12.5,BLUE);
 h+=man(60,17.7,BLUE,'奶');
+layer('标签和箭头');
 // 环的名字
 h+=`<rect x="${CX-190}" y="${CY-346}" width="380" height="84" rx="42" fill="${GREEN}" stroke="#fff" stroke-width="6"/>`+T(CX,CY-286,'远程 11–14 米',50,`${mid} style="fill:#fff"`);
 h+=T(22,384,'15 米外',36,halo)+T(22,425,'伤害少 70%',36,halo);
@@ -62,14 +73,17 @@ h+=T(1060,384,'奶妈在输出',36,`${end} ${halo}`)+T(1060,425,'身后 5 米',3
 const big=(x,y,rot,c)=>`<path transform="translate(${x} ${y}) rotate(${rot})" d="M-58 -26H4V-56L66 0L4 56V26H-58Z" fill="${c}" stroke="#fff" stroke-width="8" paint-order="stroke" stroke-linejoin="round"/>`;
 h+=T(CX-76,272,'对面家',62,`${end} style="fill:${RED}" ${halo}`)+big(CX,252,-90,RED);
 h+=T(CX-76,1160,'我们家',62,`${end} style="fill:${BLUE}" ${halo}`)+big(CX,1138,90,BLUE);
+layer('标题和底栏');
 // 标题、底栏
 h+=`<rect width="1080" height="170" fill="#9c2f24"/>`+T(40,92,'拆塔站哪',80,'style="fill:#fff"')+T(42,148,'远程离塔 11–14 米，近战可以贴近打',42,'style="fill:#ffe9c9"');
 h+=`<rect x="846" y="34" width="194" height="70" rx="35" fill="#ffe9c9"/>`+T(943,84,'进攻队看',40,`${mid} style="fill:#9c2f24"`);
 h+=`<rect y="1218" width="1080" height="132" fill="#2a2320"/>`+T(40,1274,'塔上有敌人，塔才会转。转了就跟着换位置。',44,'style="fill:#fff"')
  +T(40,1326,'看距离：设置里打开「首领距离显示」',32,'style="fill:#e9d9bd"')+T(1040,1326,'自家在左在右，都这样看',28,`${end} style="fill:#e9d9bd"`);
+layer('署名');
 // 署名条 + 水印（每张一图流都一样）
 h+=`<rect y="1350" width="1080" height="60" fill="#9c2f24"/>`+T(40,1391,'© 雪钰儿',30,'style="fill:#fff"')+T(1040,1391,'北美百业「乱世尘湮」· 百业战指南',30,`${end} style="fill:#ffe9c9"`);
+layer('水印');
 for(const [x,y] of [[232,620],[815,1010]])
   h+=`<g transform="rotate(-24 ${x} ${y})" opacity=".12" pointer-events="none">`+T(x,y,'雪钰儿 · 乱世尘湮',46,`${mid} style="fill:#2a2320"`)+`</g>`;
-document.getElementById('s').insertAdjacentHTML('beforeend',h);
+document.getElementById('s').insertAdjacentHTML('beforeend',[...LAYERS].map(([n,c])=>`<g data-layer="${n}">${c}</g>`).join(''));
 </script>

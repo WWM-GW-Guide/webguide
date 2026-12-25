@@ -25,7 +25,8 @@
 | `chapters/` | **正文，平时只改这里**。文件名 `NN-网址-标题.md` |
 | `chapters/_待办.md` | 还没确认、还缺的内容。下划线开头的文件不发布 |
 | `tips/` | 一图流（贴 Discord 的单张图）的清单和草稿，不发布 |
-| `images/` | 配图：`maps/` 战场地图，`tactics/` 战术示意图，`screenshots/` 游戏截图 |
+| `images/` | 配图：`maps/` 战场地图，`tactics/` 战术示意图，`screenshots/` 游戏截图。网页里显示的小图 `*-lite.jpg` 在生成网站时自动做 |
+| `tips/src/export.py` | 导出一图流：全尺寸 PNG、分图层 PSD、小图 JPG |
 | `build_site.py` | 生成网站（输出到 `_site/`，不提交） |
 | `site/` | 网页模板、样式、脚本 |
 | `更新记录.md` | 每次大改写一条，不发布 |
@@ -65,6 +66,13 @@ python -m http.server -d _site 8000
 ```
 
 然后浏览器打开 http://localhost:8000 。
+
+## 每张图存两份
+
+- **大图**：全尺寸 PNG。普通 PNG 存不了图层，所以旁边放一个同样大小的分图层 PSD。
+- **小图**：`*-lite.jpg`，手机上复制、贴 Discord 用。
+
+大图和 PSD 太大，不放进仓库，存在项目文件夹的 `graphics/`。一图流的 PNG 和小图在 `tips/out/`。
 
 ## 版权
 

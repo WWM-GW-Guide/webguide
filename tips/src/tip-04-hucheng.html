@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- 一图流 4：塔变金色怎么办。对应 chapters/04-advanced（#hucheng）。金色塔是示意，等有游戏截图再对一遍样子。 -->
+<meta charset="utf-8"><link rel="stylesheet" href="tip.css"><body></body><script src="tip.js"></script>
+<script>
+layer('卡片');
+h+=`<rect x="20" y="186" width="1040" height="440" rx="18" fill="#fffdf8"/>`;
+[[20,GREEN],[550,RED]].forEach(([x,c])=>{h+=`<rect x="${x}" y="642" width="510" height="560" rx="18" fill="#fffdf8"/><path d="M${x} 726V660a18 18 0 0 1 18 -18h474a18 18 0 0 1 18 18v66Z" fill="${c}"/>`});
+marks([300,560],[790,1080]);
+layer('图形');
+h+=tower(215,500,.52,RED)+big(415,390,0,'#8b7a5c',1);
+h+=`<circle cx="650" cy="380" r="200" fill="url(#glow)"/>`+tower(650,500,.52,'url(#gold)');
+// 盔甲标识
+h+=`<g transform="translate(748 292)"><path d="M0 -44L38 -30V4Q34 34 0 50Q-34 34 -38 4V-30Z" fill="url(#gold)" stroke="#fff" stroke-width="7" paint-order="stroke"/><path d="M0 -26V32M-22 -4H22" stroke="#fff" stroke-width="7"/></g>`;
+// 左：散开，等结束
+h+=tower(275,1000,.36,'url(#gold)');
+for(const [x,y,r] of [[110,850,180],[440,850,0],[110,1000,180],[440,1000,0]]) h+=man(x,y,BLUE)+big(x+(r?54:-54)*1,y+4,r,BLUE,.42);
+// 右：转火打人
+h+=`<circle cx="805" cy="900" r="92" fill="${RED}" fill-opacity=".14" stroke="${RED}" stroke-width="6"/>`+man(805,900,RED,'敌',1.1)+img('goose_red',990,800,92,106);
+for(const [x,y,r] of [[618,820,24],[618,990,-24],[992,950,200]]) h+=man(x,y,BLUE);
+h+=big(682,846,24,BLUE,.42)+big(682,962,-24,BLUE,.42)+big(926,932,200,BLUE,.42);
+layer('文字');
+h+=T(215,568,'普通塔',42,mid)+T(650,568,'开了护城',42,`${mid} ${fill('#9a6a08')}`);
+h+=T(812,372,'20 秒',74,fill(HEAD))+T(812,430,'打不动',56,fill(HEAD))+T(812,250,'盔甲标识',34,fill('#6b5a42'));
+h+=T(275,701,'拆塔时',50,`${mid} ${fill('#fff')}`)+T(805,701,'打鹅，我们人多',50,`${mid} ${fill('#fff')}`);
+h+=T(275,1110,'散开、上墙',50,mid)+T(275,1166,'快结束了，吹笛子回来',36,`${mid} ${fill('#5b4a35')}`);
+h+=T(805,1110,'先转火打人',50,mid)+T(805,1166,'正好清人',36,`${mid} ${fill('#5b4a35')}`);
+frame('塔变金色怎么办','对面开了护城，塔和鹅 20 秒打不动','所有人看','对面开护城没有提示，看到的人马上报。','形势不对，就上房顶走','打鹅时听指挥');
+draw();
+</script>
