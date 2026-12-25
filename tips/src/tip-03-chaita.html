@@ -12,7 +12,6 @@ text{font-weight:700;fill:#2a2320}
 <svg id="s" width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
 <defs>
   <radialGradient id="fire"><stop offset="0" stop-color="#ffb13b"/><stop offset=".6" stop-color="#f58a2a" stop-opacity=".75"/><stop offset="1" stop-color="#f0702a" stop-opacity=".25"/></radialGradient>
-  <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563a8"/></marker>
   <symbol id="man" viewBox="-40 -44 80 84" overflow="visible"><path d="M-34 38C-34 8 -18 0 0 0S34 8 34 38Z"/><circle cy="-20" r="20"/></symbol>
   <symbol id="knife" viewBox="-30 -50 60 100" overflow="visible"><path d="M-20 -8H20V44H-12Q-20 30 -20 -8Z" fill="#f7f3ec" stroke="#7d2018" stroke-width="5"/><rect x="6" y="-46" width="12" height="38" rx="5" fill="#7d2018"/></symbol>
 </defs>
@@ -46,9 +45,9 @@ h+=`<path id="t10" d="M${arc(-80,80,8.35)}" fill="none"/><text font-size="32" ${
 // 塔、喷火、菜刀
 h+=`<circle cx="${CX}" cy="${CY}" r="${4*M}" fill="url(#fire)"/>`;
 h+=`<g transform="translate(${CX-59} ${CY-84}) scale(.32)"><path d="M85 0L135 22H235L283 0V62L353 105L310 122L270 127L272 165L277 190H290L295 200L303 385L366 490H0L65 385L75 200L90 190L95 165V127L60 124L14 105L85 62Z" fill="${RED}" stroke="#fff" stroke-width="20" paint-order="stroke" stroke-linejoin="round"/></g>`;
-for(const [d,m,r] of [[180,4.5,0],[140,5.4,-40],[220,5.4,40]]){const [x,y]=P(d,m);h+=`<use href="#knife" x="-30" y="-50" width="60" height="100" transform="translate(${x} ${y}) rotate(${r}) scale(.5)"/>`}
+for(const [d,m,r] of [[180,4.5,0],[140,5.4,-40],[220,5.4,40]]){const [x,y]=P(d,m);h+=`<use href="#knife" x="-30" y="-50" width="60" height="100" transform="translate(${x} ${y}) rotate(${r}) scale(.56)"/>`}
 // 前 / 后
-h+=T(CX,CY+186,'前面也能站',46,`${mid} style="fill:#9a4a08" ${halo}`)+T(CX,CY+228,'更疼，看好血量',36,`${mid} ${halo}`);
+h+=T(CX,CY+180,'前面能站，但更疼',38,`${mid} style="fill:#9a4a08" ${halo}`)+T(CX,CY+224,'塔会自动扔菜刀',35,`${mid} ${halo}`);
 h+=T(CX+150,CY-20,'后面更安全',34,`${mid} style="fill:#17703c" ${halo}`);
 h+=T(CX-34,CY-92,'近战可贴近',31,`${end} ${halo}`)+T(CX+34,CY-92,'小心喷火',31,`style="fill:#b4530f" ${halo}`);
 // 自己人
@@ -63,11 +62,6 @@ h+=T(1060,384,'奶妈在输出',36,`${end} ${halo}`)+T(1060,425,'身后 5 米',3
 const big=(x,y,rot,c)=>`<path transform="translate(${x} ${y}) rotate(${rot})" d="M-58 -26H4V-56L66 0L4 56V26H-58Z" fill="${c}" stroke="#fff" stroke-width="8" paint-order="stroke" stroke-linejoin="round"/>`;
 h+=T(CX-76,272,'对面家',62,`${end} style="fill:${RED}" ${halo}`)+big(CX,252,-90,RED);
 h+=T(CX-76,1160,'我们家',62,`${end} style="fill:${BLUE}" ${halo}`)+big(CX,1138,90,BLUE);
-// 我们从下面来，绕到塔后
-const way='M838 1088C960 1010 1016 900 1016 780C1016 660 960 620 886 604';
-h+=`<g fill="none" stroke-linecap="round"><path d="${way}" stroke="#fff" stroke-width="28"/><path d="${way}" stroke="${BLUE}" stroke-width="16" marker-end="url(#ah)"/></g>`;
-for(const [x,y] of [[738,1096],[818,1096],[778,1082],[754,1134],[802,1134]]) h+=manAt(x,y,BLUE,'',.74);
-h+=T(790,1202,'从旁边绕到塔后',38,`${mid} style="fill:${BLUE}" ${halo}`);
 // 标题、底栏
 h+=`<rect width="1080" height="170" fill="#9c2f24"/>`+T(40,92,'拆塔站哪',80,'style="fill:#fff"')+T(42,148,'远程离塔 11–14 米，近战可以贴近打',42,'style="fill:#ffe9c9"');
 h+=`<rect x="846" y="34" width="194" height="70" rx="35" fill="#ffe9c9"/>`+T(943,84,'进攻队看',40,`${mid} style="fill:#9c2f24"`);
