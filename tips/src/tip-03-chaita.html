@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- 一图流 3：拆塔站哪。1080×1350。数字以 chapters/01-rules（#tower）为准。圈按比例画：1 米 = 24 像素。
-     跟地图一样横着看：我们家在左，对面家在右，塔的正面朝左。街道和房子只是示意。
+     街道竖着走：我们家在下，对面家在上，塔的正面朝下。街道和房子只是示意。
      塔前面能站、只是更疼，所以用淡橙色，不画成红色禁区（LiChen 2026-12-25）。 -->
 <meta charset="utf-8">
 <style>
@@ -18,9 +18,9 @@ text{font-weight:700;fill:#2a2320}
 </defs>
 </svg>
 <script>
-const CX=540,CY=690,M=24,TOP=338,BOT=1042;let h='';
+const CX=540,CY=690,M=24,L=128,R=952;let h='';
 const BLUE='#2563a8',RED='#b3261e',GREEN='#1f8a4c',LGREEN='#7dbb92';
-const P=(deg,m)=>[CX+Math.cos(deg*Math.PI/180)*m*M,CY+Math.sin(deg*Math.PI/180)*m*M]; // 0°=塔的正后方（右），顺时针
+const P=(deg,m)=>[CX+Math.sin(deg*Math.PI/180)*m*M,CY-Math.cos(deg*Math.PI/180)*m*M]; // 0°=塔的正后方（上），顺时针
 const arc=(a,b,r,sweep=1)=>`${P(a,r)} A${r*M} ${r*M} 0 ${Math.abs(b-a)>180?1:0} ${sweep} ${P(b,r)}`;
 const band=(a,b,f)=>`<path d="M${arc(a,b,14)}L${arc(b,a,11,0)}Z" fill="${f}" stroke="#fff" stroke-width="6"/>`;
 const halo='paint-order="stroke" stroke="#fffaf0" stroke-width="10" stroke-linejoin="round"';
@@ -30,48 +30,48 @@ const manAt=(x,y,c,label='',k=.84)=>`<g transform="translate(${x} ${y}) scale(${
 const man=(deg,m,...a)=>manAt(...P(deg,m),...a);
 
 // 房子：只画轮廓和一条屋脊
-const house=(x,y,w,hh)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" fill="#7b8a9d"/><path d="M${x} ${y+hh/2}H${x+w}V${y+hh-6}Q${x+w} ${y+hh} ${x+w-6} ${y+hh}H${x+6}Q${x} ${y+hh} ${x} ${y+hh-6}Z" fill="#6a798c"/><path d="M${x+14} ${y+hh/2}H${x+w-14}" stroke="#55637a" stroke-width="6" stroke-linecap="round"/>`;
-for(const [x,w] of [[-20,214],[222,300],[550,236],[814,290]]) h+=house(x,190,w,TOP-190-16);
-for(const [x,w] of [[-20,270],[278,210],[516,310],[854,250]]) h+=house(x,BOT+16,w,150);
-// 横街
-h+=`<rect y="${TOP}" width="1080" height="${BOT-TOP}" fill="#fffdf8"/><path d="M0 ${TOP}H1080M0 ${BOT}H1080" stroke="#c9b792" stroke-width="8"/>`;
-for(let i=1;i<6;i++) h+=`<path d="M${i%2?-60:0} ${TOP+i*(BOT-TOP)/6}H1080" stroke="#ebe2cd" stroke-width="5" stroke-dasharray="112 16"/>`;
-// 塔前（左半）淡橙
+const house=(x,y,w,hh)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" fill="#7b8a9d"/><path d="M${x+w/2} ${y}H${x+w-6}Q${x+w} ${y} ${x+w} ${y+6}V${y+hh-6}Q${x+w} ${y+hh} ${x+w-6} ${y+hh}H${x+w/2}Z" fill="#6a798c"/><path d="M${x+w/2} ${y+14}V${y+hh-14}" stroke="#55637a" stroke-width="6" stroke-linecap="round"/>`;
+for(const [y,hh] of [[150,186],[448,250],[724,190],[940,140]]) h+=house(-50,y,L+34,hh);
+for(const [y,hh] of [[150,186],[448,170],[644,280],[950,290]]) h+=house(R+16,y,L+34,hh);
+// 竖街
+h+=`<rect x="${L}" y="170" width="${R-L}" height="1050" fill="#fffdf8"/><path d="M${L} 170V1220M${R} 170V1220" stroke="#c9b792" stroke-width="8"/>`;
+for(let i=1;i<6;i++) h+=`<path d="M${L+i*(R-L)/6} ${i%2?120:180}V1220" stroke="#ebe2cd" stroke-width="5" stroke-dasharray="112 16"/>`;
+// 塔前（下半）淡橙
 h+=`<circle cx="${CX}" cy="${CY}" r="${15*M}" fill="#fffaf0" fill-opacity=".6"/><path d="M${CX} ${CY}L${arc(90,270,15)}Z" fill="#f2b25a" fill-opacity=".38"/>`;
 h+=`<circle cx="${CX}" cy="${CY}" r="${15*M}" fill="none" stroke="#8b7a5c" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>`;
 // 11–14 米一整圈：塔后深绿，塔前浅绿
 h+=band(-87,87,GREEN)+band(93,267,LGREEN);
 h+=`<circle cx="${CX}" cy="${CY}" r="${10*M}" fill="none" stroke="#5b4a35" stroke-width="5" stroke-dasharray="18 12"/>`;
-h+=`<path id="t10" d="M${arc(-170,-10,8.35)}" fill="none"/><text font-size="32" ${mid}><textPath href="#t10" startOffset="50%">10 米内人越多，塔越硬</textPath></text>`;
+h+=`<path id="t10" d="M${arc(-80,80,8.35)}" fill="none"/><text font-size="32" ${mid}><textPath href="#t10" startOffset="50%">10 米内人越多，塔越硬</textPath></text>`;
 // 塔、喷火、菜刀
 h+=`<circle cx="${CX}" cy="${CY}" r="${4*M}" fill="url(#fire)"/>`;
 h+=`<g transform="translate(${CX-59} ${CY-84}) scale(.32)"><path d="M85 0L135 22H235L283 0V62L353 105L310 122L270 127L272 165L277 190H290L295 200L303 385L366 490H0L65 385L75 200L90 190L95 165V127L60 124L14 105L85 62Z" fill="${RED}" stroke="#fff" stroke-width="20" paint-order="stroke" stroke-linejoin="round"/></g>`;
-for(const [d,m,r] of [[180,5.6,90],[208,5.9,118],[152,5.9,62]]){const [x,y]=P(d,m);h+=`<use href="#knife" x="-30" y="-50" width="60" height="100" transform="translate(${x} ${y}) rotate(${r}) scale(.55)"/>`}
+for(const [d,m,r] of [[180,4.5,0],[140,5.4,-40],[220,5.4,40]]){const [x,y]=P(d,m);h+=`<use href="#knife" x="-30" y="-50" width="60" height="100" transform="translate(${x} ${y}) rotate(${r}) scale(.5)"/>`}
 // 前 / 后
-h+=T(CX-112,CY+142,'前面也能站',40,`${mid} style="fill:#9a4a08" ${halo}`)+T(CX-100,CY+182,'更疼，看好血量',30,`${mid} ${halo}`);
-h+=T(CX+118,CY+142,'后面更安全',40,`${mid} style="fill:#17703c" ${halo}`);
-h+=T(CX+152,CY-50,'近战可贴近',34,`${mid} ${halo}`)+T(CX+146,CY+76,'小心喷火',34,`${mid} style="fill:#b4530f" ${halo}`);
+h+=T(CX,CY+186,'前面也能站',46,`${mid} style="fill:#9a4a08" ${halo}`)+T(CX,CY+228,'更疼，看好血量',36,`${mid} ${halo}`);
+h+=T(CX+150,CY-20,'后面更安全',34,`${mid} style="fill:#17703c" ${halo}`);
+h+=T(CX-34,CY-92,'近战可贴近',31,`${end} ${halo}`)+T(CX+34,CY-92,'小心喷火',31,`style="fill:#b4530f" ${halo}`);
 // 自己人
-h+=man(0,5.2,BLUE,'',.74);
-for(const d of [-43,24,150]) h+=man(d,12.5,BLUE);
-h+=man(-29.5,18.1,BLUE,'奶');
+h+=man(0,5.1,BLUE,'',.74);
+for(const d of [-50,47,118]) h+=man(d,12.5,BLUE);
+h+=man(60,17.7,BLUE,'奶');
 // 环的名字
 h+=`<rect x="${CX-190}" y="${CY-346}" width="380" height="84" rx="42" fill="${GREEN}" stroke="#fff" stroke-width="6"/>`+T(CX,CY-286,'远程 11–14 米',50,`${mid} style="fill:#fff"`);
 h+=T(22,384,'15 米外',36,halo)+T(22,425,'伤害少 70%',36,halo);
 h+=T(1060,384,'奶妈在输出',36,`${end} ${halo}`)+T(1060,425,'身后 5 米',36,`${end} ${halo}`);
 // 两边的家：大箭头
-const big=(x,dir,c)=>`<path transform="translate(${x} ${CY-6}) scale(${dir} 1)" d="M-72 -26H8V-58L76 0L8 58V26H-72Z" fill="${c}" stroke="#fff" stroke-width="8" paint-order="stroke" stroke-linejoin="round"/>`;
-h+=T(88,CY-82,'我们家',50,`${mid} style="fill:${BLUE}" ${halo}`)+big(88,-1,BLUE);
-h+=T(992,CY-82,'对面家',50,`${mid} style="fill:${RED}" ${halo}`)+big(992,1,RED);
-// 我们从左边来，绕到塔后
-const way='M118 930C190 1040 350 1092 540 1092C760 1092 905 1010 872 868';
+const big=(x,y,rot,c)=>`<path transform="translate(${x} ${y}) rotate(${rot})" d="M-58 -26H4V-56L66 0L4 56V26H-58Z" fill="${c}" stroke="#fff" stroke-width="8" paint-order="stroke" stroke-linejoin="round"/>`;
+h+=T(CX-76,272,'对面家',62,`${end} style="fill:${RED}" ${halo}`)+big(CX,252,-90,RED);
+h+=T(CX-76,1160,'我们家',62,`${end} style="fill:${BLUE}" ${halo}`)+big(CX,1138,90,BLUE);
+// 我们从下面来，绕到塔后
+const way='M838 1088C960 1010 1016 900 1016 780C1016 660 960 620 886 604';
 h+=`<g fill="none" stroke-linecap="round"><path d="${way}" stroke="#fff" stroke-width="28"/><path d="${way}" stroke="${BLUE}" stroke-width="16" marker-end="url(#ah)"/></g>`;
-for(const [x,y] of [[48,872],[128,872],[88,858],[64,912],[112,912]]) h+=manAt(x,y,BLUE,'',.74);
-h+=T(CX,1172,'从旁边绕到塔后',44,`${mid} style="fill:${BLUE}" ${halo}`);
+for(const [x,y] of [[738,1096],[818,1096],[778,1082],[754,1134],[802,1134]]) h+=manAt(x,y,BLUE,'',.74);
+h+=T(790,1202,'从旁边绕到塔后',38,`${mid} style="fill:${BLUE}" ${halo}`);
 // 标题、底栏
 h+=`<rect width="1080" height="170" fill="#9c2f24"/>`+T(40,92,'拆塔站哪',80,'style="fill:#fff"')+T(42,148,'远程离塔 11–14 米，近战可以贴近打',42,'style="fill:#ffe9c9"');
 h+=`<rect x="846" y="34" width="194" height="70" rx="35" fill="#ffe9c9"/>`+T(943,84,'进攻队看',40,`${mid} style="fill:#9c2f24"`);
 h+=`<rect y="1218" width="1080" height="132" fill="#2a2320"/>`+T(40,1274,'塔上有敌人，塔才会转。转了就跟着换位置。',44,'style="fill:#fff"')
- +T(40,1326,'看距离：设置里打开「首领距离显示」',32,'style="fill:#e9d9bd"')+T(1040,1326,'自家在右时，左右反过来看',28,`${end} style="fill:#e9d9bd"`);
+ +T(40,1326,'看距离：设置里打开「首领距离显示」',32,'style="fill:#e9d9bd"')+T(1040,1326,'自家在左在右，都这样看',28,`${end} style="fill:#e9d9bd"`);
 document.getElementById('s').insertAdjacentHTML('beforeend',h);
 </script>
