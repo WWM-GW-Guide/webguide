@@ -26,7 +26,9 @@ OUT = os.path.join(HERE, "_site")
 
 TITLE = "燕云十六声 · 百业战指南"
 VERSION = "v2.0"
-DESCRIPTION = "燕云十六声（国际服 Where Winds Meet）百业战指南：规则和地图、战前准备、基本打法、进阶打法、各流派怎么打、指挥。"
+OWNER = "雪钰儿"  # 署名：页脚、首页和网页信息都用这两个
+GUILD = "乱世尘湮"
+DESCRIPTION = "北美百业「乱世尘湮」的燕云十六声（国际服 Where Winds Meet）百业战指南：规则和地图、战前准备、基本打法、进阶打法、各流派怎么打、指挥。"
 IMG_MAX_W = 1600      # 网页里显示的 WebP 最大宽度（像素）；点开大图时用原图
 IMG_QUALITY = 80
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
@@ -339,7 +341,8 @@ def build_date():
 
 
 def og_tags(title, desc, page):
-    tags = [f'<meta property="og:type" content="website">',
+    tags = [f'<meta name="author" content="{OWNER}">',
+            f'<meta property="og:type" content="website">',
             f'<meta property="og:site_name" content="{html.escape(TITLE)}">',
             f'<meta property="og:title" content="{html.escape(title)}">',
             f'<meta property="og:description" content="{html.escape(desc)}">']
@@ -385,8 +388,8 @@ def main():
         page = (tpl.replace("{{PAGE_TITLE}}", html.escape(page_title))
                    .replace("{{DESC}}", html.escape(desc))
                    .replace("{{OG}}", og_tags(page_title, desc, fname))
-                   .replace("{{SITE_TITLE}}", TITLE)
-                   .replace("{{VERSION}}", VERSION).replace("{{DATE}}", today)
+                   .replace("{{SITE_TITLE}}", TITLE).replace("{{OWNER}}", OWNER).replace("{{GUILD}}", GUILD)
+                   .replace("{{VERSION}}", VERSION).replace("{{DATE}}", today).replace("{{YEAR}}", today[:4])
                    .replace("{{STAMP}}", stamp).replace("{{PAGE}}", fname).replace("{{CID}}", cid)
                    .replace("{{TOC}}", toc_html(cid))
                    .replace("{{CONTENT}}", content))
@@ -416,7 +419,8 @@ def main():
   <p>拆塔，打鹅，把对面的树搬回家。你现在要找什么？</p>
   <div class="entries">{entries}</div>
 </div>
-{groups}<p class="home-note">国际服简体中文客户端。时间和数值以游戏内为准，标 ⚠️ 的还没在游戏里确认。写错了，在频道里说一声。</p>"""
+{groups}<div class="guild"><b>北美百业「{GUILD}」</b><p>这份指南是{OWNER}为「{GUILD}」写的。我们在北美打百业战，欢迎来游戏里找我们。</p></div>
+<p class="home-note">国际服简体中文客户端。时间和数值以游戏内为准，标 ⚠️ 的还没在游戏里确认。写错了，在频道里说一声。</p>"""
     write_page("index.html", TITLE, DESCRIPTION, home)
 
     # 404
