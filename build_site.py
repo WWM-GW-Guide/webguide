@@ -11,7 +11,7 @@
 - 标题后面的 {#名字} 是固定锚点，网址就是 basics.html#名字。发到 Discord 的链接靠它，标题可以改，名字不要改。
   {#名字 fold} 的小节默认折叠。
 - 站内链接写 [文字](网址名#锚点)，例如 [拆塔](advanced#tower)。指向不存在的小节时，脚本会报错。
-- 「🖼️ 【附图：名称】」一行换成图片（名称 → 文件的对照表见 IMAGES）。连续几张配图合成一组可切换的标签页。
+- 「🖼️ 【附图：名称】」一行换成图片（名称 → 文件的对照表见 IMAGES）。紧挨着的几张合成一组可切换的标签页，中间空一行就分开显示。
 - 旧网址（ch0.html … appendix.html）会自动跳到新位置，对照表见 REDIRECTS。
 - 装了 Pillow（pip install pillow）时，配图会另存一份较小的 WebP 用于网页显示，点开大图时看原图。
 - 环境变量 SITE_URL：网站地址，用于 Discord 链接预览图；GitHub Actions 里自动填写。
@@ -37,15 +37,39 @@ OG_IMAGE = "images/maps/gvg-map-marked.jpg"
 IMAGES = {  # 配图名称 → 相对 images/ 的路径
     "战场地图 · 自家在左": "maps/gvg-map-marked.jpg",
     "战场地图 · 自家在右": "maps/gvg-map-marked-mirror.jpg",
-    "拆塔分路与站位": "tactics/gvg-tactic-1-towers.jpg",
-    "打鹅站位": "tactics/gvg-tactic-2-goose.jpg",
     "搬树路线与护树阵型": "tactics/gvg-tactic-3-tree.jpg",
     "防守站位": "tactics/gvg-tactic-4-defense.jpg",
-    "野区与首领": "tactics/gvg-tactic-5-jungle.jpg",
     "清人组合（3-2-1）": "tactics/gvg-tactic-6-wipe.jpg",
     "看懂屏幕": "screenshots/hud-guide.jpg",
     "百业战性能设置": "screenshots/settings-gvg-performance.jpg",
     "画面设置（止戈场景）": "screenshots/settings-graphics-zhige.jpg",
+    # 画好的配图：源文件在 figures/src/，用 figures/src/export.py 导出
+    "怎么算赢": "figures/win.png",
+    "几点干什么": "figures/time.png",
+    "30 个人怎么分": "figures/teams.png",
+    "三路分开拆": "figures/lanes.png",
+    "拆塔站哪": "../tips/out/tip-03-chaita.png",
+    "塔什么时候打不动": "figures/towerdr.png",
+    "打鹅站哪": "figures/goose.png",
+    "八方枪轮流嘲讽": "figures/taunt.png",
+    "野怪和首领在哪": "figures/jungle.png",
+    "野怪和首领给什么": "figures/bosses.png",
+    "轰炸鸡抢首领": "figures/chicken.png",
+    "中场赢了拿什么": "figures/halftime.png",
+    "逗币从哪来": "figures/coins.png",
+    "倒了怎么办": "figures/revive.png",
+    "设置照着改": "figures/settings.png",
+    "止戈定音配哪条": "figures/affix.png",
+    "被大吸了怎么办": "figures/pull.png",
+    "中了招怎么办": "figures/counter.png",
+    "奶妈碰到什么放什么": "figures/healer.png",
+    "各流派干什么": "figures/classes.png",
+    "无名蓄力节奏": "figures/wuming.png",
+    "奶阵轮流和大抬": "figures/heal.png",
+    "指挥技能": "figures/skills.png",
+    "鼓舞士气": "figures/morale.png",
+    "到点前先喊人": "figures/calls.png",
+    "看到什么做什么": "figures/see.png",
 }
 GROUPS = [  # 目录分组：组名 → 网址名
     ("上场前", ["rules", "prep"]),
@@ -136,6 +160,10 @@ def prepare_images():
         src = os.path.join(IMG_DIR, rel)
         if not os.path.exists(src):
             sys.exit(f"找不到配图文件：images/{rel}（{name}）")
+        if rel.startswith("../"):                    # 放在别处的图（一图流），复制进 images/ 再用
+            rel = "tips/" + os.path.basename(rel)
+            os.makedirs(os.path.join(OUT, "images", "tips"), exist_ok=True)
+            shutil.copyfile(src, os.path.join(OUT, "images", rel))
         full = "images/" + rel
         if Image is None:
             out[name] = (full, full, None, None)
@@ -149,12 +177,24 @@ def prepare_images():
     return out
 
 
+def figure_texts():
+    """图上的字（figures/src/export.py 导出），用来做搜索和图片说明。名称 → 文字。"""
+    path = os.path.join(IMG_DIR, "figures", "text.json")
+    texts = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    return {n: texts.get(os.path.splitext(os.path.basename(rel))[0], "") for n, rel in IMAGES.items()}
+
+
+FIG_TEXT = figure_texts()
+
+
 def figure_html(names, imgs):
     figs = []
     for n in names:
         src, full, w, h = imgs[n]
+        cls = ' class="tall"' if IMAGES[n].startswith(("figures/", "../tips/")) else ""
+        alt = html.escape(f"{n}：{FIG_TEXT[n]}" if FIG_TEXT[n] else n)
         size = f' width="{w}" height="{h}"' if w else ""
-        figs.append(f'<figure><img src="{src}" data-full="{full}"{size} alt="{html.escape(n)}" loading="lazy" decoding="async">'
+        figs.append(f'<figure{cls}><img src="{src}" data-full="{full}"{size} alt="{alt}" loading="lazy" decoding="async">'
                     f'<figcaption>图：{html.escape(n)} · <a href="{full}" target="_blank" rel="noopener">看原图</a></figcaption></figure>')
     if len(names) == 1:
         return figs[0]
@@ -235,14 +275,13 @@ def render_blocks(lines):
 
 
 def preprocess(lines, imgs):
-    """配图占位行 → 预渲染块（连续的配图合成一组）；紧挨着下一个标题的分隔线去掉（小节本身有分隔）。"""
+    """配图占位行 → 预渲染块（紧挨着的配图合成一组，空一行就分开）；紧挨着下一个标题的分隔线去掉（小节本身有分隔）。"""
     pre, i = [], 0
     while i < len(lines):
         if FIG.match(lines[i]):
             names = []
-            while i < len(lines) and (FIG.match(lines[i]) or (not lines[i].strip() and i + 1 < len(lines) and FIG.match(lines[i + 1]))):
-                if FIG.match(lines[i]): names.append(FIG.match(lines[i]).group(1))
-                i += 1
+            while i < len(lines) and FIG.match(lines[i]):
+                names.append(FIG.match(lines[i]).group(1)); i += 1
             pre.append("\x00" + figure_html(names, imgs)); continue
         if re.fullmatch(r"\s*-{3,}\s*", lines[i]):
             j = i + 1
@@ -254,7 +293,7 @@ def preprocess(lines, imgs):
 
 
 def to_text(fragment):
-    t = re.sub(r"<figure.*?</figure>", " ", fragment, flags=re.S)
+    t = re.sub(r'<figure.*? alt="(.*?)".*?</figure>', r" \1 ", fragment, flags=re.S)   # 图上的字也能搜到
     t = re.sub(r"<[^>]+>", " ", t)
     return re.sub(r"\s+", " ", html.unescape(t)).strip()
 

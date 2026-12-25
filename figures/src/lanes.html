@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- 三路分开拆。对应 basics#attack。底图是正式标注地图，旧标签用大字盖住 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('三路分开拆','一路约 5 人，别全挤在一座塔');
+layer('地图');const M=mapOf('../../images/maps/gvg-map-marked.jpg',160,280,1130,150,550);
+const at=(x,y)=>M(x,y).join(' ');
+layer('图形');
+for(const d of [`M${at(338,520)}C${at(400,350)} ${at(480,352)} ${at(620,352)}L${at(822,352)}`,`M${at(345,551)}L${at(822,551)}`,`M${at(338,585)}C${at(400,762)} ${at(480,762)} ${at(620,762)}L${at(822,762)}`]) h+=arrow(d,BLUE,16);
+for(const y of [350,551,762]){const [a,b]=M(900,y);h+=`<circle cx="${a}" cy="${b}" r="52" fill="${GREEN}" fill-opacity=".25" stroke="${GREEN}" stroke-width="6"/>`+tower(a,b+44,.19,RED);const [c,d]=M(562,y);h+=tower(c,d+30,.13,BLUE)}
+h+=pic('goose_red',...M(1190,551),92);
+layer('文字');[['上路',352],['中路',551],['下路',762]].forEach(([t,y])=>{const [a,b]=M(690,y);h+=pill(a,b,t+' 5 人',BLUE,36,20)});
+{const [a,b]=M(240,551);h+=pill(a,b,'我们家',BLUE,40,18);const [c,d]=M(1190,650);h+=pill(c,d,'对面家',RED,40,18)}
+layer('卡片');h+=card(20,720,1040,170);layer('图形');h+=num(74,780,1)+num(560,780,2);
+layer('文字');h+=T(124,796,'三座塔都拆完',46)+T(610,796,'再一起进去打鹅',46)+T(540,862,'图上自家在左。自家在右时，左右对调',36,`${mid} ${fill(MUTED)}`);
+done(966,[700,560]);
+</script>

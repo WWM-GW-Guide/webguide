@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- 逗币从哪来。对应 rules#coin、command#budget。塔每 30 秒 200，5 分钟就是 2,000 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('逗币从哪来','全队共用，指挥拿来放技能、买鸡');
+layer('卡片');h+=card(20,170,1040,560)+card(20,750,1040,300);
+layer('文字');h+=T(48,238,'进账',54,fill(GREEN));
+[['张豹',3600,'3,000–3,600',(x,y)=>pic('boss',x,y,84)],['一座活着的塔',2000,'5 分钟 2,000',(x,y)=>tower(x,y+44,.17,BLUE)],['赢下中场',1000,'约 1,000',(x,y)=>T(x,y+14,'1v1',38,`${mid} ${fill(RED)}`)],['野怪',700,'每只约 700',(x,y)=>mob(x,y,.9)]].forEach(([n,v,t,ic],i)=>{const y=308+i*108;
+ layer('图形');h+=ic(86,y)+bar(150,y+6,v/3600*560,38,GOLD);if(!i)h+=bar(150+3000/3600*560,y+6,600/3600*560,38,'#e6c77f');
+ layer('文字');h+=T(150,y-8,n,40)+T(1032,y+20,t,46,end)});
+layer('文字');h+=T(48,818,'花掉',54,fill(HEAD));
+[['轰炸鸡','200 一只',(x,y)=>chick(x,y,.9)],['多数指挥技能','500–1,000',(x,y)=>key(x,y,'K',78)],['急行 + 一往无前','搬树一波 1,500',(x,y)=>pic('tree_red',x,y,104)]].forEach(([a,b,ic],i)=>{const x=[160,480,848][i];layer('图形');h+=ic(x,892);layer('文字');h+=T(x,984,a,40,mid)+T(x,1030,b,36,`${mid} ${fill(MUTED)}`)});
+done(1126,[620,620]);
+</script>

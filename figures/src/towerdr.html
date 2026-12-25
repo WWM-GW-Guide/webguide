@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- 塔什么时候打不动。对应 rules#tower。减伤：每人 5%，最多 75%；15 米外少 70%，25 米外少 90% -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('塔什么时候打不动','条越长，你打出的伤害越多');
+layer('卡片');h+=card(20,170,1040,560)+card(20,750,1040,440);
+layer('文字');h+=T(48,238,'塔 10 米内的人越多，塔越硬',50,fill(HEAD))+T(48,288,'敌人、队友、你自己都算，每人 5%，最多 75%',36,fill(MUTED));
+[[1,95],[5,75],[10,50],[15,25]].forEach(([n,p],i)=>{const y=352+i*98;
+ layer('图形');for(let k=0;k<n;k++)h+=man(214+(k%8)*25+(k>7?12:0),y-(n>8?16:0)+(k>7?34:0),k%3==2?RED:BLUE,'',.34);
+ h+=bar(440,y-28,480,56,'#eadfc6')+bar(440,y-28,480*p/100,56,p>60?GREEN:p>40?GOLD:RED);
+ layer('文字');h+=T(170,y+16,n+' 人',44,end)+T(1032,y+16,p+'%',46,end)});
+layer('文字');h+=T(48,818,'离塔太远，也打不动',50,fill(HEAD));
+[['15 米内',100],['超过 15 米',30],['超过 25 米',10]].forEach(([n,p],i)=>{const y=888+i*98;
+ layer('图形');h+=bar(330,y-28,560,56,'#eadfc6')+bar(330,y-28,560*p/100,56,p>60?GREEN:RED);
+ layer('文字');h+=T(300,y+16,n,42,end)+T(1032,y+16,p+'%',46,end)});
+done(1266,[640,520],[640,1010]);
+</script>

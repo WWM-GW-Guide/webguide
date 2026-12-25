@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- 两个八方枪轮流嘲讽。对应 advanced#goose、classes#bafang。嘲讽约 8 秒，冷却约 18 秒 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('两个八方枪轮流嘲讽','一次定住约 8 秒，冷却约 18 秒');
+const x0=190,k=850/36,Y=[250,350];
+layer('卡片');h+=card(20,170,1040,390);
+layer('图形');
+for(const g of [16,34])h+=`<rect x="${x0+g*k}" y="196" width="${2*k}" height="222" fill="${RED}" opacity=".2"/>`;
+Y.forEach((y,i)=>{h+=bar(x0,y-34,850,68,'#eadfc6');for(const s of [i*8,18+i*8])h+=bar(x0+s*k,y-34,8*k,68,i?ORANGE:BLUE)});
+h+=man(106,Y[0],BLUE,'1',1)+man(106,Y[1],ORANGE,'2',1);
+layer('文字');Y.forEach((y,i)=>{for(const s of [i*8,18+i*8])h+=T(x0+(s+4)*k,y+15,'嘲讽 8 秒',38,`${mid} ${fill('#fff')}`)});
+[0,8,16,18,26,34].forEach(s=>h+=T(x0+s*k,458,s||'0 秒',34,`${mid} ${fill(MUTED)}`));
+h+=T(540,528,'红色这两秒没人嘲讽，小心鹅乱跑',44,`${mid} ${fill(RED)}`);
+done(636,[540,440]);
+</script>

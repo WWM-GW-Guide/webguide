@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<!-- 野怪、张豹、朱邪骨勒给什么。对应 rules#boss -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('打野怪和首领，拿什么','谁打出最后一下，奖励就归谁');
+[['野怪','每 5 分钟一波，全场 8 只',['一只约 700 逗币','打残了贴近狂按 F 处决'],y=>mob(130,y,1.7),PAPER],
+ ['张豹（小龙）','25:00 前后 1 分钟',['3,000–3,600 逗币'],y=>pic('boss',130,y,150),PAPER],
+ ['朱邪骨勒（大龙）','15:00 前后 1 分钟',['全队变强约 5 分钟','打人、打塔更痛，复活更快'],y=>pic('boss',130,y,150),SOFT]].forEach(([a,b,c,ic,f],i)=>{const y=290+i*250;
+ layer('卡片');h+=card(20,y-116,1040,232,f);layer('图形');h+=ic(y);
+ layer('文字');h+=T(250,y-46,a,54,fill(HEAD))+T(250,y+8,b,38,fill(MUTED));c.forEach((t,j)=>h+=T(250,y+(c.length>1?56:62)+j*46,t,c.length>1?40:46))});
+layer('图形');h+=coin(960,250,40)+coin(900,500,40)+coin(980,500,40)+coin(940,560,40);
+h+=[0,1,2].map(i=>big(900+i*56,790,-90,GREEN,.5)).join('');
+layer('标题');h+=`<rect y="926" width="1080" height="130" fill="${INK}"/>`+T(40,982,'首领随机刷在最北或最南，全场会播报',44,fill('#fff'))+T(40,1034,'朱邪骨勒刷之前 1 分钟，还有一次预告',36,fill('#e9d9bd'));
+done(1112,[720,620]);
+</script>

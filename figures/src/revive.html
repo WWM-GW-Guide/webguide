@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- 倒了怎么办。对应 rules#revive、basics#down -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('倒了怎么办','先看旁边有没有自家奶妈');
+layer('卡片');h+=card(20,300,510,740)+card(550,300,510,740);
+layer('图形');h+=`<path d="M20 384V318a18 18 0 0 1 18 -18h474a18 18 0 0 1 18 18v66Z" fill="${GREEN}"/><path d="M550 384V318a18 18 0 0 1 18 -18h474a18 18 0 0 1 18 18v66Z" fill="${BLUE}"/>`;
+h+=`<g transform="translate(528 210) rotate(90)">${man(0,0,'#8b7a5c','',1.3)}</g>`+T(540,290,'你倒了',38,mid)+line('M450 226H275V282M630 226H805V282','#8b7a5c',10);
+layer('文字');h+=T(275,362,'奶妈在旁边',50,`${mid} ${fill('#fff')}`)+T(805,362,'奶妈远，或喊撤',50,`${mid} ${fill('#fff')}`);
+layer('图形');h+=man(200,470,GREEN,'奶',1.2)+big(275,476,0,GREEN,.5)+man(350,470,BLUE,'',1.2);
+h+=big(275,640,90,'#8b7a5c',.42)+man(200,730,BLUE,'',1.2)+big(300,734,0,BLUE,.6);
+h+=big(275,890,90,'#8b7a5c',.42);
+layer('文字');h+=T(275,586,'等奶妈来扶',46,mid)+T(275,836,'起来先冲刺躲开',46,mid)+T(275,964,'60 秒内再倒',46,`${mid} ${fill(RED)}`)+T(275,1014,'奶妈扶不了，只能复活',38,`${mid} ${fill(RED)}`);
+layer('图形');h+=`<path d="M805 418L890 474H872V530H738V474H720Z" fill="${BLUE}" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round"/><rect x="787" y="488" width="36" height="42" fill="#fff"/>`+big(805,640,90,'#8b7a5c',.42)+pic('outpost',805,730,130)+big(805,890,90,'#8b7a5c',.42);
+layer('文字');h+=T(805,586,'直接复活，回自己家',46,mid)+T(805,836,'占了据点，可以选那里',44,mid)+T(805,964,'从家里出来先上房顶',44,mid)+T(805,1014,'看一眼再走',38,`${mid} ${fill(MUTED)}`);
+layer('标题');h+=`<rect y="1060" width="1080" height="90" fill="${INK}"/>`+T(540,1120,'刚起来别急着开绝技，可能会被吞',46,`${mid} ${fill('#fff')}`);
+done(1206,[280,900],[800,680]);
+</script>

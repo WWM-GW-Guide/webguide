@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- 打鹅站哪。对应 basics#attack、advanced#goose。1 米约 20 像素，广场大小只是示意 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('打鹅站哪','离鹅 10–15 米，背靠墙根');
+const CX=540,CY=680,M=20;
+layer('街道和房子');
+h+=house(-50,170,200,330)+house(-50,520,200,330)+house(-50,870,200,300)+house(930,170,200,330)+house(930,520,200,330)+house(930,870,200,300);
+h+=`<rect x="196" y="170" width="688" height="880" fill="${PAPER}"/><rect x="440" y="1040" width="200" height="160" fill="${PAPER}"/>`;
+h+=line('M196 170V1050H440M884 170V1050H640','#55637a',26);
+layer('距离圈');
+h+=`<circle cx="${CX}" cy="${CY}" r="${12.5*M}" fill="none" stroke="${GREEN}" stroke-opacity=".32" stroke-width="${5*M}"/><circle cx="${CX}" cy="${CY}" r="${15*M}" fill="none" stroke="${GREEN}" stroke-width="5"/><circle cx="${CX}" cy="${CY}" r="${10*M}" fill="none" stroke="${GREEN}" stroke-width="5"/>`;
+h+=`<circle cx="${CX}" cy="${CY}" r="${6*M}" fill="${RED}" fill-opacity=".2" stroke="${RED}" stroke-width="6" stroke-dasharray="18 12"/>`;
+layer('图形');h+=pic('goose_red',CX,CY-14,130)+pic('tree_red',CX,258,150);
+for(const [x,y] of [[262,560],[262,800],[818,560],[818,800]])h+=man(x,y,BLUE,'',.9);
+h+=man(400,880,BLUE,'枪',.95)+man(680,880,BLUE,'枪',.95);
+h+=big(540,1132,-90,BLUE,.8);
+layer('文字');
+h+=pill(540,430,'10–15 米',GREEN,46)+T(CX,CY+104,'红圈，跑开',38,`${mid} ${fill(RED)} ${halo}`);
+h+=T(540,980,'两个八方枪，轮流嘲讽',40,`${mid} ${halo}`);
+h+=T(20,236,'墙根最好',42,`${fill('#17703c')} ${halo}`)+T(20,286,'背后没人',36,halo)+T(20,330,'能翻墙走',36,halo);
+h+=T(1060,236,'别挤鹅边',42,`${end} ${fill(RED)} ${halo}`)+T(1060,286,'人越多',36,`${end} ${halo}`)+T(1060,330,'鹅越硬',36,`${end} ${halo}`);
+h+=T(430,1140,'从门口进来',40,`${end} ${fill(BLUE)} ${halo}`)+T(650,1140,'别在门外对打',40,`${fill(RED)} ${halo}`);
+layer('标题');h+=`<rect y="1200" width="1080" height="84" fill="${INK}"/>`+T(540,1257,'先长按锁定大鹅，免得打到别人身上',44,`${mid} ${fill('#fff')}`);
+done(1340,[320,1010],[780,330]);
+</script>

@@ -98,6 +98,7 @@ details:not([open])>summary h2::after,details:not([open])>summary h3::after{cont
 
 figure{margin:16px 0;text-align:center}
 figure img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+figure.tall img{max-width:min(100%,600px)}
 figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
 .figtabs{margin:16px 0}
 .figtabs .tabs{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- 野怪和首领在哪。对应 rules#boss、basics#jungle。坐标是地图单位，跟战场地图一致 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('野怪和首领在哪','全场 8 只野怪，首领刷在最北或最南');
+layer('地图');const M=mapOf('../../images/maps/gvg-map-marked.jpg',160,80,1130,150,912,.46);
+layer('图形');
+for(const [l,c] of [[[[523.5,470.5],[523.5,631.5],[933.5,470.5],[933.5,631.5]],GREEN],[[[643.5,470.5],[643.5,685.5],[818.5,423.5],[818.5,631.5]],ORANGE]])
+ for(const p of l){const [x,y]=M(...p);h+=`<circle cx="${x}" cy="${y+4}" r="46" fill="#fffaf0" stroke="${c}" stroke-width="8"/>`+mob(x,y,.72)}
+for(const p of [[614,139],[855,976]]){const [x,y]=M(...p);h+=`<circle cx="${x}" cy="${y}" r="56" fill="#fffaf0" stroke="${RED}" stroke-width="8"/>`+pic('boss',x,y,82)}
+for(const p of [[855,139],[614,976]]){const [x,y]=M(...p);h+=`<circle cx="${x}" cy="${y}" r="48" fill="#fffaf0" stroke="#8b7a5c" stroke-width="6"/>`+pic('outpost',x,y,70)}
+layer('文字');
+{let p=M(614,139);h+=pill(p[0]-230,p[1],'首领点',RED,42,30);p=M(855,976);h+=pill(p[0]+230,p[1],'首领点',RED,42,30);
+p=M(855,139);h+=pill(p[0]+210,p[1],'据点','#6b5a42',38,34);p=M(614,976);h+=pill(p[0]-210,p[1],'据点','#6b5a42',38,34);
+p=M(262,551);h+=pill(p[0],p[1],'我们家',BLUE,40,22);p=M(1190,551);h+=pill(p[0],p[1],'对面家',RED,40,22)}
+layer('卡片');h+=card(20,1078,1040,222);
+layer('图形');h+=`<circle cx="66" cy="1130" r="22" fill="#fffaf0" stroke="${GREEN}" stroke-width="8"/><circle cx="66" cy="1194" r="22" fill="#fffaf0" stroke="${ORANGE}" stroke-width="8"/>`;
+layer('文字');h+=T(108,1145,'靠家野（内野），防守队清自家这边的',40)+T(108,1209,'河道野（外野），靠中间大街',40)+T(46,1272,'图上自家在左。自家在右时，左右对调',36,fill(MUTED));
+done(1376,[560,420],[560,900]);
+</script>

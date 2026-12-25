@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- 到点前先喊人。对应 command#calls。约 4:00 的第二次预告没确认 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('到点前先喊人','至少提前 30 秒，前 10 秒人要到位');
+const X=320;
+[['26:00','定好谁清野、谁去张豹','张豹可能提前 1 分钟刷',y=>mob(X-36,y,.9)+pic('boss',X+42,y,82)],['20:30','中场的人满血，车夫别走远','点好中场打完谁去清野',y=>T(X,y+18,'1v1',50,`${mid} ${fill(RED)}`)],
+ ['17:00','听到预告，回家拿鸡','朱邪骨勒。留好再战或釜底抽薪的钱',y=>chick(X-40,y,.8)+pic('boss',X+44,y,82)],['10:30','点名清野','',y=>mob(X,y,.95)],['5:30','点名清野','',y=>mob(X,y,.95)],
+ ['4:00','听有没有第二次预告','没确认每局都有。有就留钱、留人',y=>pic('boss',X,y,88)]].forEach(([t,a,b,ic],i)=>{const y=236+i*138;
+ layer('卡片');h+=card(20,y-62,1040,124,i==0||i==2?SOFT:PAPER);if(i<5)h+=`<path d="M${X} ${y+62}v14" stroke="${LINE}" stroke-width="12"/>`;
+ layer('图形');h+=ic(y);layer('文字');h+=T(208,y+22,t,60,`${end} ${fill(HEAD)}`)+(b?T(430,y-4,a,46)+T(430,y+42,b,34,fill(MUTED)):T(430,y+17,a,46))});
+done(1062,[830,420],[830,800]);
+</script>

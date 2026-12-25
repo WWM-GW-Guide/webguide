@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- 中了对面的招怎么办。对应 advanced#counter、advanced#fudi -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('中了招怎么办','看血条和周围，照着做');
+const X=130;
+[['被双刀禁疗','约 6 秒完全奶不上',['解控，接流星坠火上马','没精元就放狮吼，再没有放吐火','什么都没有：上房顶或进野区'],y=>bar(X-88,y+30,176,30,'#5b4a35')+bar(X-84,y+34,96,22,GREEN)+[-26,0,26].map(d=>line(`M${X+d+12} ${y-50}Q${X+d+8} ${y-12} ${X+d-12} ${y+12}`,RED,11)).join('')],
+ ['被狮吼沉默','放不了技能',['有关键技能要放：先解控','没有：先站到位，等它过去'],y=>man(X-34,y+10,BLUE,'',1.3)+`<path d="M${X+4} ${y-66}h92a12 12 0 0 1 12 12v44a12 12 0 0 1 -12 12h-60l-24 22v-22h-8a12 12 0 0 1 -12 -12v-44a12 12 0 0 1 12 -12Z" fill="${PAPER}" stroke="${MUTED}" stroke-width="6"/>`+cross(X+50,y-32,14,8)],
+ ['被玉扇风墙关住','精元回复少 90%',['两段跳，或者骑龙回马','在墙边处决，也有机会出来'],y=>`<circle cx="${X}" cy="${y}" r="80" fill="#cfe6ea" stroke="#4d9aa8" stroke-width="12" stroke-dasharray="60 16"/>`+man(X,y+10,BLUE,'',.95)],
+ ['对面开釜底抽薪','15 秒内治疗少 60%',['先往外撤，上房顶，15 秒后回来','奶妈：无相金身、大抬、双份奶阵','陌刀：大吸好了就直接反打'],y=>`<path d="M${X-24} ${y-70}h48v46h46v48h-46v46h-48v-46h-46v-48h46Z" fill="${GREEN}" fill-opacity=".45"/>`+big(X,y+14,90,RED,1)]].forEach(([a,b,cs,ic],i)=>{const y=286+i*246;
+ layer('卡片');h+=card(20,y-116,1040,232);layer('图形');h+=ic(y);
+ layer('文字');h+=T(260,y-58,a,50,fill(HEAD))+T(1036,y-60,b,34,`${end} ${fill(MUTED)}`);const o=cs.length>2?0:18;cs.forEach((c,j)=>h+=T(260,y-2+o+j*50,c,42))});
+done(1218,[800,540],[800,1040]);
+</script>

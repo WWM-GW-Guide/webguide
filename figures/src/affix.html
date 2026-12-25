@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- 止戈定音配哪条。对应 prep#affix -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('止戈定音配哪条','先配保命的两条，再堆伤害');
+layer('图形');
+// 人形
+h+=`<g transform="translate(540 610)" fill="#7b8a9d" stroke="#fff" stroke-width="10" paint-order="stroke" stroke-linejoin="round"><path d="M-62 110L-74 400H-14L0 180L14 400H74L62 110Z"/><path d="M-150 -90Q-160 -130 -110 -140H110Q160 -130 150 -90L168 120H118L104 -40V130H-104V-40L-118 120H-168Z"/><circle cy="-220" r="66"/></g>`;
+h+=`<path d="M470 372a70 70 0 0 1 140 0l-10 26h-120Z" fill="${GREEN}" stroke="#fff" stroke-width="6"/><path d="M448 478h184v130q-92 50 -184 0Z" fill="${RED}" stroke="#fff" stroke-width="6"/>`;
+const c=(x,y,w,hh,t,ls,col,n)=>{layer('卡片');h+=card(x,y,w,hh);layer('图形');h+=`<path d="M${x} ${y+72}V${y+18}a18 18 0 0 1 18 -18h${w-36}a18 18 0 0 1 18 18v54Z" fill="${col}"/>`;layer('文字');h+=T(x+(n?78:24),y+52,t,44,fill('#fff'));if(n)h+=`<circle cx="${x+42}" cy="${y+36}" r="25" fill="#fff"/>`+T(x+42,y+50,n,38,`${mid} ${fill(col)}`);ls.forEach((l,i)=>h+=T(x+24,y+122+i*50,l,i&&/^（/.test(l)?32:40,/^（/.test(l)?fill(MUTED):''))};
+layer('连线');h+=line('M370 330H480',GREEN,8)+line('M640 540H700',RED,8)+line('M330 740H380',MUTED,8)+line('M700 790H600V840',MUTED,8);
+c(20,190,350,250,'头盔',['解控强韧','减少解控冷却','（二选一）'],GREEN,2);
+c(700,430,360,210,'胸甲',['减少 35%','武学伤害'],RED,1);
+c(20,640,320,300,'武器',['外功穿透','外功抗性','处决/防反后','回耐力加强韧'],MUTED);
+c(700,700,360,300,'腿和手',['武学增伤','卸势回真气','闪避回耐力','（看习惯选）'],MUTED);
+c(20,970,440,260,'环佩',['外功穿透','外功抗性','自己流派专属的那条'],MUTED);
+layer('标题');h+=`<rect y="1250" width="1080" height="90" fill="${INK}"/>`+T(540,1310,'只想留一条，就留胸甲。流派页写了的按流派页来',44,`${mid} ${fill('#fff')}`);
+done(1396,[800,1140]);
+</script>

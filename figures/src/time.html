@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- 几点干什么。对应 rules#time、basics#jungle。约 3:00 的朱邪骨勒没确认，图上不写 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('几点干什么','看屏幕上方的倒计时，是还剩多久');
+const X=330,Y0=222,S=130;
+[['30:00','开战，拆塔','',o=>tower(X,o+44,.18,RED)],
+ ['27:00','玄元教据点出现','占了可以在那里复活',o=>pic('outpost',X,o,86)],
+ ['25:00','野怪 + 张豹','张豹前后差 1 分钟',o=>mob(X-34,o,.9)+pic('boss',X+42,o,82)],
+ ['20:00','野怪 + 中场 1 对 1','没点到你，等它打完',o=>mob(X-38,o,.9)+T(X+44,o+14,'1v1',38,`${mid} ${fill(RED)} ${halo}`)],
+ ['15:00','野怪 + 朱邪骨勒','前后差 1 分钟，刷之前有预告',o=>mob(X-34,o,.9)+pic('boss',X+42,o,82)],
+ ['10:00','野怪','',o=>mob(X,o,.9)],['5:00','野怪','',o=>mob(X,o,.9)],
+ ['0:00','结束','都没搬到家，比谁把树搬得远',o=>pic('tree_red',X,o,92)]].forEach(([t,a,b,ic],i)=>{const y=Y0+i*S,hot=i==2||i==4;
+ layer('卡片');h+=card(20,y-58,1040,116,hot?SOFT:PAPER);if(i<7)h+=`<path d="M${X} ${y+58}v14" stroke="${LINE}" stroke-width="12"/>`;
+ layer('图形');h+=ic(y);
+ layer('文字');h+=T(218,y+22,t,62,`${end} ${fill(HEAD)}`);h+=b?T(440,y-2,a,46)+T(440,y+42,b,34,fill(MUTED)):T(440,y+17,a,46)});
+done(1262,[850,430],[850,960]);
+</script>

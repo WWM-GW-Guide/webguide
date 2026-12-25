@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- 指挥技能。对应 command#skills。价格和冷却是国际服 2026-11-13 更新后的 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('什么场面，按什么技能','PC 按 K 打开面板');
+let y=170;
+[['拆塔',ORANGE,[['瞅你咋地','打塔伤害 +100%，10 秒',500,90]]],['打鹅',ORANGE,[['拔毛','打鹅伤害 +100%，10 秒',500,90]]],
+ ['搬树',BLUE,[['急行','搬树速度 +100%，10 秒',500,120],['一往无前','树 5 秒挡不住，能冲破风墙',1000,120]]],
+ ['团战',RED,[['釜底抽薪','对面治疗少 60%，15 秒',500,120],['再战','绝技冷却减半，30 秒伤害治疗 +10%',2000,300]]],
+ ['防守',GREEN,[['擒贼擒王','打对面车夫 +40%，10 秒',1000,120],['护城','自家塔和鹅免伤 20 秒',1000,180],['破釜沉舟','1 分钟内，复活时间少 30%',1000,300]]]].forEach(([g,c,rs])=>{const H=rs.length*112-10;
+ layer('卡片');h+=card(20,y,1040,H);layer('图形');h+=`<rect x="20" y="${y}" width="112" height="${H}" rx="18" fill="${c}"/>`;layer('文字');h+=T(76,y+H/2+16,g,46,`${mid} ${fill('#fff')}`);
+ rs.forEach(([a,b,p,cd],i)=>{const m=y+i*112+51;if(i){layer('卡片');h+=line(`M150 ${m-56}H1040`,'#e6dabd',3)}
+  layer('图形');h+=coin(866,m-20,19);layer('文字');h+=T(156,m-8,a,44,fill(c))+T(156,m+38,b,36)+T(1040,m-4,p.toLocaleString('en'),44,end)+T(1040,m+38,'冷却 '+cd+' 秒',32,`${end} ${fill(MUTED)}`)});
+ y+=H+14});
+layer('标题');h+=`<rect y="${y+6}" width="1080" height="130" fill="${INK}"/>`+T(40,y+62,'落后 2 座塔时，两个技能会更强',44,fill('#fff'))+T(40,y+112,'再战：绝技直接转好　破釜沉舟：复活时间少 60%',36,fill('#e9d9bd'));
+done(y+192,[560,500],[560,980]);
+</script>

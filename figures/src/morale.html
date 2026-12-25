@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- 鼓舞士气每级加什么。对应 command#morale。1 级价格没确认，图上不写 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('鼓舞士气，每级加多少','先点到 4 级，基本够用');
+const X=[330,520,700,880],mx=66;
+layer('文字');h+=T(76,216,'等级',34,`${mid} ${fill(MUTED)}`)+T(290,216,'花费',34,`${end} ${fill(MUTED)}`);['打塔打鹅','移速','伤害','推车'].forEach((t,i)=>h+=T(X[i],216,t,34,fill([ORANGE,BLUE,RED,GREEN][i])));
+[['—',8,0,0,0],['1,200',12,6,0,0],['1,500',16,12,0,0],['1,800',20,18,5,7],['2,000',25,24,10,14],['3,000',35,30,15,21],['3,500',45,36,20,28],['4,000',65,42,25,35]].forEach(([c,...v],i)=>{const y=286+i*104;
+ layer('卡片');h+=card(20,y-48,1040,96,i==3?SOFT:PAPER);layer('图形');h+=num(76,y,i+1,i==3?HEAD:'#8b7a5c',32);
+ v.forEach((p,j)=>{if(p)h+=bar(X[j],y+14,p*2.4,20,[ORANGE,BLUE,RED,GREEN][j])});
+ layer('文字');h+=T(290,y+16,c,42,end);v.forEach((p,j)=>{h+=p?T(X[j],y,'+'+p+'%',40):T(X[j],y+14,'–',40,fill('#b9a988'))})});
+layer('标题');h+=`<rect y="1084" width="1080" height="130" fill="${INK}"/>`+T(40,1140,'开场能升 1 级，之后每 3 分钟解锁一级',44,fill('#fff'))+T(40,1190,'没升的会攒着，钱够可以连升。升满共 17,000',36,fill('#e9d9bd'));
+done(1270,[640,480],[640,900]);
+</script>

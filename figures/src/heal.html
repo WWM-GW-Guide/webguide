@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<!-- 奶阵轮流、大抬别叠。对应 command#heal、classes#naima。奶阵持续 10 秒，冷却 60 秒；大抬 3 层少 60%，4 层少 80% -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('奶阵排队放，大抬别叠','6 个奶阵接着放，一分钟不断');
+layer('卡片');h+=card(20,170,1040,560)+card(20,750,1040,470);
+const x0=170,k=850/60;
+for(let i=0;i<6;i++){const y=290+i*66;layer('图形');h+=man(92,y,GREEN,i+1,.72)+bar(x0,y-26,850,52,'#eadfc6')+bar(x0+i*10*k,y-26,10*k,52,GREEN);layer('文字');h+=T(x0+(i*10+5)*k,y+13,'10 秒',36,`${mid} ${fill('#fff')}`)}
+layer('文字');h+=T(48,232,'奶阵：持续 10 秒，冷却 60 秒',46,fill(HEAD));
+[0,10,20,30,40,50,60].forEach(s=>h+=T(x0+s*k,700,s,34,`${mid} ${fill(MUTED)}`));
+h+=T(48,816,'奶扇的大抬，别叠在同一群人身上',46,fill(HEAD));
+[['1–2 层',100],['3 层',40],['4 层',20]].forEach(([n,p],i)=>{const y=890+i*90;layer('图形');h+=bar(220,y-28,640,56,'#eadfc6')+bar(220,y-28,640*p/100,56,p==100?GREEN:RED);layer('文字');h+=T(196,y+15,n,42,end)+T(1032,y+15,p==100?'正常':'少 '+(100-p)+'%',46,end)});
+h+=T(540,1182,'大抬按顺序一个一个放，别一起交',44,mid);
+done(1296,[620,560],[540,1090]);
+</script>

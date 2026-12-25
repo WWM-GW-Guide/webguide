@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- 设置照着改。对应 prep#settings -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('设置照着改','改一次就行，左边是名字，右边是要改成的');
+let y=236;
+[['设置 → 游戏 → 百业战性能设置',[['百业战性能模式','极低'],['特效数量','中'],['其他玩家受击表现','低'],['同屏玩家外观精简','开启'],['同屏玩家人数上限','20'],['止戈屏蔽箭矢残留','开启']]],
+ ['设置 → 画面',[['智能画质','开启'],['场景细分画质设置','开启'],['帧率限制','60'],['插帧、超分辨率、DLSS','关']]],
+ ['锁敌和显示',[['首领距离显示','开'],['选敌方式','屏幕中心选敌'],['自动锁敌、锁敌增强','开'],['滚轮灵敏度','0']]]].forEach(([g,rs])=>{
+ layer('文字');h+=T(30,y,g,46,fill(HEAD));y+=24;
+ rs.forEach(([a,b])=>{layer('卡片');h+=`<rect x="20" y="${y}" width="1040" height="76" rx="10" fill="${PAPER}"/>`;const w=Math.max(220,tw(b,42)+60),off=/^关/.test(b);
+  layer('图形');h+=`<rect x="${1060-w}" y="${y}" width="${w}" height="76" rx="10" fill="${off?'#8b7a5c':INK}"/>`;
+  layer('文字');h+=T(46,y+53,a,42)+T(1060-w/2,y+53,b,42,`${mid} ${fill('#fff')}`);y+=84});y+=66});
+layer('标题');h+=`<rect y="${y-40}" width="1080" height="130" fill="${INK}"/>`+T(40,y+16,'特效数量别调到低，会看不见对面的剑阵',44,fill('#fff'))+T(40,y+68,'打开首领距离显示，拆塔才知道离塔几米',36,fill('#e9d9bd'));
+done(y+146,[520,560],[520,1240]);
+</script>

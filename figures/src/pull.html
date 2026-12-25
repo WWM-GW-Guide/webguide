@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- 被陌刀大吸了怎么办。对应 advanced#counter -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('被陌刀大吸了','先看自己在圈的边上，还是中间');
+const X=540,Y=520;
+layer('图形');h+=`<circle cx="${X}" cy="${Y}" r="330" fill="${RED}" fill-opacity=".14" stroke="${RED}" stroke-width="8"/><circle cx="${X}" cy="${Y}" r="180" fill="${RED}" fill-opacity=".22"/>`;
+for(let a=0;a<360;a+=45){const r=a*Math.PI/180+.35;h+=line(`M${X+Math.cos(r)*300} ${Y+Math.sin(r)*300}Q${X+Math.cos(r+.35)*250} ${Y+Math.sin(r+.35)*250} ${X+Math.cos(r+.55)*200} ${Y+Math.sin(r+.55)*200}`,RED,8,'opacity=".45"')}
+h+=man(X,Y-60,RED,'刀',1.3)+man(X-70,Y+70,BLUE,'',1)+man(X+70,Y+70,BLUE,'',1)+man(X+262,Y-30,BLUE,'',1)+arrow(`M${X+306} ${Y-30}H${X+456}`,GREEN,16);
+h+=man(120,250,BLUE,'',1)+arrow(`M170 280L310 350`,PURPLE,14);
+layer('文字');h+=T(X,Y+162,'中间',44,`${mid} ${fill(HEAD)} ${halo}`)+T(X+262,Y+58,'边上',44,`${mid} ${fill('#17703c')} ${halo}`)+T(20,344,'队友：新悟的',34,halo)+T(20,386,'韦陀正法拍断',34,halo);
+layer('卡片');h+=card(20,880,400,360)+card(440,880,620,360);
+layer('图形');h+=`<path d="M20 960V898a18 18 0 0 1 18 -18h364a18 18 0 0 1 18 18v62Z" fill="${GREEN}"/><path d="M440 960V898a18 18 0 0 1 18 -18h584a18 18 0 0 1 18 18v62Z" fill="${HEAD}"/>`;
+layer('文字');h+=T(220,938,'在边上',46,`${mid} ${fill('#fff')}`)+T(750,938,'在中间',46,`${mid} ${fill('#fff')}`);
+h+=T(220,1060,'解控 + 冲刺',52,mid)+T(220,1124,'冲出去',44,`${mid} ${fill('#17703c')}`);
+h+=T(468,1026,'能处决：解控 + 处决',44)+T(468,1086,'不能：霸体奇术 + 减伤',44)+T(468,1134,'金蟾腾跃、狮吼、流星坠火',34,fill(MUTED))+T(520,1200,'骑龙回马、冲刺都出不去',40,fill(RED));
+layer('图形');h+=cross(488,1186,15,8);
+layer('标题');h+=`<rect y="1260" width="1080" height="90" fill="${INK}"/>`+T(540,1320,'奶妈：马上解控，放小奶阵。大奶阵听指挥',46,`${mid} ${fill('#fff')}`);
+done(1406,[260,760]);
+</script>

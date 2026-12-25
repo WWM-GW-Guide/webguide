@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- 怎么算赢。对应 rules#win、basics#goal -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('怎么算赢','30 人对 30 人，打 30 分钟，按这个顺序来');
+const rows=[['拆塔','至少拆一座，才打得动鹅','三座都拆完更好打',y=>tower(150,y+78,.24,RED)+tower(236,y+78,.24,RED)+tower(322,y+78,.24,RED)],
+['打大鹅','鹅在对面家里','鹅死了，对面的树才能搬',y=>pic('goose_red',236,y,140)],
+['搬树','把对面的发财树','搬进我们家大门，直接赢',y=>pic('tree_red',150,y,130)+big(254,y+6,0,BLUE,.6)+line(`M316 ${y+50}V${y-32}M384 ${y+50}V${y-32}M300 ${y-36}H400`,BLUE,14)]];
+rows.forEach(([a,b,c,ic],i)=>{const y=280+i*250;layer('卡片');h+=card(20,y-105,1040,210,i==2?SOFT:PAPER);
+ layer('图形');h+=ic(y)+num(66,y-54,i+1);if(i<2)h+=big(236,y+126,90,'#8b7a5c',.42);
+ layer('文字');h+=T(440,y-28,a,64,fill(HEAD))+T(440,y+32,b,40)+T(440,y+82,c,40)});
+layer('卡片');h+=card(20,905,1040,110,INK);layer('文字');h+=T(540,976,'时间到了还没搬到家，就比谁搬得更远',46,`${mid} ${fill('#fff')}`);
+done(1090,[830,560]);
+</script>

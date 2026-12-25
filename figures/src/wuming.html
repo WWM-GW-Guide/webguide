@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<!-- 无名蓄力节奏。对应 classes#wuming -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('无名：蓄三道，走两步','一直重复，别站着连蓄');
+layer('卡片');h+=card(20,170,440,330)+card(620,170,440,330);
+const qi=(x,y)=>[0,1,2].map(i=>`<path d="M${x+i*64} ${y-70}q56 70 0 140q22 -70 0 -140Z" fill="${BLUE}" stroke="${BLUE}" stroke-width="10" stroke-linejoin="round"/>`).join('');
+layer('图形');h+=man(120,310,BLUE,'',1.5)+qi(214,300);
+h+=big(540,270,0,GREEN,.8)+big(540,400,180,GREEN,.8);
+const foot=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})" fill="#6b5a42"><ellipse rx="17" ry="28"/><ellipse cy="44" rx="13" ry="14"/></g>`;
+h+=foot(730,310,70)+foot(790,262,70)+foot(870,310,70)+foot(930,262,70);
+layer('文字');h+=T(240,456,'蓄三道剑气',50,mid)+T(840,456,'走两步，回耐力',50,mid);
+layer('标题');h+=`<rect y="520" width="1080" height="90" fill="${INK}"/>`+T(540,580,'站着不动，耐力回得慢，还容易吃菜刀',46,`${mid} ${fill('#fff')}`);
+done(666,[840,420]);
+</script>

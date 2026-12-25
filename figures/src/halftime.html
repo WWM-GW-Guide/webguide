@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<!-- 中场赢了拿什么。对应 rules#halftime、command#halftime -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('赢了中场，拿三样','20:00 双方各上 1 个人，没人上直接判负');
+layer('卡片');h+=card(20,170,510,300)+card(550,170,510,300)+card(20,490,1040,500);
+layer('图形');h+=tower(120,400,.3,RED)+coin(660,330,56);
+layer('文字');h+=T(220,260,'打塔伤害',44)+T(216,346,'+40%',84,fill(GREEN))+T(220,410,'全队，约 2 分钟',36,fill(MUTED));
+h+=T(750,260,'上场的人',44)+T(746,346,'1,000',84,fill(GOLD))+T(750,410,'逗币（约）',36,fill(MUTED));
+h+=T(48,560,'再选一个目标，砍它的血',50,fill(HEAD));
+const hp=(y,ic,t,p)=>{layer('图形');h+=ic+bar(230,y-30,560,60,'#e3b1aa')+bar(230,y-30,560*(100-p)/100,60,RED);layer('文字');h+=T(230,y-48,t,40)+T(1032,y+24,'少 '+p+'%',60,`${end} ${fill(HEAD)}`)};
+hp(684,tower(130,730,.24,RED),'一座活着的塔',60);hp(828,pic('goose_red',130,810,100),'大鹅',20);
+layer('图形');h+=pic('tree_red',130,928,90);layer('文字');h+=T(230,942,'鹅已经死了：我们的树短时间不会被挡',42);
+done(1066,[640,900]);
+</script>

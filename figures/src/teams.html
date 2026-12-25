@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- 30 个人怎么分。对应 basics#teams、command#lineup -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script>
+<script>
+head('30 个人怎么分','具体名单听指挥，5 个人一个小队');
+const five=(x,y,c)=>[[-76,0],[0,0],[76,0],[-38,76]].map(([a,b])=>man(x+a,y+b,c,'',.8)).join('')+man(x+38,y+76,GREEN,'奶',.8);
+layer('卡片');h+=card(20,170,1040,540)+card(20,730,1040,470);
+layer('图形');
+['上路','中路','下路'].forEach((n,i)=>{const x=200+i*340;h+=tower(x,446,.26,RED)+arrow(`M${x} 540V474`,BLUE)+five(x,575,BLUE);layer('文字');h+=T(x+58,410,n,38,fill(RED));layer('图形')});
+layer('文字');h+=T(48,244,'进攻队',60,fill(HEAD))+T(250,242,'15–20 人',48)+T(1032,242,'一路约 5 人',40,`${end} ${fill(MUTED)}`)+T(48,300,'分三路拆塔，拆完一起打鹅、搬树',40);
+h+=T(48,804,'防守队',60,fill(BLUE))+T(250,802,'10–15 人',48)+T(1032,802,'每个小队 1 个奶妈',40,`${end} ${fill(MUTED)}`);
+layer('图形');h+=tower(78,1000,.19,BLUE)+tower(144,1000,.19,BLUE)+tower(210,1000,.19,BLUE)+pic('goose_blue',314,952,92);
+h+=mob(560,950,1.3);h+=chick(836,950,.95)+pic('boss',948,948,100);
+layer('文字');[[210,'守三座塔和鹅','在塔边打'],[560,'清自家野怪','一人一只'],[890,'带鸡打首领','防守队的打野去']].forEach(([x,a,b])=>h+=T(x,1086,a,44,mid)+T(x,1138,b,36,`${mid} ${fill(MUTED)}`));
+layer('卡片');h+=line('M385 890V1150M720 890V1150',LINE,4);
+done(1276,[540,560],[540,1180]);
+</script>
