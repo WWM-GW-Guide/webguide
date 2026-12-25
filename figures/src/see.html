@@ -5,7 +5,7 @@
 head('看到什么，做什么','左边是你看到的，右边照着做');
 const X=130;
 [['塔或鹅变金色','护城，20 秒打不动','拆塔先散开，打鹅听指挥',y=>`<circle cx="${X}" cy="${y}" r="74" fill="url(#glow)"/>`+tower(X,y+58,.24,'url(#gold)')],
- ['鹅脚下出红圈','记得卸掉','来不及就跑开',y=>`<ellipse cx="${X}" cy="${y+34}" rx="86" ry="30" fill="${RED}" fill-opacity=".3" stroke="${RED}" stroke-width="6"/>`+pic('goose_red',X,y-10,92)],
+ ['鹅脚下出红圈','马上躲开','卸势有风险',y=>`<ellipse cx="${X}" cy="${y+34}" rx="86" ry="30" fill="${RED}" fill-opacity=".3" stroke="${RED}" stroke-width="6"/>`+pic('goose_red',X,y-10,92)],
  ['全场灯光闪','30 秒后中场 1 对 1','',y=>`<circle cx="${X}" cy="${y}" r="64" fill="url(#glow)"/>`+line(`M${X} ${y-62}V${y-46}`,INK,8)+`<rect x="${X-30}" y="${y-46}" width="60" height="78" rx="22" fill="${RED}" stroke="#fff" stroke-width="5"/>`+line(`M${X} ${y+34}V${y+56}`,GOLD,8)],
  ['血条上有红色爪子','被禁疗，约 6 秒奶不上','放清风霁月，马上躲开',y=>bar(X-88,y+22,176,30,'#5b4a35')+bar(X-84,y+26,96,22,GREEN)+[-26,0,26].map(d=>line(`M${X+d+12} ${y-52}Q${X+d+8} ${y-14} ${X+d-12} ${y+8}`,RED,11)).join('')],
  ['树突然走不动','10 米内有敌人','先清人',y=>pic('tree_red',X,y,104)+man(X-72,y+34,'#5b1a14','',.6)+man(X+72,y+34,'#5b1a14','',.6)],
