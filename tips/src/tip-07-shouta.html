@@ -11,10 +11,11 @@ const go=(a,b,r0=44,r1=48)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0]),C=Math.cos(
  return `<path d="M${x1} ${y1}L${x2-C*24} ${y2-S*24}" stroke="#fff" stroke-width="20"/><path d="M${x1} ${y1}L${x2-C*24} ${y2-S*24}" stroke="${BLUE}" stroke-width="12"/><path transform="translate(${x2} ${y2}) rotate(${t*180/Math.PI})" d="M0 0L-34 -22V22Z" fill="${BLUE}" stroke="#fff" stroke-width="7" paint-order="stroke"/>`};
 const shot=(a,b,r0=46,r1=44)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0]),C=Math.cos(t),S=Math.sin(t),x1=a[0]+C*r0,y1=a[1]+S*r0,x2=b[0]-C*r1,y2=b[1]-S*r1;
  return `<path d="M${x1} ${y1}L${x2-C*14} ${y2-S*14}" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2-C*14} ${y2-S*14}" stroke="${BLUE}" stroke-width="8" stroke-dasharray="12 17" stroke-linecap="round"/><path transform="translate(${x2} ${y2}) rotate(${t*180/Math.PI})" d="M0 0L-26 -16V16Z" fill="${BLUE}" stroke="#fff" stroke-width="6" paint-order="stroke"/>`};
-// 对面
-const E1=[731,435],E2=[392,412],EN=[232,540],EM1=[612,706],EM2=[462,800],EM3=[620,798];
-// 我们：近战三个，远程三个
-const C1=[448,585],C2=[352,642],C3=[466,706],R1=[160,812],R2=[800,925],R3=[820,290];
+// 两边各一个小队，5 个人。对面：远程主拆、远程、奶妈、近战主拆、近战；我们：近战两个、远程三个
+const E1=[757,435],E2=[392,420],EN=[206,528],EM1=[620,752],EM2=[458,752];
+const C1=[446,590],C2=[340,650],R1=[918,752],R2=[770,948],R3=[820,290];
+// 主拆：黄圈 + 牌子
+const boss=(p,l,r)=>`<circle cx="${p[0]}" cy="${p[1]+2}" r="${r}" fill="#ffd95e" stroke="${RED}" stroke-width="7"/>`+mk(p,l,RED,r/60)+pill(p[0],p[1]-r-12,'主拆',HEAD,30,16);
 layer('街道和房子');
 for(const [y,hh] of [[150,186],[448,250],[724,190],[940,140]]) h+=house(-50,y,L+34,hh);
 for(const [y,hh] of [[150,186],[448,170],[644,280],[950,290]]) h+=house(R+16,y,L+34,hh);
@@ -24,28 +25,31 @@ layer('控制圈');
 h+=`<circle cx="${CX}" cy="${CY}" r="${15*M}" fill="#cfe6d2" stroke="${GREEN}" stroke-width="9"/>`;
 layer('危险区');
 h+=`<defs><pattern id="hz" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="30" fill="#f6c9c1"/><rect width="15" height="30" fill="#dc6a5c"/></pattern></defs><circle cx="${CX}" cy="${CY}" r="122" fill="url(#hz)" stroke="${RED}" stroke-width="7"/>`;
-marks([232,720],[800,1130]);
+marks([232,960],[800,1140]);
 layer('塔');
 h+=tower(CX,CY+60,.25,BLUE);
 layer('箭头');
 // 绕后的远程：一条线打到两排
-{const t=Math.atan2(CY-40-R3[1],CX+40-R3[0])*180/Math.PI;h+=`<g transform="translate(${R3}) rotate(${t})"><path d="M40 -10L500 -58Q524 0 500 58L40 10Z" fill="${BLUE}" fill-opacity=".34"/></g>`;}
-h+=go(C1,E2,44,66)+go(C2,EN)+shot(R1,EM2)+shot(R2,EM3,46,56);
+{const t=Math.atan2(CY-R3[1],EM1[0]+6-R3[0])*180/Math.PI;h+=`<g transform="translate(${R3}) rotate(${t})"><path d="M40 -10L500 -50Q520 0 500 50L40 10Z" fill="${BLUE}" fill-opacity=".34"/></g>`;}
+h+=go(C1,E2,44,66)+go(C2,EN)+shot(R1,EM1,46,62)+shot(R2,EM1,46,66);
+// 近战可以回塔边：白底蓝边的弯箭头
+h+=`<path d="M326 700Q318 770 384 768" fill="none" stroke="${BLUE}" stroke-width="20"/><path d="M326 700Q318 770 384 768" fill="none" stroke="#fff" stroke-width="9"/><path d="M414 766L378 742V792Z" fill="#fff" stroke="${BLUE}" stroke-width="7" stroke-linejoin="round"/>`;
 layer('人');
-h+=mk(E1,'远',RED)+`<circle cx="${E2[0]}" cy="${E2[1]+4}" r="60" fill="#ffe08a" stroke="${RED}" stroke-width="8"/>`+mk(E2,'',RED,1.12)+T(E2[0],E2[1]+34,'主拆',29,`${mid} ${fill('#fff')}`)+mk(EN,'奶',RED)+mk(EM1,'近',RED)+mk(EM2,'近',RED)+mk(EM3,'近',RED);
-h+=mk(C1,'近')+mk(C2,'近')+mk(C3,'近')+mk(R1,'远')+mk(R2,'远')+mk(R3,'远');
+h+=mk(E1,'远',RED)+boss(E2,'远',54)+mk(EN,'奶',RED)+mk(EM1,'近',RED)+boss(EM2,'近',46);
+h+=mk(C1,'近')+mk(C2,'近')+mk(R1,'远')+mk(R2,'远')+mk(R3,'远');
 layer('文字');
 const bl=fill('#174a80');
-h+=T(CX+4,CY-138,'危险区',38,`${mid} ${fill(RED)} ${halo}`);
-h+=T(506,912,'对面打塔，会顺带打到你',32,`${mid} ${fill(RED)} ${halo}`)+pill(CX,CY+15*M,'守住这一圈',GREEN,36);
-h+=T(22,384,'先缠住主拆',38,halo)+T(22,426,'再打奶妈、远程',34,halo);
-h+=T(1060,580,'赶到 15 米外',36,`${end} ${halo}`)+T(1060,622,'打塔少 70%',36,`${end} ${halo}`);
-h+=T(22,900,'靠着房子站',36,`${bl} ${halo}`)+T(22,940,'拿房子当掩体',36,`${bl} ${halo}`);
-h+=T(806,1004,'站远点，打贴塔的',34,`${mid} ${bl} ${halo}`);
+h+=T(CX+20,CY-138,'危险区',38,`${mid} ${fill(RED)} ${halo}`);
+h+=T(516,912,'对面打塔，会顺带打到你',32,`${mid} ${fill(RED)} ${halo}`)+pill(CX,CY+15*M,'守住这一圈',GREEN,36);
+h+=T(22,384,'近战去追',36,`${bl} ${halo}`)+T(22,426,'远程主拆、奶妈',36,`${bl} ${halo}`);
+h+=T(22,790,'需要时回塔边',36,`${bl} ${halo}`)+T(22,832,'集火近战',36,`${bl} ${halo}`);
 h+=T(1060,384,'绕到对面身后',36,`${end} ${bl} ${halo}`)+T(1060,424,'两排一起打',36,`${end} ${bl} ${halo}`);
+h+=T(1060,580,'赶到 15 米外',36,`${end} ${fill('#17703c')} ${halo}`)+T(1060,622,'打塔少 70%',36,`${end} ${fill('#17703c')} ${halo}`);
+h+=T(1060,838,'靠着房子站',36,`${end} ${bl} ${halo}`)+T(1060,880,'拿房子当掩体',36,`${end} ${bl} ${halo}`);
+h+=T(800,1030,'站远点，打贴塔的',34,`${mid} ${bl} ${halo}`);
 layer('两边的家');
 h+=T(CX-76,272,'对面家',62,`${end} ${fill(RED)} ${halo}`)+big(CX,252,-90,RED);
 h+=T(CX-76,1170,'我们家',62,`${end} ${fill(BLUE)} ${halo}`)+big(CX,1148,90,BLUE);
-frame('怎么守塔','找出对面的主拆，别让他安心打塔','防守队看','赶出 15 米就够，别追太远，追不追听指挥。','血少没奶妈？上塔再下来，血就满了','自家在左在右，都这样看');
+frame('怎么守塔','别都挤塔下，让对面没法安心打塔','防守队看','赶出 15 米就够，别追太远，追不追听指挥。','血少没奶妈？上塔再下来，血就满了','自家在左在右，都这样看');
 draw();
 </script>
