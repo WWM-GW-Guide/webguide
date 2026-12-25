@@ -39,6 +39,7 @@ IMAGES = {  # 配图名称 → 相对 images/ 的路径
     "战场地图 · 自家在右": "maps/gvg-map-marked-mirror.jpg",
     "搬树路线与护树阵型": "tactics/gvg-tactic-3-tree.jpg",
     "怎么守塔": "../tips/out/tip-07-shouta.png",
+    "怎么打鹅": "../tips/out/tip-08-dae.png",
     "看懂屏幕": "screenshots/hud-guide.jpg",
     "百业战性能设置": "screenshots/settings-gvg-performance.jpg",
     "画面设置（止戈场景）": "screenshots/settings-graphics-zhige.jpg",
