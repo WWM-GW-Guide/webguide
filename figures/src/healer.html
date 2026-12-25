@@ -5,8 +5,8 @@
 head('奶妈：碰到什么放什么','先保住自己，再奶别人');
 const X=116;
 [['开局','放奶阵回满精元，再切回来','先换带一重君臣药的配置',y=>`<circle cx="${X}" cy="${y}" r="50" fill="${GREEN}" fill-opacity=".25" stroke="${GREEN}" stroke-width="6"/>`+man(X,y+4,GREEN,'奶',.8)],
- ['打塔、打鹅','看准机会放大抬','队友受到的治疗少一半，普通治疗奶不住',y=>tower(X-34,y+46,.18,RED)+pic('goose_red',X+42,y,70)],
- ['鹅放红圈','直接跑，别想着卸','',y=>`<ellipse cx="${X}" cy="${y+28}" rx="72" ry="24" fill="${RED}" fill-opacity=".3" stroke="${RED}" stroke-width="6"/>`+pic('goose_red',X,y-6,72)],
+ ['打塔、打鹅','看准机会放大抬','打鹅时，只让指定的两三个奶妈放',y=>tower(X-34,y+46,.18,RED)+pic('goose_red',X+42,y,70)],
+ ['鹅放红圈','记得卸掉','来不及就跑开',y=>`<ellipse cx="${X}" cy="${y+28}" rx="72" ry="24" fill="${RED}" fill-opacity=".3" stroke="${RED}" stroke-width="6"/>`+pic('goose_red',X,y-6,72)],
  ['护城快结束','先交一个武学技或大抬','再进场，免得一进去就残',y=>`<circle cx="${X}" cy="${y}" r="58" fill="url(#glow)"/>`+tower(X,y+46,.19,'url(#gold)')],
  ['中场前几秒','放武学技，拉人，铺奶阵','前一两秒把倒下的人拉起来',y=>T(X,y+18,'1v1',50,`${mid} ${fill(RED)}`)],
  ['被大吸','马上解控，放小奶阵','大奶阵听指挥',y=>`<circle cx="${X}" cy="${y}" r="52" fill="${RED}" fill-opacity=".2" stroke="${RED}" stroke-width="6"/>`+man(X,y+4,RED,'刀',.8)],
