@@ -50,7 +50,7 @@ for(const [d,m,r] of [[180,5.6,90],[208,5.9,118],[152,5.9,62]]){const [x,y]=P(d,
 // 前 / 后
 h+=T(CX-112,CY+142,'前面也能站',40,`${mid} style="fill:#9a4a08" ${halo}`)+T(CX-100,CY+182,'更疼，看好血量',30,`${mid} ${halo}`);
 h+=T(CX+118,CY+142,'后面更安全',40,`${mid} style="fill:#17703c" ${halo}`);
-h+=T(CX+148,CY-50,'近战贴背后',34,`${mid} ${halo}`)+T(CX+130,CY+76,'会喷火',30,`${mid} style="fill:#b4530f" ${halo}`);
+h+=T(CX+152,CY-50,'近战可贴近',34,`${mid} ${halo}`)+T(CX+146,CY+76,'小心喷火',34,`${mid} style="fill:#b4530f" ${halo}`);
 // 自己人
 h+=man(0,5.2,BLUE,'',.74);
 for(const d of [-43,24,150]) h+=man(d,12.5,BLUE);
@@ -69,7 +69,7 @@ h+=`<g fill="none" stroke-linecap="round"><path d="${way}" stroke="#fff" stroke-
 for(const [x,y] of [[48,872],[128,872],[88,858],[64,912],[112,912]]) h+=manAt(x,y,BLUE,'',.74);
 h+=T(CX,1172,'从旁边绕到塔后',44,`${mid} style="fill:${BLUE}" ${halo}`);
 // 标题、底栏
-h+=`<rect width="1080" height="170" fill="#9c2f24"/>`+T(40,92,'拆塔站哪',80,'style="fill:#fff"')+T(42,148,'离塔 11–14 米，塔后更安全',42,'style="fill:#ffe9c9"');
+h+=`<rect width="1080" height="170" fill="#9c2f24"/>`+T(40,92,'拆塔站哪',80,'style="fill:#fff"')+T(42,148,'远程离塔 11–14 米，近战可以贴近打',42,'style="fill:#ffe9c9"');
 h+=`<rect x="846" y="34" width="194" height="70" rx="35" fill="#ffe9c9"/>`+T(943,84,'进攻队看',40,`${mid} style="fill:#9c2f24"`);
 h+=`<rect y="1218" width="1080" height="132" fill="#2a2320"/>`+T(40,1274,'塔上有敌人，塔才会转。转了就跟着换位置。',44,'style="fill:#fff"')
  +T(40,1326,'看距离：设置里打开「首领距离显示」',32,'style="fill:#e9d9bd"')+T(1040,1326,'自家在右时，左右反过来看',28,`${end} style="fill:#e9d9bd"`);
