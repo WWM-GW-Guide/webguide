@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- 一图流：怎么打鹅。我们家在下，对面家在上。
+     广场照战场地图右边那个家描的（逆时针转 90°）：宽的倒梯形，下面三个入口，上面是大殿和发财树。地图裁图 1 像素 = 这里 1.55 像素。
+     意思：一队在鹅左边，二队在鹅前面，三队在鹅右边；鹅会走，三个队跟着鹅一起移。每队 5 个人：近战主拆围着鹅，远程站外面，奶妈在队伍中间，剩下的近战去追对面的无名、尘尘、奶妈。 -->
+<meta charset="utf-8"><link rel="stylesheet" href="tip.css"><body></body><script src="tip.js"></script>
+<script>
+const S=1.55,Y0=940,GX=540,GY=622,K=.74;
+// 地图裁图坐标 → 画面坐标
+const p=(x,y)=>[540+(y-505)*S,Y0-(x-305)*S];
+const poly=(pts,o)=>`<path d="M${pts.map(a=>p(...a).join(' ')).join('L')}Z" ${o}/>`;
+const mk=(q,l,c=BLUE,k=K)=>man(q[0],q[1],c,l,k);
+// 绕着鹅的位置：角度（0 右，90 下，180 左）和半径
+const at=(deg,r,x=GX,y=GY)=>[x+Math.cos(deg*Math.PI/180)*r,y+Math.sin(deg*Math.PI/180)*r];
+// 一个队的扇形区域
+const zone=(x,y,a,b,r0,r1,o)=>{const A=at(a,r1,x,y),B=at(b,r1,x,y),C=at(b,r0,x,y),D=at(a,r0,x,y);return `<path d="M${A}A${r1} ${r1} 0 0 1 ${B}L${C}A${r0} ${r0} 0 0 0 ${D}Z" ${o}/>`};
+const go=(a,b,r0=40,r1=44)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0]),C=Math.cos(t),N=Math.sin(t),x1=a[0]+C*r0,y1=a[1]+N*r0,x2=b[0]-C*r1,y2=b[1]-N*r1;
+ return `<path d="M${x1} ${y1}L${x2-C*22} ${y2-N*22}" stroke="#fff" stroke-width="19"/><path d="M${x1} ${y1}L${x2-C*22} ${y2-N*22}" stroke="${BLUE}" stroke-width="11"/><path transform="translate(${x2} ${y2}) rotate(${t*180/Math.PI})" d="M0 0L-32 -20V20Z" fill="${BLUE}" stroke="#fff" stroke-width="7" paint-order="stroke"/>`};
+const TEAMS=[['一队',134,226],['二队',46,134],['三队',-46,46]];
+const zst=`fill="#bcd3ec" fill-opacity=".62" stroke="${BLUE}" stroke-width="5" stroke-linejoin="round"`;
+
+layer('路和房子');
+const road='#fffdf8',edge='#c9b792';
+const path=(d,w)=>`<path d="${d}" fill="none" stroke="${edge}" stroke-width="${w+14}"/><path d="${d}" fill="none" stroke="${road}" stroke-width="${w}"/>`;
+const L1=p(357,252),R1=p(357,758);
+h+=path(`M${L1}L${L1[0]-240} ${L1[1]+165}M${R1}L${R1[0]+240} ${R1[1]+165}`,84)+path('M540 900V1230',150);
+layer('广场');
+h+=poly([[305,295],[305,690],[412,785],[435,765],[735,765],[735,695],[690,695],[690,315],[735,315],[735,240],[435,240],[410,225]],`fill="#f8e4df" stroke="#55637a" stroke-width="20" stroke-linejoin="round"`);
+layer('大殿和门');
+const roof=(x,y,w,hh,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}" rx="6" fill="#7b8a9d" stroke="#55637a" stroke-width="5"/><path d="M${-w/2+12} 0H${w/2-12}" stroke="#55637a" stroke-width="6" stroke-linecap="round"/></g>`;
+h+=roof(540,254,590,178);
+h+=roof(540,Y0+18,210,46)+roof(L1[0]-2,L1[1]+8,190,60,56)+roof(R1[0]+2,R1[1]+8,190,60,-56);
+marks([300,880],[800,520]);
+layer('三个队的位置');
+for(const [,a,b] of TEAMS) h+=zone(GX,GY,a+3,b-3,64,268,zst);
+layer('鹅和树');
+h+=img('tree_red',540,326,128,128)+img('goose_red',GX,GY-4,112,112);
+layer('箭头');
+const E1=[206,420],E2=[874,420],E3=[842,868];
+const C1=at(217,232),C2=at(49,236),C3=at(-37,232);
+h+=go(C1,E1)+go(C2,E3)+go(C3,E2);
+layer('人');
+// 我们：每队 近战主拆（黄圈）、奶妈、远程两个、追人的近战
+const boss=q=>`<circle cx="${q[0]}" cy="${q[1]+2}" r="38" fill="#ffd95e" stroke="${BLUE}" stroke-width="6"/>`+mk(q,'近',BLUE,.62);
+h+=boss(at(180,108))+mk(at(180,178),'奶')+mk(at(196,234),'远')+mk(at(153,226),'远')+mk(C1,'近');
+h+=boss(at(90,108))+mk(at(90,182),'奶')+mk(at(122,230),'远')+mk(at(73,236),'远')+mk(C2,'近');
+h+=boss(at(0,108))+mk(at(0,178),'奶')+mk(at(-16,234),'远')+mk(at(27,226),'远')+mk(C3,'近');
+h+=mk(E1,'敌',RED)+mk(E2,'敌',RED)+mk(E3,'敌',RED);
+layer('文字');
+const bl=fill('#174a80'),rd=fill(RED);
+h+=pill(212,GY+8,'一队',BLUE,38,20)+pill(GX,GY+272,'二队',BLUE,38,20)+pill(868,GY+8,'三队',BLUE,38,20);
+h+=T(E1[0],E1[1]-44,'无名',32,`${mid} ${rd} ${halo}`)+T(E2[0],E2[1]-44,'奶妈',32,`${mid} ${rd} ${halo}`)+T(E3[0],E3[1]-44,'尘尘',32,`${mid} ${rd} ${halo}`);
+h+=T(540,440,'剩下的近战，去追',34,`${mid} ${bl} ${halo}`)+T(540,482,'无名、尘尘、奶妈',34,`${mid} ${bl} ${halo}`);
+h+=T(22,1036,'黄圈主拆：围着鹅打',34,`${bl} ${halo}`)+T(22,1080,'远程：站在外圈打',34,`${bl} ${halo}`)+T(22,1124,'奶妈：站在队伍中间',34,`${bl} ${halo}`);
+layer('鹅走队形也走');
+// 小图：鹅往右走，三个队保持原来的方位
+const mini=(x,y,o)=>`<g opacity="${o}">`+TEAMS.map(([n,a,b],i)=>{const q=at((a+b)/2,45,x,y);return zone(x,y,a+4,b-4,23,68,`fill="#bcd3ec" stroke="${BLUE}" stroke-width="4" stroke-linejoin="round"`)+T(q[0],q[1]+11,'123'[i],34,`${mid} ${bl}`)}).join('')+img('goose_red',x,y-3,46,46)+`</g>`;
+h+=`<rect x="640" y="992" width="418" height="212" rx="18" fill="#fffdf8" stroke="${edge}" stroke-width="5"/>`+T(849,1038,'鹅走，三个队一起走',34,`${mid} ${bl}`);
+h+=mini(728,1118,.45)+big(846,1116,0,GOLD,.6)+mini(966,1118,1);
+layer('两边的家');
+h+=T(540,238,'对面家',62,`${mid} ${rd} ${halo}`);
+h+=T(464,1190,'我们家',54,`${end} ${fill(BLUE)} ${halo}`)+big(540,1140,90,BLUE,.9);
+frame('怎么打鹅','一队左，二队中，三队右','进攻队看','鹅会走，三个队跟着鹅一起移，队形别散。','鹅的第一招是红圈，卸掉或跑开','自家在左在右，都这样看');
+draw();
+</script>
