@@ -9,11 +9,10 @@ const X=116;
  ['鹅放红圈','直接跑，别想着卸','',y=>`<ellipse cx="${X}" cy="${y+28}" rx="72" ry="24" fill="${RED}" fill-opacity=".3" stroke="${RED}" stroke-width="6"/>`+pic('goose_red',X,y-6,72)],
  ['护城快结束','先交一个武学技或大抬','再进场，免得一进去就残',y=>`<circle cx="${X}" cy="${y}" r="58" fill="url(#glow)"/>`+tower(X,y+46,.19,'url(#gold)')],
  ['中场前几秒','放武学技，拉人，铺奶阵','前一两秒把倒下的人拉起来',y=>T(X,y+18,'1v1',50,`${mid} ${fill(RED)}`)],
- ['听到 3','切伞，开回耐力的绝技','站开一点',y=>num(X,y,'3',INK,46)],
  ['被大吸','马上解控，放小奶阵','大奶阵听指挥',y=>`<circle cx="${X}" cy="${y}" r="52" fill="${RED}" fill-opacity=".2" stroke="${RED}" stroke-width="6"/>`+man(X,y+4,RED,'刀',.8)],
  ['听到对面禁疗','无相金身 + 小奶阵','别靠近',y=>[-26,0,26].map(d=>line(`M${X+d+14} ${y-36}Q${X+d+8} ${y} ${X+d-14} ${y+36}`,RED,11)).join('')],
  ['对面开釜底抽薪','无相金身 + 大抬 + 双份奶阵','15 秒内治疗少 60%',y=>`<path d="M${X-18} ${y-50}h36v32h32v36h-32v32h-36v-32h-32v-36h32Z" fill="${GREEN}" fill-opacity=".45"/>`+big(X,y+8,90,RED,.72)]].forEach(([a,b,c,ic],i)=>{const y=236+i*140;
  layer('卡片');h+=card(20,y-64,1040,128);layer('图形');h+=ic(y);
  layer('文字');h+=T(220,y-24,a,36,fill(MUTED))+T(220,y+(c?20:28),b,44,fill(HEAD));if(c)h+=T(220,y+54,c,32)});
-done(1490,[860,520],[860,1080]);
+done(1350,[860,520],[860,1010]);
 </script>
