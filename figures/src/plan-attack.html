@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- 开局怎么进攻（30:00）。底图是去掉文字图标的战场地图 gvg-map-clean.jpg，坐标是地图单位 1430×1100 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script><script src="plan.js"></script>
+<script>
+head('开局怎么进攻','30:00 开战，三个队各走一路','进攻队看');
+// 第 1 步：出门，各去一座塔
+step(150,1,'一队走上路，二队走中路，三队走下路');
+let M=planMap(236,170,290,1110,526);
+layer('图形');
+const go=(...p)=>path(M,p);
+h+=arrow(go([330,492],[382,450],[425,389],[491,355],[800,355]),BLUE,16)+arrow(go([345,557],[800,557]),BLUE,16)+arrow(go([330,622],[367,664],[418,715],[491,760],[800,760]),BLUE,16);
+for(const y of [352,551,762]){const [a,b]=M(900,y),[c,d]=M(562,y);h+=ring(a,b,54,GREEN)+tower(a,b+44,.19,RED)+tower(c,d+30,.13,BLUE)}
+h+=pic('tree_red',...M(1206,545),78)+pic('goose_red',...M(1158,553),74);
+[['一队',355],['二队',557],['三队',760]].forEach(([t,y])=>h+=squad(...M(690,y),t));
+layer('文字');h+=home(M);
+// 第 2 步：放大右半边
+step(762,2,'三座塔都拆完，人到齐再进去打鹅');
+M=planMap(848,690,318,620,822);
+layer('图形');
+h+=arrow(go([850,355],[969,357],[1020,384],[1085,450],[1128,488]),BLUE,18)+arrow(go([850,557],[1112,557]),BLUE,18)+arrow(go([850,760],[969,757],[1027,715],[1085,662],[1128,626]),BLUE,18);
+for(const y of [352,551,762]){const [a,b]=M(824,y);h+=`<g opacity=".45">${tower(a,b+52,.21,RED)}</g>`+cross(a,b,34,14)}
+h+=pic('tree_red',...M(1212,540),130)+pic('goose_red',...M(1158,556),120);
+[['一队',990,360],['二队',990,557],['三队',990,752]].forEach(([t,x,y])=>h+=squad(...M(x,y),t,54));
+layer('文字');
+{const [a]=M(1186,0);h+=pill(a,M(0,650)[1],'对面家',RED,40,20)}
+strip(1670,'先拆完的队，去帮旁边还没拆完的那路','图上自家在左');
+done(1856,[620,560],[300,1250]);
+</script>
