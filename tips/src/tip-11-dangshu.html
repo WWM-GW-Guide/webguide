@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- 一图流：怎么挡树。街道竖着走，对面在搬我们的蓝树，往上走，上面是对面家。跟「怎么搬树」是同一个场面，换成我们来挡。对应 chapters/04-advanced（#block）、01-rules（#tree）。
+     意思：只有二队贴着树：陌刀顶在车夫面前按住防御，奶妈在后面奶他，近战打车夫。一队、三队在两边靠着房子，跟树保持距离，远程斜着集火车夫，近战去骚扰对面的奶妈和远程。
+     我们每队陌刀 1、近战 1、远程 2、奶妈 1；对面照「怎么搬树」的搭配。
+     还没问过：挡树的是二队；危险区只让陌刀进；近战打车夫还是打别人。 -->
+<meta charset="utf-8"><link rel="stylesheet" href="tip.css"><body></body><script src="tip.js"></script>
+<script>
+const CX=540,CY=832,M=18,L=128,R=952;
+const mk=(q,l,c=BLUE,k=.7)=>man(q[0],q[1],c,l,k);
+const go=(a,b,r0=40,r1=44)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0]),C=Math.cos(t),N=Math.sin(t),x1=a[0]+C*r0,y1=a[1]+N*r0,x2=b[0]-C*r1,y2=b[1]-N*r1;
+ return `<path d="M${x1} ${y1}L${x2-C*22} ${y2-N*22}" stroke="#fff" stroke-width="19"/><path d="M${x1} ${y1}L${x2-C*22} ${y2-N*22}" stroke="${BLUE}" stroke-width="11"/><path transform="translate(${x2} ${y2}) rotate(${t*180/Math.PI})" d="M0 0L-32 -20V20Z" fill="${BLUE}" stroke="#fff" stroke-width="7" paint-order="stroke"/>`};
+const shot=(a,b,r0,r1)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0]),C=Math.cos(t),N=Math.sin(t),x1=a[0]+C*r0,y1=a[1]+N*r0,x2=b[0]-C*r1,y2=b[1]-N*r1;
+ return `<path d="M${x1} ${y1}L${x2-C*14} ${y2-N*14}" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2-C*14} ${y2-N*14}" stroke="${BLUE}" stroke-width="8" stroke-dasharray="12 17" stroke-linecap="round"/><path transform="translate(${x2} ${y2}) rotate(${t*180/Math.PI})" d="M0 0L-26 -16V16Z" fill="${BLUE}" stroke="#fff" stroke-width="6" paint-order="stroke"/>`};
+layer('街道和房子');
+for(const [y,hh] of [[150,186],[448,250],[724,190],[940,140]]) h+=house(-50,y,L+34,hh);
+for(const [y,hh] of [[150,186],[448,170],[644,280],[950,290]]) h+=house(R+16,y,L+34,hh);
+h+=`<rect x="${L}" y="170" width="${R-L}" height="1050" fill="#fffdf8"/><path d="M${L} 170V1220M${R} 170V1220" stroke="#c9b792" stroke-width="8"/>`;
+for(let i=1;i<6;i++) h+=`<path d="M${L+i*(R-L)/6} ${i%2?120:180}V1220" stroke="#ebe2cd" stroke-width="5" stroke-dasharray="112 16"/>`;
+marks([330,300],[800,1150]);
+const X=[196,560],Y=[884,560],B=[540,668],C=[540,792],N=[792,836];
+layer('几个队的位置');
+const zst=`fill="#a9c7e8" fill-opacity=".5" stroke="${BLUE}" stroke-width="4" stroke-opacity=".55"`;
+h+=`<ellipse cx="${CX}" cy="640" rx="236" ry="156" ${zst}/><ellipse cx="228" cy="700" rx="94" ry="236" ${zst}/><ellipse cx="852" cy="700" rx="94" ry="236" ${zst}/>`;
+layer('树周围 10 米');
+h+=`<circle cx="${CX}" cy="852" r="190" fill="none" stroke="#fff" stroke-width="12"/><circle cx="${CX}" cy="852" r="190" fill="none" stroke="${GOLD}" stroke-width="7" stroke-dasharray="20 12"/>`;
+layer('车夫面前的危险区');
+h+=`<defs><pattern id="hz" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="30" fill="#f6c9c1"/><rect width="15" height="30" fill="#dc6a5c"/></pattern></defs><ellipse cx="${CX}" cy="708" rx="128" ry="92" fill="url(#hz)" stroke="${RED}" stroke-width="6"/>`;
+layer('奶圈');
+h+=`<circle cx="${CX}" cy="562" r="126" fill="#7cc58f" fill-opacity=".45" stroke="${GREEN}" stroke-width="5"/>`;
+layer('树');
+h+=img('tree_blue',CX+6,906,150,140);
+layer('箭头');
+// 一队、三队的远程斜着打车夫，沿路的敌人一起打到
+const fan=(a,b,L)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;return `<g transform="translate(${a}) rotate(${t})"><path d="M42 -14L${L} -48Q${L+22} 0 ${L} 48L42 14Z" fill="${BLUE}" fill-opacity=".3" stroke="${BLUE}" stroke-width="3" stroke-opacity=".7"/></g>`};
+h+=fan(X,C,402)+fan(Y,C,402)+shot(X,C,46,300)+shot(Y,C,46,300)+go(N,[694,944],38,30)+go([652,790],C,24,28);
+// 对面要往上搬，被陌刀顶住
+h+=`<path d="M530 762V742H514L540 716L566 742H550V762Z" fill="${RED}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;
+layer('人');
+const e=(x,y,l)=>mk([x,y],l,RED,.6),w=(x,y,l)=>mk([x,y],l,BLUE,.66),x=(q,l)=>`<circle cx="${q[0]}" cy="${q[1]+2}" r="35" fill="#fff" stroke="${BLUE}" stroke-width="6"/>`+mk(q,l,BLUE,.6);
+// 对面三个小队，15 个人，照「怎么搬树」的搭配：护树队陌刀扛树、近战 1、远程 1、奶妈 2；另外两队各陌刀 1、近战 1、远程 1、奶妈 2
+h+=mk(C,'陌',RED,.74)+e(448,728,'近')+e(446,858,'奶')+e(366,936,'远')+e(694,944,'奶');
+h+=e(462,652,'陌')+e(330,650,'近')+e(176,434,'远')+e(400,420,'奶')+e(272,752,'奶');
+h+=e(618,652,'陌')+e(752,648,'近')+e(904,434,'远')+e(680,420,'奶')+e(808,742,'奶');
+// 二队挡树：陌刀顶在车夫面前，奶妈在他后面，近战打车夫，远程两个
+h+=x(B,'陌')+`<path d="M488 706Q540 728 592 706" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M488 706Q540 728 592 706" fill="none" stroke="${BLUE}" stroke-width="11" stroke-linecap="round"/>`;
+h+=w(540,560,'奶')+w(652,790,'近')+w(386,584,'远')+w(694,584,'远');
+// 一队、三队在两边，跟树保持距离，靠着房子
+h+=x(X,'远')+w(190,684,'远')+w(256,506,'陌')+w(278,830,'近')+w(196,850,'奶');
+h+=x(Y,'远')+w(890,684,'远')+w(824,506,'陌')+x(N,'近')+w(886,850,'奶');
+layer('文字');
+const bl=fill('#174a80'),rd=fill(RED),gr=fill('#17703c');
+h+=pill(CX,484,'二队挡树',BLUE,36,18)+pill(228,944,'一队',BLUE,36,18)+pill(852,944,'三队',BLUE,36,18);
+h+=T(CX,240,'对面家',48,`${mid} ${rd} ${halo}`);
+h+=T(144,300,'陌刀顶在车夫面前',34,`${bl} ${halo}`)+T(144,342,'按住防御，不让他走',34,`${bl} ${halo}`);
+h+=T(938,300,'车夫面前是危险区',34,`${end} ${rd} ${halo}`)+T(938,342,'别的人别站进去',34,`${end} ${rd} ${halo}`);
+h+=T(144,1066,'奶妈奶住陌刀',34,`${gr} ${halo}`)+T(144,1108,'自己别上去挡',34,`${gr} ${halo}`);
+h+=T(938,1066,'近战混进去',34,`${end} ${bl} ${halo}`)+T(938,1108,'骚扰奶妈和远程',34,`${end} ${bl} ${halo}`);
+frame('怎么挡树','二队贴着树挡，一队三队在两边打','防守队看','一起集火车夫，让树走不动。','黄圈是树周围 10 米，有我们的人就走得慢','自家在左在右，都这样看');
+draw();
+</script>

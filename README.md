@@ -26,7 +26,7 @@
 | `chapters/_待办.md` | 还没确认、还缺的内容。下划线开头的文件不发布 |
 | `tips/` | 一图流（贴 Discord 的单张图）的清单和草稿，不发布 |
 | `figures/src/` | 正文配图的源文件，一张图一个 html。改完运行 `python3 figures/src/export.py 图名` |
-| `images/` | 配图：`figures/` 正文配图（导出的，别手改），`maps/` 战场地图，`tactics/` 整张地图的战术示意图，`screenshots/` 游戏截图。网页里显示的小图 `*-lite.jpg` 在生成网站时自动做 |
+| `images/` | 配图：`figures/` 正文配图（导出的，别手改），`maps/` 战场地图，`screenshots/` 游戏截图。网页里显示的小图 `*-lite.jpg` 在生成网站时自动做 |
 | `tips/src/export.py` | 导出一图流：全尺寸 PNG、分图层 PSD、小图 JPG |
 | `build_site.py` | 生成网站（输出到 `_site/`，不提交） |
 | `site/` | 网页模板、样式、脚本 |
