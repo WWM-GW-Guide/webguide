@@ -17,10 +17,10 @@ for(const [y,hh] of [[150,186],[448,170],[644,280],[950,290]]) h+=house(R+16,y,L
 h+=`<rect x="${L}" y="170" width="${R-L}" height="1050" fill="#fffdf8"/><path d="M${L} 170V1220M${R} 170V1220" stroke="#c9b792" stroke-width="8"/>`;
 for(let i=1;i<6;i++) h+=`<path d="M${L+i*(R-L)/6} ${i%2?120:180}V1220" stroke="#ebe2cd" stroke-width="5" stroke-dasharray="112 16"/>`;
 marks([250,440],[800,1130]);
-layer('车夫危险区');
-h+=`<defs><pattern id="hz" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="30" fill="#f6c9c1"/><rect width="15" height="30" fill="#dc6a5c"/></pattern></defs>`;
 layer('树周围 10 米');
 h+=`<circle cx="${CX}" cy="${CY}" r="${10*M}" fill="#cfe6d2" fill-opacity=".75" stroke="${GREEN}" stroke-width="7" stroke-dasharray="20 12"/>`;
+layer('车夫危险区');
+h+=`<defs><pattern id="hz" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="30" fill="#f6c9c1"/><rect width="15" height="30" fill="#dc6a5c"/></pattern></defs>`;
 h+=`<ellipse cx="${CX}" cy="742" rx="122" ry="132" fill="url(#hz)" stroke="${RED}" stroke-width="6"/>`;
 layer('几个队的位置');
 const zst=`fill="#a9c7e8" fill-opacity=".5"`,z2=`fill="#6fa3da" fill-opacity=".5"`;
