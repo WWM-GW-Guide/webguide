@@ -17,7 +17,7 @@ for(const [y,hh] of [[150,186],[448,250],[724,190],[940,140]]) h+=house(-50,y,L+
 for(const [y,hh] of [[150,186],[448,170],[644,280],[950,290]]) h+=house(R+16,y,L+34,hh);
 h+=`<rect x="${L}" y="170" width="${R-L}" height="1050" fill="#fffdf8"/><path d="M${L} 170V1220M${R} 170V1220" stroke="#c9b792" stroke-width="8"/>`;
 for(let i=1;i<6;i++) h+=`<path d="M${L+i*(R-L)/6} ${i%2?120:180}V1220" stroke="#ebe2cd" stroke-width="5" stroke-dasharray="112 16"/>`;
-marks([772,276],[800,1140]);
+marks([330,960],[800,1140]);
 layer('几个队的位置');
 const zst=`fill="#a9c7e8" fill-opacity=".5"`;
 h+=`<ellipse cx="${CX}" cy="842" rx="352" ry="194" ${zst} stroke="${BLUE}" stroke-width="4" stroke-opacity=".55"/>`;
@@ -31,14 +31,15 @@ const H1=[446,796];
 h+=`<circle cx="${H1[0]}" cy="${H1[1]}" r="132" fill="#7cc58f" fill-opacity=".45" stroke="${GREEN}" stroke-width="5"/>`;
 layer('树');
 h+=img('tree_red',CX+6,864,150,146);
-layer('树往哪走');
-h+=big(668,868,-90,GOLD,1);
 layer('箭头');
-const X1=[254,568],X2=[248,828],X3=[710,694],X4=[812,544],N=[[474,646],[588,630]],E1=[[432,446],[648,446],[540,412]],F=[[300,398],[182,372],[900,386],[764,416],[738,596]];
+const X1=[254,568],X2=[248,828],X3=[722,700],X4=[812,544],N=[[474,646],[600,644]],E1=[[432,446],[664,456],[604,398]],F=[[300,398],[182,372],[900,386],[764,416],[738,596]];
 {const t=Math.atan2(430-X1[1],560-X1[0])*180/Math.PI;h+=`<g transform="translate(${X1}) rotate(${t})"><path d="M42 -14L432 -58Q458 0 432 58L42 14Z" fill="${BLUE}" fill-opacity=".3" stroke="${BLUE}" stroke-width="3" stroke-opacity=".7"/></g>`;}
 h+=shot(X1,[600,430],46,214)+shot(X2,N[0],46,32)+go(X3,N[1],38,28)+go(X4,E1[1],38,30);
 // 对面打车夫：远程在前面，近战进到危险区里
-for(const [a,b] of [[E1[0],[526,696]],[E1[1],[554,696]]]) h+=`<path d="M${a[0]} ${a[1]+34}L${b[0]} ${b[1]}" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M${a[0]} ${a[1]+34}L${b[0]} ${b[1]}" stroke="${RED}" stroke-width="7" stroke-dasharray="18 12"/>`;
+for(const [a,b] of [[E1[0],[508,704]],[E1[1],[572,704]]]) h+=`<path d="M${a[0]} ${a[1]+34}L${b[0]} ${b[1]}" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M${a[0]} ${a[1]+34}L${b[0]} ${b[1]}" stroke="${RED}" stroke-width="7" stroke-dasharray="18 12"/>`;
+layer('树往哪走');
+// 全图只有这一个方向箭头：从车夫指向自家
+h+=`<path d="M527 694V254H488L${CX} 188L592 254H553V694Z" fill="${BLUE}" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>`;
 layer('人');
 const e=(q,l)=>mk(q,l,RED,.6),w=(q,l)=>mk(q,l,BLUE,.66),x=(q,l)=>`<circle cx="${q[0]}" cy="${q[1]+2}" r="35" fill="#fff" stroke="${BLUE}" stroke-width="6"/>`+mk(q,l,BLUE,.6);
 // 对面两个小队，10 个人：两个近战在危险区里打车夫，三个在前面，五个跟两侧的队混在一起
@@ -53,13 +54,12 @@ const bl=fill('#174a80'),rd=fill(RED),gr=fill('#17703c');
 h+=pill(CX,1036,'二队护树',BLUE,36,18)+pill(212,676,'一队',BLUE,36,18)+pill(868,684,'三队',BLUE,36,18);
 h+=T(144,1034,'奶妈靠近树',34,`${gr} ${halo}`)+T(144,1076,'奶圈罩住车夫',34,`${gr} ${halo}`);
 h+=T(938,1034,'近战守在危险区边',34,`${end} ${bl} ${halo}`)+T(938,1076,'缠住打车夫的人',34,`${end} ${bl} ${halo}`);
-h+=T(668,972,'树往这边走',36,`${mid} ${fill('#8a5a00')} ${halo}`);
-h+=T(938,318,'陌刀吸开树前的人',34,`${end} ${bl} ${halo}`)+T(588,778,'陌刀扛树',32,`${bl} ${halo}`);
-h+=T(CX,588,'危险区',42,`${mid} ${rd} ${halo}`);
-h+=T(CX,366,'对面会集火车夫，别站进危险区',34,`${mid} ${rd} ${halo}`);
+h+=T(938,330,'陌刀吸开树前的人',34,`${end} ${bl} ${halo}`)+T(588,778,'陌刀扛树',32,`${bl} ${halo}`);
+h+=T(606,580,'危险区',36,`${mid} ${rd} ${halo}`);
+h+=T(938,224,'对面会集火车夫',34,`${end} ${rd} ${halo}`)+T(938,266,'别站进红色危险区',34,`${end} ${rd} ${halo}`);
 layer('两边的家');
-h+=T(CX-76,272,'搬回我们家',62,`${end} ${fill(BLUE)} ${halo}`)+big(CX,252,-90,BLUE);
-h+=T(CX-76,1184,'对面家',62,`${end} ${rd} ${halo}`)+big(CX,1144,90,RED,.9);
+h+=T(CX-76,272,'搬回自家',66,`${end} ${fill(BLUE)} ${halo}`);
+h+=T(CX,1166,'对面家',62,`${mid} ${rd} ${halo}`);
 frame('怎么搬树','一个队护树，两个队在前面两侧清人','进攻队看','二队护住车夫，赶走靠近树的敌人。','黄圈是树周围 10 米，有敌人就走得慢','自家在左在右，都这样看');
 draw();
 </script>
