@@ -4,7 +4,9 @@ const LAYERS=new Map();let cur='';
 const layer=n=>{cur=n;if(!LAYERS.has(n))LAYERS.set(n,'')};
 Object.defineProperty(window,'h',{get:()=>LAYERS.get(cur),set:v=>LAYERS.set(cur,v)});
 layer('底色');h+='<rect width="1080" height="1410" fill="#efe5d0"/>';
-const BLUE='#2563a8',RED='#b3261e',GREEN='#1f8a4c',ORANGE='#b4530f',GOLD='#c8922a',INK='#2a2320',CREAM='#ffe9c9',HEAD='#9c2f24';
+const BLUE='#2563a8',RED='#b3261e',GREEN='#1f8a4c',ORANGE='#b4530f',GOLD='#c8922a',INK='#2a2320',CREAM='#ffe9c9';
+let HEAD='#9c2f24'; // 图里面的深红。横幅的颜色按给谁看来分，见 AUD
+const AUD={进攻队看:'#b0470f',防守队看:'#17605c',所有人看:'#4a5568'};
 const halo='paint-order="stroke" stroke="#fffaf0" stroke-width="10" stroke-linejoin="round"';
 const mid='text-anchor="middle"',end='text-anchor="end"';
 const T=(x,y,t,size,o='')=>`<text x="${x}" y="${y}" font-size="${size}" ${o}>${t}</text>`;
@@ -27,12 +29,13 @@ const num=(x,y,t,c=HEAD,r=34)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"
 const pill=(x,y,t,c,size=36,pad=26)=>{const w=[...t].reduce((a,ch)=>a+(ch.charCodeAt(0)<256?.56:1),0)*size+pad*2,hh=size*1.6;return `<rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="${hh/2}" fill="${c}" stroke="#fff" stroke-width="5"/>`+T(x,y+size*.36,t,size,`${mid} ${fill('#fff')}`)};
 // 标题、底栏、署名条
 function frame(title,sub,who,foot,footL,footR){
+  const c=AUD[who];
   layer('标题和底栏');
-  h+=`<rect width="1080" height="170" fill="${HEAD}"/>`+T(40,92,title,80,fill('#fff'))+T(42,148,sub,42,fill(CREAM));
-  h+=`<rect x="846" y="34" width="194" height="70" rx="35" fill="${CREAM}"/>`+T(943,84,who,40,`${mid} ${fill(HEAD)}`);
+  h+=`<rect width="1080" height="170" fill="${c}"/>`+T(40,92,title,80,fill('#fff'))+T(42,148,sub,42,fill(CREAM));
+  h+=`<rect x="846" y="34" width="194" height="70" rx="35" fill="${CREAM}"/>`+T(943,84,who,40,`${mid} ${fill(c)}`);
   h+=`<rect y="1218" width="1080" height="132" fill="${INK}"/>`+T(40,1274,foot,44,fill('#fff'))+T(40,1326,footL,32,fill('#e9d9bd'))+T(1040,1326,footR,28,`${end} ${fill('#e9d9bd')}`);
   layer('署名');
-  h+=`<rect y="1350" width="1080" height="60" fill="${HEAD}"/>`+T(40,1391,'© 雪钰儿',30,fill('#fff'))+T(1040,1391,'北美百业「乱世尘湮」· 百业战指南',30,`${end} ${fill(CREAM)}`);
+  h+=`<rect y="1350" width="1080" height="60" fill="${c}"/>`+T(40,1391,'© 雪钰儿',30,fill('#fff'))+T(1040,1391,'北美百业「乱世尘湮」· 百业战指南',30,`${end} ${fill(CREAM)}`);
 }
 // 水印：在想压住的那一层之后调用
 function marks(...at){

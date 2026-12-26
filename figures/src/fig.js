@@ -22,9 +22,13 @@ const mapOf=(src,ux,uy,uw,y,hh,wash=.42)=>{ // 地图裁一块：ux,uy,uw 用地
 };
 const arrow=(d,c,w=14,id='a'+c.slice(1))=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="${c}"/></marker></defs>`+line(d,'#fff',w+8)+line(d,c,w,`marker-end="url(#${id})"`);
 let sub_='';
-function head(title,sub){
+// who 是给谁看：进攻队看 / 防守队看 / 所有人看。横幅和图里的小标题都用这个颜色，所以 head() 要最先调用
+function head(title,sub,who='所有人看'){
+  HEAD=AUD[who];
   layer('标题');
   h+=`<rect width="1080" height="150" fill="${HEAD}"/>`+T(40,82,title,68,fill('#fff'))+T(42,130,sub,36,fill(CREAM));
+  layer('对象');
+  h+=`<rect x="850" y="30" width="190" height="64" rx="32" fill="${CREAM}"/>`+T(945,76,who,38,`${mid} ${fill(HEAD)}`);
 }
 function done(H,...wm){
   layer('署名');

@@ -12,7 +12,7 @@ for(const n of names){
   const bad=await p.$$eval('text',(t)=>t.filter(e=>!e.closest('[data-layer="水印"]')).map(e=>[e.textContent,e.getBoundingClientRect()]).filter(([,r])=>r.left<8||r.right>1072).map(([t,r])=>t+` ${r.left|0}–${r.right|0}`));
   if(bad.length)console.error(n,'字出界：',bad.join('；'));
   if(flat){await p.screenshot({path:path.join(out,n+'.png')});continue}
-  texts[n]=await p.$$eval('g[data-layer]',g=>{const o=g.filter(e=>!['水印','署名'].includes(e.dataset.layer));o.sort((a,b)=>(b.dataset.layer==='标题')-(a.dataset.layer==='标题'));return o.flatMap(e=>[...e.querySelectorAll('text')].map(t=>t.textContent)).filter(t=>t.trim()).join(' ')});
+  texts[n]=await p.$$eval('g[data-layer]',g=>{const o=g.filter(e=>!['水印','署名','对象'].includes(e.dataset.layer));o.sort((a,b)=>(b.dataset.layer==='标题')-(a.dataset.layer==='标题'));return o.flatMap(e=>[...e.querySelectorAll('text')].map(t=>t.textContent)).filter(t=>t.trim()).join(' ')});
   const dir=path.join(out,n);fs.mkdirSync(dir,{recursive:true});
   await p.addStyleTag({content:'body{background:transparent!important}'});
   const ls=await p.$$eval('g[data-layer]',g=>g.map(e=>e.dataset.layer));
