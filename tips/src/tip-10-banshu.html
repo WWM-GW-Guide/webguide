@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- 一图流：怎么搬树。街道竖着走：对面家在上，我们家在下，树往下搬。1 米 = 18 像素。对应 chapters/04-advanced（#carry）、01-rules（#tree）。
+<!-- 一图流：怎么搬树。街道竖着走：树往上搬：我们家在上，对面家在下（跟别的几张相反）。1 米 = 18 像素。对应 chapters/04-advanced（#carry）、01-rules（#tree）。
      意思：陌刀当车夫，走在树前面，对面会集火他，近战也会冲进来打他，那一块是危险区。二队护树：陌刀扛树，奶妈两个，远程一个，近战一个。
      一个奶妈靠近树，奶圈罩住车夫；近战守在危险区边上，缠住打车夫的人；远程靠着房子打；另一个奶妈在侧面稍微靠后。
      另外两个小队在前面两侧，跟树保持距离。白圈是示范的人。
-     陌刀进危险区吸人是一队、三队的打法，不是二队的，图上没画。 -->
+     一队、三队：陌刀、近战、远程各一个，奶妈两个。陌刀去吸开树前的人是一队、三队的打法，用三队的陌刀示范。 -->
 <meta charset="utf-8"><link rel="stylesheet" href="tip.css"><body></body><script src="tip.js"></script>
 <script>
-const CX=540,CY=575,M=18,L=128,R=952;
+const CX=540,CY=832,M=18,L=128,R=952;
 const mk=(q,l,c=BLUE,k=.7)=>man(q[0],q[1],c,l,k);
 const go=(a,b,r0=40,r1=44)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0]),C=Math.cos(t),N=Math.sin(t),x1=a[0]+C*r0,y1=a[1]+N*r0,x2=b[0]-C*r1,y2=b[1]-N*r1;
  return `<path d="M${x1} ${y1}L${x2-C*22} ${y2-N*22}" stroke="#fff" stroke-width="19"/><path d="M${x1} ${y1}L${x2-C*22} ${y2-N*22}" stroke="${BLUE}" stroke-width="11"/><path transform="translate(${x2} ${y2}) rotate(${t*180/Math.PI})" d="M0 0L-32 -20V20Z" fill="${BLUE}" stroke="#fff" stroke-width="7" paint-order="stroke"/>`};
@@ -17,46 +17,49 @@ for(const [y,hh] of [[150,186],[448,250],[724,190],[940,140]]) h+=house(-50,y,L+
 for(const [y,hh] of [[150,186],[448,170],[644,280],[950,290]]) h+=house(R+16,y,L+34,hh);
 h+=`<rect x="${L}" y="170" width="${R-L}" height="1050" fill="#fffdf8"/><path d="M${L} 170V1220M${R} 170V1220" stroke="#c9b792" stroke-width="8"/>`;
 for(let i=1;i<6;i++) h+=`<path d="M${L+i*(R-L)/6} ${i%2?120:180}V1220" stroke="#ebe2cd" stroke-width="5" stroke-dasharray="112 16"/>`;
-marks([250,440],[800,1130]);
+marks([772,276],[800,1140]);
 layer('几个队的位置');
 const zst=`fill="#a9c7e8" fill-opacity=".5"`;
-h+=`<ellipse cx="${CX}" cy="546" rx="352" ry="194" ${zst} stroke="${BLUE}" stroke-width="4" stroke-opacity=".55"/>`;
-h+=`<ellipse cx="232" cy="880" rx="100" ry="160" ${zst}/><ellipse cx="848" cy="880" rx="100" ry="160" ${zst}/>`;
+h+=`<ellipse cx="${CX}" cy="842" rx="352" ry="194" ${zst} stroke="${BLUE}" stroke-width="4" stroke-opacity=".55"/>`;
+h+=`<ellipse cx="232" cy="508" rx="100" ry="160" ${zst}/><ellipse cx="848" cy="508" rx="100" ry="160" ${zst}/>`;
 layer('树周围 10 米');
 h+=`<circle cx="${CX}" cy="${CY}" r="${10*M}" fill="none" stroke="#fff" stroke-width="12"/><circle cx="${CX}" cy="${CY}" r="${10*M}" fill="none" stroke="${GOLD}" stroke-width="7" stroke-dasharray="20 12"/>`;
 layer('车夫危险区');
-h+=`<defs><pattern id="hz" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="30" fill="#f6c9c1"/><rect width="15" height="30" fill="#dc6a5c"/></pattern></defs><ellipse cx="${CX}" cy="748" rx="126" ry="130" fill="url(#hz)" stroke="${RED}" stroke-width="6"/>`;
+h+=`<defs><pattern id="hz" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="30" fill="#f6c9c1"/><rect width="15" height="30" fill="#dc6a5c"/></pattern></defs><ellipse cx="${CX}" cy="640" rx="126" ry="130" fill="url(#hz)" stroke="${RED}" stroke-width="6"/>`;
 layer('奶圈');
-const H1=[446,592];
+const H1=[446,796];
 h+=`<circle cx="${H1[0]}" cy="${H1[1]}" r="132" fill="#7cc58f" fill-opacity=".45" stroke="${GREEN}" stroke-width="5"/>`;
 layer('树');
-h+=img('tree_red',CX+6,CY-52,150,146);
+h+=img('tree_red',CX+6,864,150,146);
+layer('树往哪走');
+h+=big(668,868,-90,GOLD,1);
 layer('箭头');
-const X1=[254,820],X2=[248,560],X3=[710,702],N=[[474,742],[588,758]],E1=[[432,944],[648,944],[540,976]],F=[[300,990],[182,1016],[900,1002],[764,972],[738,862]];
-{const t=Math.atan2(960-X1[1],560-X1[0])*180/Math.PI;h+=`<g transform="translate(${X1}) rotate(${t})"><path d="M42 -14L432 -58Q458 0 432 58L42 14Z" fill="${BLUE}" fill-opacity=".3" stroke="${BLUE}" stroke-width="3" stroke-opacity=".7"/></g>`;}
-h+=shot(X1,[600,960],46,214)+shot(X2,N[0],46,32)+go(X3,N[1],38,28);
+const X1=[254,568],X2=[248,828],X3=[710,694],X4=[812,544],N=[[474,646],[588,630]],E1=[[432,446],[648,446],[540,412]],F=[[300,398],[182,372],[900,386],[764,416],[738,596]];
+{const t=Math.atan2(430-X1[1],560-X1[0])*180/Math.PI;h+=`<g transform="translate(${X1}) rotate(${t})"><path d="M42 -14L432 -58Q458 0 432 58L42 14Z" fill="${BLUE}" fill-opacity=".3" stroke="${BLUE}" stroke-width="3" stroke-opacity=".7"/></g>`;}
+h+=shot(X1,[600,430],46,214)+shot(X2,N[0],46,32)+go(X3,N[1],38,28)+go(X4,E1[1],38,30);
 // 对面打车夫：远程在前面，近战进到危险区里
-for(const [a,b] of [[E1[0],[526,694]],[E1[1],[554,694]]]) h+=`<path d="M${a[0]} ${a[1]-34}L${b[0]} ${b[1]}" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M${a[0]} ${a[1]-34}L${b[0]} ${b[1]}" stroke="${RED}" stroke-width="7" stroke-dasharray="18 12"/>`;
+for(const [a,b] of [[E1[0],[526,696]],[E1[1],[554,696]]]) h+=`<path d="M${a[0]} ${a[1]+34}L${b[0]} ${b[1]}" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M${a[0]} ${a[1]+34}L${b[0]} ${b[1]}" stroke="${RED}" stroke-width="7" stroke-dasharray="18 12"/>`;
 layer('人');
 const e=(q,l)=>mk(q,l,RED,.6),w=(q,l)=>mk(q,l,BLUE,.66),x=(q,l)=>`<circle cx="${q[0]}" cy="${q[1]+2}" r="35" fill="#fff" stroke="${BLUE}" stroke-width="6"/>`+mk(q,l,BLUE,.6);
 // 对面两个小队，10 个人：两个近战在危险区里打车夫，三个在前面，五个跟两侧的队混在一起
 h+=e(N[0],'近')+e(N[1],'近')+e(E1[0],'远')+e(E1[1],'远')+e(E1[2],'奶')+['近','远','远','奶','近'].map((l,i)=>e(F[i],l)).join('');
 // 二队护树：陌刀扛树，奶妈两个（一个靠近树），远程一个，近战一个
-h+=mk([540,656],'陌',BLUE,.74)+w(H1,'奶')+w([748,500],'奶')+x(X2,'远')+x(X3,'近');
+h+=mk([540,732],'陌',BLUE,.74)+w(H1,'奶')+w([806,896],'奶')+x(X2,'远')+x(X3,'近');
 // 一队、三队在前面两侧
-h+=w([180,866],'远')+x(X1,'远')+w([284,908],'近')+w([212,950],'近')+w([172,776],'奶');
-h+=w([806,800],'远')+w([894,820],'奶')+w([826,900],'近')+w([904,908],'远')+w([850,958],'近');
+h+=w([176,526],'奶')+x(X1,'远')+w([284,478],'近')+w([212,440],'陌')+w([176,614],'奶');
+h+=x(X4,'陌')+w([842,452],'近')+w([906,496],'远')+w([900,584],'奶')+w([836,626],'奶');
 layer('文字');
 const bl=fill('#174a80'),rd=fill(RED),gr=fill('#17703c');
-h+=pill(CX,352,'二队护树',BLUE,36,18)+pill(212,714,'一队',BLUE,36,18)+pill(868,714,'三队',BLUE,36,18);
-h+=T(144,372,'奶妈靠近树',34,`${gr} ${halo}`)+T(144,414,'奶圈罩住车夫',34,`${gr} ${halo}`);
-h+=T(938,372,'近战守在危险区边',34,`${end} ${bl} ${halo}`)+T(938,414,'缠住打车夫的人',34,`${end} ${bl} ${halo}`);
-h+=T(584,636,'陌刀扛树',32,`${bl} ${halo}`);
-h+=T(CX,836,'危险区',42,`${mid} ${rd} ${halo}`);
-h+=T(CX,1050,'对面会集火车夫，别站进危险区',34,`${mid} ${rd} ${halo}`);
+h+=pill(CX,1036,'二队护树',BLUE,36,18)+pill(212,676,'一队',BLUE,36,18)+pill(868,684,'三队',BLUE,36,18);
+h+=T(144,1034,'奶妈靠近树',34,`${gr} ${halo}`)+T(144,1076,'奶圈罩住车夫',34,`${gr} ${halo}`);
+h+=T(938,1034,'近战守在危险区边',34,`${end} ${bl} ${halo}`)+T(938,1076,'缠住打车夫的人',34,`${end} ${bl} ${halo}`);
+h+=T(668,972,'树往这边走',36,`${mid} ${fill('#8a5a00')} ${halo}`);
+h+=T(938,318,'陌刀吸开树前的人',34,`${end} ${bl} ${halo}`)+T(588,778,'陌刀扛树',32,`${bl} ${halo}`);
+h+=T(CX,588,'危险区',42,`${mid} ${rd} ${halo}`);
+h+=T(CX,366,'对面会集火车夫，别站进危险区',34,`${mid} ${rd} ${halo}`);
 layer('两边的家');
-h+=T(CX-76,272,'对面家',62,`${end} ${rd} ${halo}`)+big(CX,252,-90,RED);
-h+=T(CX-76,1174,'我们家',62,`${end} ${fill(BLUE)} ${halo}`)+big(CX,1142,90,BLUE,.95);
+h+=T(CX-76,272,'搬回我们家',62,`${end} ${fill(BLUE)} ${halo}`)+big(CX,252,-90,BLUE);
+h+=T(CX-76,1184,'对面家',62,`${end} ${rd} ${halo}`)+big(CX,1144,90,RED,.9);
 frame('怎么搬树','一个队护树，两个队在前面两侧清人','进攻队看','二队护住车夫，赶走靠近树的敌人。','黄圈是树周围 10 米，有敌人就走得慢','自家在左在右，都这样看');
 draw();
 </script>
