@@ -2,8 +2,8 @@
 <!-- 一图流：怎么搬树。街道竖着走：树往上搬：我们家在上，对面家在下（跟别的几张相反）。1 米 = 18 像素。对应 chapters/04-advanced（#carry）、01-rules（#tree）。
      意思：陌刀当车夫，走在树前面，对面会集火他，近战也会冲进来打他，那一块是危险区。二队护树：陌刀扛树，奶妈两个，远程一个，近战一个。
      一个奶妈靠近树，奶圈罩住车夫；近战守在危险区边上，缠住打车夫的人；远程靠着房子打；另一个奶妈在侧面稍微靠后。
-     另外两个小队在前面两侧，跟树保持距离。白圈是示范的人。
-     一队、三队：陌刀、近战、远程各一个，奶妈两个。陌刀去吸开树前的人是一队、三队的打法，用三队的陌刀示范。 -->
+     所有人的火力都集中到树前面、离树近的敌人；一队在左、三队在右，从两边包住他们。一队、三队：陌刀、近战、远程各一个，奶妈两个。
+     陌刀去吸开树前的人是一队、三队的打法，用三队的陌刀示范。两边的队都靠着房子和墙当掩体。白圈是示范的人。 -->
 <meta charset="utf-8"><link rel="stylesheet" href="tip.css"><body></body><script src="tip.js"></script>
 <script>
 const CX=540,CY=832,M=18,L=128,R=952;
@@ -20,46 +20,48 @@ for(let i=1;i<6;i++) h+=`<path d="M${L+i*(R-L)/6} ${i%2?120:180}V1220" stroke="#
 marks([330,960],[800,1140]);
 layer('几个队的位置');
 const zst=`fill="#a9c7e8" fill-opacity=".5"`;
-h+=`<ellipse cx="${CX}" cy="842" rx="352" ry="194" ${zst} stroke="${BLUE}" stroke-width="4" stroke-opacity=".55"/>`;
-h+=`<ellipse cx="232" cy="508" rx="100" ry="160" ${zst}/><ellipse cx="848" cy="508" rx="100" ry="160" ${zst}/>`;
+h+=`<ellipse cx="${CX}" cy="842" rx="394" ry="194" ${zst} stroke="${BLUE}" stroke-width="4" stroke-opacity=".55"/>`;
+// 一队、三队从两边包住树前的敌人：以危险区为中心的两段弧
+const P=(d,a,b)=>[CX+a*Math.cos(d*Math.PI/180),600+b*Math.sin(d*Math.PI/180)].map(v=>v.toFixed(1)).join(' ');
+const arc=(a,b)=>`<path d="M${P(a,164,176)}L${P(a,398,292)}A398 292 0 0 1 ${P(b,398,292)}L${P(b,164,176)}A164 176 0 0 0 ${P(a,164,176)}Z" ${zst} stroke="${BLUE}" stroke-width="4" stroke-opacity=".55" stroke-linejoin="round"/>`;
+h+=arc(174,240)+arc(-60,6);
 layer('树周围 10 米');
 h+=`<circle cx="${CX}" cy="${CY}" r="${10*M}" fill="none" stroke="#fff" stroke-width="12"/><circle cx="${CX}" cy="${CY}" r="${10*M}" fill="none" stroke="${GOLD}" stroke-width="7" stroke-dasharray="20 12"/>`;
 layer('车夫危险区');
-h+=`<defs><pattern id="hz" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="30" fill="#f6c9c1"/><rect width="15" height="30" fill="#dc6a5c"/></pattern></defs><ellipse cx="${CX}" cy="640" rx="126" ry="130" fill="url(#hz)" stroke="${RED}" stroke-width="6"/>`;
+h+=`<defs><pattern id="hz" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="30" fill="#f6c9c1"/><rect width="15" height="30" fill="#dc6a5c"/></pattern></defs><ellipse cx="${CX}" cy="612" rx="138" ry="156" fill="url(#hz)" stroke="${RED}" stroke-width="6"/>`;
 layer('奶圈');
 const H1=[446,796];
 h+=`<circle cx="${H1[0]}" cy="${H1[1]}" r="132" fill="#7cc58f" fill-opacity=".45" stroke="${GREEN}" stroke-width="5"/>`;
 layer('树');
 h+=img('tree_red',CX+6,864,150,146);
 layer('箭头');
-const X1=[254,568],X2=[248,828],X3=[722,700],X4=[812,544],N=[[474,646],[600,644]],E1=[[432,446],[664,456],[604,398]],F=[[300,398],[182,372],[900,386],[764,416],[738,596]];
-{const t=Math.atan2(430-X1[1],560-X1[0])*180/Math.PI;h+=`<g transform="translate(${X1}) rotate(${t})"><path d="M42 -14L432 -58Q458 0 432 58L42 14Z" fill="${BLUE}" fill-opacity=".3" stroke="${BLUE}" stroke-width="3" stroke-opacity=".7"/></g>`;}
-h+=shot(X1,[600,430],46,214)+shot(X2,N[0],46,32)+go(X3,N[1],38,28)+go(X4,E1[1],38,30);
-// 对面打车夫：远程在前面，近战进到危险区里
-for(const [a,b] of [[E1[0],[508,704]],[E1[1],[572,704]]]) h+=`<path d="M${a[0]} ${a[1]+34}L${b[0]} ${b[1]}" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M${a[0]} ${a[1]+34}L${b[0]} ${b[1]}" stroke="${RED}" stroke-width="7" stroke-dasharray="18 12"/>`;
+const X1=[194,540],X2=[190,826],X3=[722,700],X4=[728,470],X5=[886,540],
+ E=[[466,660,'近'],[614,660,'近'],[478,588,'陌'],[602,588,'近'],[492,516,'远'],[590,514,'奶'],[486,424,'近'],[598,412,'奶'],[484,346,'远'],[602,338,'远']];
+// 三个队的远程都打树前的敌人；近战和陌刀也往那里去
+h+=shot(X1,E[2],46,34)+shot(X2,E[0],46,32)+shot(X5,E[3],46,34)+go(X3,E[1],38,28)+go(X4,E[5],38,28);
 layer('树往哪走');
 // 全图只有这一个方向箭头：从车夫指向自家
 h+=`<path d="M527 694V254H488L${CX} 188L592 254H553V694Z" fill="${BLUE}" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>`;
 layer('人');
 const e=(q,l)=>mk(q,l,RED,.6),w=(q,l)=>mk(q,l,BLUE,.66),x=(q,l)=>`<circle cx="${q[0]}" cy="${q[1]+2}" r="35" fill="#fff" stroke="${BLUE}" stroke-width="6"/>`+mk(q,l,BLUE,.6);
-// 对面两个小队，10 个人：两个近战在危险区里打车夫，三个在前面，五个跟两侧的队混在一起
-h+=e(N[0],'近')+e(N[1],'近')+e(E1[0],'远')+e(E1[1],'远')+e(E1[2],'奶')+['近','远','远','奶','近'].map((l,i)=>e(F[i],l)).join('');
+// 对面两个小队，10 个人，都挤在树前面
+h+=E.map(q=>e(q,q[2])).join('');
 // 二队护树：陌刀扛树，奶妈两个（一个靠近树），远程一个，近战一个
-h+=mk([540,732],'陌',BLUE,.74)+w(H1,'奶')+w([806,896],'奶')+x(X2,'远')+x(X3,'近');
-// 一队、三队在前面两侧
-h+=w([176,526],'奶')+x(X1,'远')+w([284,478],'近')+w([212,440],'陌')+w([176,614],'奶');
-h+=x(X4,'陌')+w([842,452],'近')+w([906,496],'远')+w([900,584],'奶')+w([836,626],'奶');
+h+=mk([540,732],'陌',BLUE,.74)+w(H1,'奶')+w([872,880],'奶')+x(X2,'远')+x(X3,'近');
+// 一队、三队包在两边
+h+=x(X1,'远')+w([408,430],'陌')+w([356,500],'近')+w([282,442],'奶')+w([282,608],'奶');
+h+=x(X4,'陌')+x(X5,'远')+w([670,414],'近')+w([804,442],'奶')+w([798,612],'奶');
 layer('文字');
 const bl=fill('#174a80'),rd=fill(RED),gr=fill('#17703c');
-h+=pill(CX,1036,'二队护树',BLUE,36,18)+pill(212,676,'一队',BLUE,36,18)+pill(868,684,'三队',BLUE,36,18);
+h+=pill(CX,1036,'二队护树',BLUE,36,18)+pill(206,670,'一队',BLUE,36,18)+pill(874,670,'三队',BLUE,36,18);
 h+=T(144,1034,'奶妈靠近树',34,`${gr} ${halo}`)+T(144,1076,'奶圈罩住车夫',34,`${gr} ${halo}`);
 h+=T(938,1034,'近战守在危险区边',34,`${end} ${bl} ${halo}`)+T(938,1076,'缠住打车夫的人',34,`${end} ${bl} ${halo}`);
-h+=T(938,330,'陌刀吸开树前的人',34,`${end} ${bl} ${halo}`)+T(588,778,'陌刀扛树',32,`${bl} ${halo}`);
-h+=T(606,580,'危险区',36,`${mid} ${rd} ${halo}`);
-h+=T(938,224,'对面会集火车夫',34,`${end} ${rd} ${halo}`)+T(938,266,'别站进红色危险区',34,`${end} ${rd} ${halo}`);
+h+=T(144,334,'靠房子和墙当掩体',34,`${bl} ${halo}`);
+h+=T(938,318,'陌刀吸开树前的人',34,`${end} ${bl} ${halo}`)+T(588,778,'陌刀扛树',32,`${bl} ${halo}`);
+h+=T(938,224,'危险区：两边都在集火',34,`${end} ${rd} ${halo}`)+T(938,266,'打里面的人，别站进去',34,`${end} ${rd} ${halo}`);
 layer('两边的家');
 h+=T(CX-76,272,'搬回自家',66,`${end} ${fill(BLUE)} ${halo}`);
 h+=T(CX,1166,'对面家',62,`${mid} ${rd} ${halo}`);
-frame('怎么搬树','一个队护树，两个队在前面两侧清人','进攻队看','二队护住车夫，赶走靠近树的敌人。','黄圈是树周围 10 米，有敌人就走得慢','自家在左在右，都这样看');
+frame('怎么搬树','二队护树，一队三队从两边包住敌人','进攻队看','所有人一起集火，打树前面的敌人。','黄圈是树周围 10 米，有敌人就走得慢','自家在左在右，都这样看');
 draw();
 </script>
