@@ -41,6 +41,7 @@ IMAGES = {  # 配图名称 → 相对 images/ 的路径
     "怎么打鹅": "../tips/out/tip-08-dae.png",
     "怎么守鹅": "../tips/out/tip-09-shoue.png",
     "怎么搬树": "../tips/out/tip-10-banshu.png",
+    "怎么挡树": "../tips/out/tip-11-dangshu.png",
     "看懂屏幕": "screenshots/hud-guide.jpg",
     "百业战性能设置": "screenshots/settings-gvg-performance.jpg",
     "画面设置（止戈场景）": "screenshots/settings-graphics-zhige.jpg",
