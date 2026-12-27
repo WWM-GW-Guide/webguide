@@ -3,32 +3,32 @@
 <meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script><script src="plan.js"></script>
 <script>
 head('开局怎么进攻','30:00 开战，左右是从家里往外走的左右','进攻队看');
-const C=TEAM.攻,L=[['一队',355,C.一],['二队',557,C.二],['三队',759,C.三]];
+const L=[[1,355],[2,557],[3,759]];
 // 1 抢野
-step(150,1,'一队二队抢对面左外野，三队守自家右外野');
+step(150,'先','一队二队抢对面左外野，三队守自家右外野');
 let M=planMapUp(236,557,925,1.45,740),go=(...p)=>path(M,p);
 layer('图形');
 for(const [x,y] of [[523.5,470.5],[523.5,631.5],[643.5,470.5],[818.5,631.5]]){const [a,b]=M(x,y);h+=`<g opacity=".8">${mob(a,b,.75)}</g>`}
 for(const y of [355,557,759]){const [a,b]=M(900,y);h+=tower(a,b+36,.15,RED)}
-h+=arrow(go([610,355],[735,355],[785,392]),C.一,18)+arrow(go([610,557],[735,557],[735,470],[782,442]),C.二,18)+arrow(go([610,759],[650,757],[650,728]),C.三,18)+arrow(go([800,690],[695,686]),RED,18);
+h+=arrow(go([610,355],[735,355],[785,392]),BLUE,18)+arrow(go([610,557],[735,557],[735,470],[782,442]),BLUE,18)+arrow(go([610,759],[650,757],[650,728]),BLUE,18)+arrow(go([800,690],[695,686]),RED,18);
 for(const [x,y] of [[818.5,423.5],[643.5,685.5]]){const [a,b]=M(x,y);h+=`<circle cx="${a}" cy="${b}" r="50" fill="#fffaf0" stroke="${GREEN}" stroke-width="10"/>`+mob(a,b-2,.8)}
-for(const [t,y,q] of L){const [a,b]=M(562,y),c=M(0,y)[0],d=M(442,0)[1];
-  h+=arrow(`M${a} ${d}V${b+92}`,q,12)+tower(a,b+76,.31,'#8db2da')+['近','远','奶'].map((n,i)=>mate(a+(i-1)*58,b+18,q,n,.82)).join('')+mate(c-32,d+8,q,'',.72)+mate(c+32,d+8,q,'',.72)}
+for(const [n,y] of L){const [a,b]=M(562,y),c=M(0,y)[0],d=M(442,0)[1];
+  h+=arrow(`M${a} ${d}V${b+92}`,BLUE,12)+tower(a,b+76,.31,'#8db2da')+['近','远','奶'].map((t,i)=>mate(a+(i-1)*58,b+18,n,t,.82)).join('')+mate(c-32,d+8,n,'',.72)+mate(c+32,d+8,n,'',.72)+badge(a-116,b+138,'攻',n,.7)}
+h+=badge(...M(690,355),'攻',1,.5)+badge(...M(672,557),'攻',2,.5);
 layer('文字');
-for(const [t,y,q] of L){const [a,b]=M(562,y);h+=flag(a-108,b+146,t,q)}
 {const [a,b]=M(818.5,423.5);h+=T(a+64,b-8,'对面',42,`${fill(RED)} ${halo}`)+T(a+64,b+40,'左外野',42,`${fill(RED)} ${halo}`);const [c,d]=M(643.5,685.5);h+=['自家','右外野'].map((t,i)=>T(c-59,d-6+i*44,t,38,`${end} ${fill('#174a80')} ${halo}`)).join('');const [e,f]=M(765,693);h+=T(e+22,f,'对面来抢',42,`${fill(RED)} ${halo}`)}
 layer('卡片');h+=`<rect y="976" width="1080" height="70" fill="${SOFT}"/>`;layer('文字');h+=T(540,1025,'每队 3 个人开局站在塔上，2 个人从家里出发',42,`${mid} ${fill(INK)}`);
 // 2 拆塔
-step(1046,2,'打完野怪马上撤，各去拆自己的塔');
+step(1046,'再','打完野怪马上撤，各去拆自己的塔');
 M=planMapUp(1132,557,1238,1.4,750);
 layer('图形');
-for(const [t,y,q] of L) h+=arrow(go([740,y],[838,y]),q,18);
-h+=next(go([958,355],[1020,384],[1085,450],[1118,482]),C.一)+next(go([958,557],[1098,557]),C.二)+next(go([958,759],[1027,718],[1085,662],[1118,632]),C.三);
-for(const [t,y,q] of L){const [a,b]=M(900,y);h+=ring(a,b,62,GREEN)+tower(a,b+52,.22,RED)+squad(...M(758,y),t,54,q)}
+for(const [n,y] of L) h+=arrow(go([770,y],[838,y]),BLUE,18);
+h+=next(go([958,355],[1020,384],[1085,450],[1118,482]),BLUE)+next(go([958,557],[1098,557]),BLUE)+next(go([958,759],[1027,718],[1085,662],[1118,632]),BLUE);
+for(const [n,y] of L){const [a,b]=M(900,y),[c,d]=M(766,y);h+=ring(a,b,62,GREEN)+tower(a,b+52,.22,RED)+badge(c,d+2,'攻',n,.92)}
 h+=pic('tree_red',...M(1190,588),92)+pic('goose_red',...M(1172,529),84);
-layer('文字');h+=pill(M(0,695)[0],M(1185,0)[1],'对面家',RED,46,24)+num(...M(1050,342),3,HEAD,40);
+layer('文字');h+=pill(M(0,695)[0],M(1185,0)[1],'对面家',RED,46,24)+pill(165,M(1068,0)[1],'拆完去打鹅',HEAD,38,18);
 layer('标题');
 const Y=1882;
-h+=`<rect y="${Y}" width="1080" height="160" fill="${INK}"/>`+num(62,Y+54,3,HEAD,30)+T(112,Y+71,'拆完自己的塔，直接去打鹅',48,fill('#fff'))+T(112,Y+130,'指挥喊去帮别的塔，再过去帮',38,fill('#e9d9bd'));
+h+=`<rect y="${Y}" width="1080" height="160" fill="${INK}"/>`+T(40,Y+71,'拆完自己的塔，直接去打鹅',48,fill('#fff'))+T(40,Y+130,'指挥喊去帮别的塔，再过去帮',38,fill('#e9d9bd'));
 done(Y+160+56,[300,560],[850,1560]);
 </script>
