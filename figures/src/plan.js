@@ -2,11 +2,17 @@
 // 一张图分几步，每一步一条标题加一块地图：step(y, 第几步, 一句话) + planMap(y, 左, 上, 宽, 高)
 const planMap=(y,ux,uy,uw,hh,wash=.4)=>{layer('地图');const id='pm'+y;const k=1080/uw,M=(x,yy)=>[(x-ux)*k,y+(yy-uy)*k];
   h+=`<defs><clipPath id="${id}"><rect x="0" y="${y}" width="1080" height="${hh}"/></clipPath></defs><g clip-path="url(#${id})"><image href="../../images/maps/gvg-map-clean.jpg" x="${-ux*k}" y="${y-uy*k}" width="${1430*k}" height="${1100*k}"/><rect y="${y}" width="1080" height="${hh}" fill="#fff" opacity="${wash}"/></g>`;return M};
+// 竖着的地图：我们家在下，对面家在上，左右就是出门时的左右。地图转半圈一样，所以自家在左在右都能用同一张
+// 坐标还是横图的地图单位（自家在左），x 往上走，y 往右走
+const planMapUp=(y,cy,x1,k,hh,wash=.4)=>{layer('地图');const id='pm'+y,M=(x,yy)=>[540+(yy-cy)*k,y+(x1-x)*k];
+  h+=`<defs><clipPath id="${id}"><rect x="0" y="${y}" width="1080" height="${hh}"/></clipPath></defs><g clip-path="url(#${id})"><image href="../../images/maps/gvg-map-clean.jpg" width="1430" height="1100" transform="matrix(0 ${-k} ${k} 0 ${540-cy*k} ${y+x1*k})"/><rect y="${y}" width="1080" height="${hh}" fill="#fff" opacity="${wash}"/></g>`;return M};
 const step=(y,n,t,time='')=>{layer('卡片');h+=`<rect y="${y}" width="1080" height="86" fill="${PAPER}"/>`;layer('文字');h+=(n?num(62,y+43,n,HEAD,30):'')+T(n?112:40,y+60,t,46);if(time)h+=T(1040,y+60,time,46,`${end} ${fill(HEAD)}`)};
 // 顺着路走的线：几个地图坐标，拐角用圆弧
 const path=(M,p)=>{const q=p.map(a=>M(...a));let d=`M${q[0]}`;for(let i=1;i<q.length-1;i++){const [a,b,c]=[q[i-1],q[i],q[i+1]],m=(u,v)=>{const l=Math.hypot(v[0]-u[0],v[1]-u[1]),r=Math.min(l/2,60)/l;return [u[0]+(v[0]-u[0])*r,u[1]+(v[1]-u[1])*r]};d+=`L${m(b,a)}Q${b} ${m(b,c)}`}return d+`L${q.at(-1)}`};
 // 小队：蓝底大字，下面五个小人
 const squad=(x,y,t,s=44,c=BLUE)=>{const w=tw(t,s)+s*1.1,hh=s*2.15;return `<rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="${s*.4}" fill="${c}" stroke="#fff" stroke-width="6"/>`+T(x,y+s*.12,t,s,`${mid} ${fill('#fff')}`)+[-2,-1,0,1,2].map(i=>{const a=x+i*s*.46,b=y+s*.66;return `<g fill="#fff"><circle cx="${a}" cy="${b-s*.12}" r="${s*.12}"/><path d="M${a-s*.19} ${b+s*.24}a${s*.19} ${s*.22} 0 0 1 ${s*.38} 0Z"/></g>`}).join('')};
+// 虚线箭头：下一步
+const next=(d,c=BLUE,w=14)=>line(d,'#fff',w+8)+arrow(d,c,w).replace(/<path (?!d="M0 0)(?=[^>]*marker-end)/,'<path stroke-dasharray="2 26" ');
 const ring=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="6"/>`;
 const home=M=>{const [a,b]=M(246,551),[c,d]=M(1180,662);return pill(a,b,'我们家',BLUE,38,16)+pill(c,d,'对面家',RED,38,16)};
 // 分进攻、防守的小队：上面一条是进攻橙或防守青绿，下面蓝底写几队
