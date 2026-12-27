@@ -50,6 +50,7 @@ IMAGES = {  # 配图名称 → 相对 images/ 的路径
     "几点干什么": "figures/time.png",
     "30 个人怎么分": "figures/teams.png",
     "开局怎么进攻": "figures/plan-attack.png",
+    "开局怎么防守": "figures/plan-defend.png",
     "拆塔站哪": "../tips/out/tip-03-chaita.png",
     "塔什么时候打不动": "figures/towerdr.png",
     "八方枪轮流嘲讽": "figures/taunt.png",
