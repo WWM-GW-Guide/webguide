@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- 清对面野怪，20:00、10:00、5:00（初稿，网站还没用）。画法同开局怎么进攻：竖着的地图，我们家在下 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script><script src="plan.js"></script>
+<script>
+head('清对面野怪','20:00、10:00、5:00，左右是从家里往外走的左右','进攻队看');
+const HH=490,LI=[933.5,470.5],RI=[933.5,631.5],LO=[818.5,423.5],RO=[818.5,631.5];
+[['对面塔还在',0],['对面塔没了',1]].forEach(([t,gone],i)=>{
+  const y=150+i*(86+HH);step(y,0,t);const M=planMapUp(y+86,557,985,1.9,HH),go=(...p)=>path(M,p);
+  layer('图形');
+  h+=gone?arrow(go([770,759],[792,759],[814,662]),BLUE,20)+arrow(go([846,631.5],[904,631.5]),BLUE,20)+arrow(go([933.5,600],[933.5,501]),BLUE,20)+arrow(go([908,458],[846,435]),BLUE,20)
+         :arrow(go([912,386],[926,440]),BLUE,20)+arrow(go([740,549],[790,530],[815,454]),BLUE,20)+arrow(go([740,565],[780,580],[805,606]),BLUE,20)+arrow(go([912,728],[926,662]),BLUE,20);
+  for(const p of [355,557,759])h+=fort(...M(900,p),RED,gone);
+  (gone?[[RO,1],[RI,2],[LI,3],[LO,4]]:[[LI,1],[RI,3],[RO,2],[LO,2]]).forEach(([p,n])=>{const [a,b]=M(...p),s=p[1]<557?-1:1;h+=camp(a,b,RED);
+    h+=gone?num(a+s*80,b+(p==RO?-34:0),n,HEAD,28):p==LI||p==RI?badge(a,b+76,'攻',n,.62):badge(a+s*104,b,'攻',n,.62)});
+  if(gone)h+=badge(M(0,759)[0],M(770,0)[1],'攻',3,.72);
+});
+done(notes(150+2*(86+HH),'塔没了，攻3 清完一边再清另一边','攻1 攻2 不用管野怪，接着打鹅、搬树','打残了贴近狂按 F 处决。20:00 等中场打完再去'),[620,560],[620,1130]);
+</script>

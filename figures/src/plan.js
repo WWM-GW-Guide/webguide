@@ -31,21 +31,27 @@ const towers=(M,ys=[352,551,762])=>ys.map(y=>{const [a,b]=M(562,y),[c,d]=M(900,y
 // 底栏：第一行大字，后面小字；最后一行永远讲自家在右怎么看
 let FLIP='把图倒过来看';
 const strip=(y,t,...more)=>{more.push('图上自家在左。自家在右时，'+FLIP);layer('标题');const H=78+more.length*46;h+=`<rect y="${y}" width="1080" height="${H}" fill="${INK}"/>`+T(40,y+58,t,46,fill('#fff'))+more.map((m,i)=>T(40,y+108+i*46,m,36,fill('#e9d9bd'))).join('');return y+H+56};
-// 抢首领：上半张刷在北边，下半张刷在南边。两张首领图共用
-const sides=(M,y)=>{layer('文字');const [,b]=M(0,y);h+=pill(92,b,'我们家',BLUE,38,16)+pill(988,b,'对面家',RED,38,16)};
-function bossPlan(note){
-  FLIP='把图倒过来，南边靠我们家';
-  const put=(M,x,y,s,t)=>team(...M(x,y),s,t),HH=648,mids=(M,y)=>put(M,650,y,'守','二')+put(M,812,y,'攻','二');
-  const boss=(M,x,y)=>{const [a,b]=M(x,y);return `<circle cx="${a}" cy="${b}" r="58" fill="#fffaf0" stroke="${GOLD}" stroke-width="9"/>`+pic('boss',a,b,84)};
-  step(150,1,'刷在北边（靠我们家）：两个三队都去');let M=planMap(236,281,75,900,HH);const go=(...p)=>path(M,p);
-  layer('图形');h+=mobs(M,1,0,600)+towers(M,[352,551]);
-  h+=arrow(go([330,492],[382,450],[425,389],[500,352],[592,352],[592,206]),BLUE,16)+arrow(go([731,430],[731,217],[678,190]),BLUE,16)+boss(M,614,139);
-  h+=put(M,425,392,'守','三')+chick(...M(340,372),.8)+put(M,731,440,'攻','三')+put(M,652,352,'守','一')+put(M,812,335,'攻','一')+mids(M,565);
-  sides(M,551);
-  const y2=236+HH;step(y2,2,'刷在南边（靠对面家）：两个三队都去');M=planMap(y2+86,281,499,900,HH);
-  layer('图形');h+=mobs(M,1,520)+towers(M,[551,762]);
-  h+=arrow(go([330,622],[367,664],[418,715],[491,760],[731,762],[731,900],[794,928]),BLUE,16)+arrow(go([810,762],[869,762],[869,906]),BLUE,16)+boss(M,855,976);
-  h+=put(M,430,715,'守','三')+chick(...M(340,735),.8)+put(M,800,768,'攻','三')+mids(M,549);
-  sides(M,563);
-  done(strip(y2+86+HH,...note),[640,620],[380,1500]);
+// 地图下面的说明，不分步骤：第一行大字，后面小字
+const notes=(y,big,...small)=>{layer('标题');const H=84+small.length*48;h+=`<rect y="${y}" width="1080" height="${H}" fill="${INK}"/>`+T(40,y+62,big,46,fill('#fff'))+small.map((m,i)=>T(40,y+112+i*48,m,36,fill('#e9d9bd'))).join('');return y+H+56};
+// 清野图用的圆圈野怪和塔；gone 是塔已经被拆
+const camp=(x,y,c,r=46)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fffaf0" stroke="${c}" stroke-width="${r*.22}"/>`+mob(x,y-2,r*.0165);
+const fort=(x,y,c,gone,r=56)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fffaf0" fill-opacity=".9" stroke="${gone?MUTED:c}" stroke-width="${r*.12}"/><g opacity="${gone?.35:1}">${tower(x,y+r*.82,r*.0034,gone?MUTED:c)}</g>`+(gone?line(`M${x-r*.5} ${y-r*.5}L${x+r*.5} ${y+r*.5}M${x+r*.5} ${y-r*.5}L${x-r*.5} ${y+r*.5}`,INK,r*.16):'');
+// 野怪加首领：上半张首领刷在左边（靠我们家），下半张刷在右边（靠对面家）。25:00 和 15:00 共用
+function bossPlan(y0,rows,note){
+  const HH=570;
+  [['首领刷在左边（靠我们家）',1],['首领刷在右边（靠对面家）',0]].forEach(([t,left],i)=>{
+    const y=y0+i*(86+HH);step(y,0,t);
+    const M=planMapUp(y+86,557.5,980,1.14,HH),go=(...p)=>path(M,p);
+    layer('图形');
+    if(left)h+=arrow(go([492,355],[592,355],[592,215],[606,190]),BLUE,18)+arrow(go([731,759],[731,217],[664,172]),BLUE,18);
+    else h+=arrow(go([492,759],[731,759],[731,895],[806,948]),BLUE,18)+arrow(go([869,785],[869,922]),BLUE,18);
+    for(const y of [355,557,759])h+=fort(...M(562,y),BLUE,0,32)+fort(...M(900,y),RED,0,32);
+    for(const [x,yy,sd,n,dx,dy] of [[523.5,470.5,'守',1,-71,0],[643.5,470.5,'守',2,-78,0],[643.5,685.5,'守',2,0,54],[523.5,631.5,'守',3,71,0],[933.5,470.5,'攻',1,-71,0],[818.5,423.5,'攻',2,-78,0],[818.5,631.5,'攻',2,78,0],[933.5,631.5,'攻',3,71,0]]){
+      const [a,b]=M(x,yy);h+=camp(a,b,sd=='守'?BLUE:RED,31)+badge(a+dx,b+dy,sd,n,.46)}
+    for(const [p,o] of [[[614,139],left],[[855,976],!left]]){const [a,b]=M(...p);h+=o?`<circle cx="${a}" cy="${b}" r="54" fill="#fffaf0" stroke="${GOLD}" stroke-width="10"/>`+pic('boss',a,b,80):`<circle cx="${a}" cy="${b}" r="44" fill="#fffaf0" stroke="#8b7a5c" stroke-width="5"/><g opacity=".3">${pic('boss',a,b,62)}</g>`}
+    for(const p of [[855,139],[614,976]]){const [a,b]=M(...p);h+=`<circle cx="${a}" cy="${b}" r="44" fill="#fffaf0" stroke="#8b7a5c" stroke-width="5"/>`+pic('outpost',a,b,62)}
+    if(left){const [a,b]=M(592,235);h+=badge(a+52,b,'守',3,.56)+chick(a+40,b+72,.8)+badge(...M(731,700),'攻',3,.56)}
+    else h+=badge(...M(690,759),'守',3,.56)+chick(M(0,759)[0]+104,M(690,0)[1],.8)+badge(M(0,850)[0],M(869,0)[1],'攻',3,.56);
+  });
+  done(steps(y0+2*(86+HH),rows,note),[640,620],[380,1300]);
 }
