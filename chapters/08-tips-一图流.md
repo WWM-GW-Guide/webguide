@@ -8,11 +8,13 @@
 
 🖼️ 【附图：开局怎么进攻】
 
+细讲看[进攻队做什么](basics#attack)。
+
 ## 拆塔站哪 {#tower}
 
 🖼️ 【附图：拆塔站哪】
 
-细讲看[进攻队做什么](basics#attack)和[塔](rules#tower)。
+细讲看[拆塔](advanced#tower)。
 
 ## 怎么打鹅 {#goose}
 
@@ -25,6 +27,12 @@
 🖼️ 【附图：怎么搬树】
 
 细讲看[搬树](advanced#carry)。
+
+## 开局怎么防守 {#open-defense}
+
+🖼️ 【附图：开局怎么防守】
+
+细讲看[防守队做什么](basics#defense)。
 
 ## 怎么守塔 {#hold-tower}
 
