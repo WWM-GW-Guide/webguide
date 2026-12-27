@@ -74,11 +74,12 @@ IMAGES = {  # 配图名称 → 相对 images/ 的路径
 }
 GROUPS = [  # 目录分组：组名 → 网址名
     ("上场前", ["rules", "prep"]),
-    ("打法", ["basics", "advanced", "classes"]),
+    ("打法", ["basics", "tips", "advanced", "classes"]),
     ("查阅", ["command", "glossary"]),
 ]
 ENTRIES = [  # 首页的大按钮：文字、说明、链接
     ("第一次打", "看这一页就能上场", "basics"),
+    ("看图就懂", "每件事一张图，能存能转发", "tips"),
     ("今晚要开打", "照着清单准备", "prep#checklist"),
     ("查我的流派", "带什么、怎么打", "classes"),
     ("今晚我指挥", "技能、逗币、喊人", "command"),

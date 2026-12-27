@@ -57,6 +57,7 @@ main{margin-left:var(--sidew);padding:28px 40px 60px}
 .cover p{margin:6px 0 0}
 .entries{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .entry{display:block;background:var(--accent);color:#fff;border-radius:12px;padding:12px 16px}
+.entry:last-child:nth-child(odd){grid-column:1/-1}
 .entry:hover{text-decoration:none;filter:brightness(1.1)}
 .entry b{display:block;font-size:1.05rem} .entry span{display:block;font-size:.85rem;opacity:.9}
 .home-note{color:var(--muted);font-size:.85rem;margin-top:20px}
