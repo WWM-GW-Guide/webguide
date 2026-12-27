@@ -11,6 +11,10 @@ const step=(y,n,t,time='')=>{layer('卡片');h+=`<rect y="${y}" width="1080" hei
 const path=(M,p)=>{const q=p.map(a=>M(...a));let d=`M${q[0]}`;for(let i=1;i<q.length-1;i++){const [a,b,c]=[q[i-1],q[i],q[i+1]],m=(u,v)=>{const l=Math.hypot(v[0]-u[0],v[1]-u[1]),r=Math.min(l/2,60)/l;return [u[0]+(v[0]-u[0])*r,u[1]+(v[1]-u[1])*r]};d+=`L${m(b,a)}Q${b} ${m(b,c)}`}return d+`L${q.at(-1)}`};
 // 小队的记号（帮主选的）：攻1 攻2 攻3、守1 守2 守3，数字用 1 2 3。不靠颜色分，我们都是蓝色，对面是红色
 const badge=(x,y,sd,n,k=1)=>pill(x,y,sd+n,BLUE,72*k,24*k);
+// 步骤牌：方牌加底色跟着横幅走，跟蓝色的小队牌分开
+const stepTag=(x,y,n,t)=>{const w=t?84+tw(t,40):64;return `<rect x="${x}" y="${y-32}" width="${w}" height="64" rx="10" fill="${HEAD}" stroke="#fff" stroke-width="6" paint-order="stroke"/>`+T(x+32,y+18,n,50,`${mid} font-weight="900" ${fill('#fff')}`)+(t?T(x+66,y+15,t,40,fill('#fff')):'')};
+// 地图下面的说明：每一步一行，最后一行小字
+const steps=(y,rows,note)=>{layer('标题');h+=`<rect y="${y}" width="1080" height="300" fill="${INK}"/>`+rows.map((t,i)=>stepTag(34,y+54+i*76,i+1)+T(118,y+70+i*76,t,44,fill('#fff'))).join('')+T(118,y+274,note,36,fill('#e9d9bd'));return y+356};
 // 小队：蓝底大字，下面五个小人
 const squad=(x,y,t,s=44,c=BLUE)=>{const w=tw(t,s)+s*1.1,hh=s*2.15;return `<rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="${s*.4}" fill="${c}" stroke="#fff" stroke-width="6"/>`+T(x,y+s*.12,t,s,`${mid} ${fill('#fff')}`)+[-2,-1,0,1,2].map(i=>{const a=x+i*s*.46,b=y+s*.66;return `<g fill="#fff"><circle cx="${a}" cy="${b-s*.12}" r="${s*.12}"/><path d="M${a-s*.19} ${b+s*.24}a${s*.19} ${s*.22} 0 0 1 ${s*.38} 0Z"/></g>`}).join('')};
 // 虚线箭头：下一步
