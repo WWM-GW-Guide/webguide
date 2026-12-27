@@ -9,8 +9,13 @@ const planMapUp=(y,cy,x1,k,hh,wash=.4)=>{layer('地图');const id='pm'+y,M=(x,yy
 const step=(y,n,t,time='')=>{layer('卡片');h+=`<rect y="${y}" width="1080" height="86" fill="${PAPER}"/>`;layer('文字');h+=(n?num(62,y+43,n,HEAD,30):'')+T(n?112:40,y+60,t,46);if(time)h+=T(1040,y+60,time,46,`${end} ${fill(HEAD)}`)};
 // 顺着路走的线：几个地图坐标，拐角用圆弧
 const path=(M,p)=>{const q=p.map(a=>M(...a));let d=`M${q[0]}`;for(let i=1;i<q.length-1;i++){const [a,b,c]=[q[i-1],q[i],q[i+1]],m=(u,v)=>{const l=Math.hypot(v[0]-u[0],v[1]-u[1]),r=Math.min(l/2,60)/l;return [u[0]+(v[0]-u[0])*r,u[1]+(v[1]-u[1])*r]};d+=`L${m(b,a)}Q${b} ${m(b,c)}`}return d+`L${q.at(-1)}`};
+// 小队的颜色：进攻是三种橙，防守是三种青绿，一队浅、二队中、三队深。浅色上面用深字。蓝色只留给自家的塔、树、鹅，红色是对面
+const TEAM={攻:{一:'#f6ad3c',二:'#dc6510',三:'#74350f'},守:{一:'#7cc9ba',二:'#2b9080',三:'#0d4740'}};
+const on=c=>[TEAM.攻.一,TEAM.守.一].includes(c)?INK:'#fff';
+const mate=(x,y,c,label='',k=.84)=>man(x,y,c,'',k)+(label?T(x,y+31*k,label,30*k,`${mid} ${fill(on(c))}`):'');
+const flag=(x,y,t,c,s=44)=>pill(x,y,t,c,s,18).replace(/fill:#fff/,'fill:'+on(c));
 // 小队：蓝底大字，下面五个小人
-const squad=(x,y,t,s=44,c=BLUE)=>{const w=tw(t,s)+s*1.1,hh=s*2.15;return `<rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="${s*.4}" fill="${c}" stroke="#fff" stroke-width="6"/>`+T(x,y+s*.12,t,s,`${mid} ${fill('#fff')}`)+[-2,-1,0,1,2].map(i=>{const a=x+i*s*.46,b=y+s*.66;return `<g fill="#fff"><circle cx="${a}" cy="${b-s*.12}" r="${s*.12}"/><path d="M${a-s*.19} ${b+s*.24}a${s*.19} ${s*.22} 0 0 1 ${s*.38} 0Z"/></g>`}).join('')};
+const squad=(x,y,t,s=44,c=BLUE)=>{const w=tw(t,s)+s*1.1,hh=s*2.15;return `<rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="${s*.4}" fill="${c}" stroke="#fff" stroke-width="6"/>`+T(x,y+s*.12,t,s,`${mid} ${fill(on(c))}`)+[-2,-1,0,1,2].map(i=>{const a=x+i*s*.46,b=y+s*.66;return `<g fill="${on(c)}"><circle cx="${a}" cy="${b-s*.12}" r="${s*.12}"/><path d="M${a-s*.19} ${b+s*.24}a${s*.19} ${s*.22} 0 0 1 ${s*.38} 0Z"/></g>`}).join('')};
 // 虚线箭头：下一步
 const next=(d,c=BLUE,w=14)=>line(d,'#fff',w+8)+arrow(d,c,w).replace(/<path (?!d="M0 0)(?=[^>]*marker-end)/,'<path stroke-dasharray="2 26" ');
 const ring=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="6"/>`;
