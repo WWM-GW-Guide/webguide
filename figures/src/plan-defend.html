@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- 开局怎么防守（30:00） -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script><script src="plan.js"></script>
+<script>
+head('开局怎么防守','30:00 开战，三个队各守一座塔','防守队看');
+step(150,1,'一队守上塔，二队守中塔，三队守下塔');
+let M=planMap(236,170,290,1110,526);const go=(...p)=>path(M,p);
+layer('图形');
+h+=arrow(go([1125,487],[1082,450],[1027,389],[965,355],[775,355]),RED,16)+arrow(go([1108,557],[775,557]),RED,16)+arrow(go([1125,622],[1085,664],[1034,715],[965,760],[775,760]),RED,16);
+for(const y of [352,551,762]){const [a,b]=M(562,y),[c,d]=M(900,y);h+=ring(a,b,54,GREEN)+tower(a,b+44,.19,BLUE)+tower(c,d+30,.13,RED)}
+h+=pic('tree_blue',...M(240,545),78)+pic('goose_blue',...M(290,553),72);
+[['一队',355],['二队',557],['三队',760]].forEach(([t,y])=>h+=squad(...M(690,y),t));
+layer('文字');h+=pill(...M(262,655),'我们家',BLUE,38,16)+pill(...M(1180,662),'对面家',RED,38,16);
+step(762,2,'对面打进家里，三个队都回去守鹅');
+M=planMap(848,152,324,620,822);
+layer('图形');
+h+=arrow(go([612,352],[491,355],[425,389],[375,452],[330,494]),BLUE,18)+arrow(go([612,557],[348,557]),BLUE,18)+arrow(go([612,762],[491,757],[430,715],[372,662],[330,622]),BLUE,18);
+h+=pic('tree_blue',...M(242,540),130)+pic('goose_blue',...M(292,556),120);
+[['一队',470,358],['二队',470,557],['三队',470,752]].forEach(([t,x,y])=>h+=squad(...M(x,y),t,54));
+layer('文字');h+=pill(...M(275,655),'我们家',BLUE,40,20);
+FLIP='一队去下路，三队去上路';
+done(strip(1670,'把人赶出塔周围 15 米就够，别追太远'),[620,560],[760,1420]);
+</script>

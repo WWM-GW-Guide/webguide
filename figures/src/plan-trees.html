@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- 红树蓝树碰到一起 -->
+<meta charset="utf-8"><link rel="stylesheet" href="../../tips/src/tip.css"><body></body><script src="../../tips/src/tip.js"></script><script src="fig.js"></script><script src="plan.js"></script>
+<script>
+head('红树蓝树碰到一起','红树我们在搬，蓝树对面在搬');
+step(150,1,'碰到之前：进攻队护红树，防守队挡蓝树');
+let M=planMap(236,170,290,1110,526);const go=(...p)=>path(M,p);
+layer('图形');
+h+=arrow(go([900,557],[775,557]),BLUE,16)+arrow(go([492,557],[578,557]),RED,16);
+h+=pic('tree_blue',...M(440,550),110)+pic('tree_red',...M(950,550),110);
+[[655,557,'守','二'],[620,440,'守','一'],[620,674,'守','三'],[1070,557,'攻','二'],[850,440,'攻','三'],[850,674,'攻','一']].forEach(([x,y,s,t])=>h+=team(...M(x,y),s,t));
+layer('文字');h+=home(M);
+step(762,2,'碰到以后：一起集火蓝树的车夫');
+M=planMap(848,481,413,500,620);
+layer('图形');
+const c=M(690,557),aim=(x,y,g=74)=>{const [a,b]=M(x,y),d=Math.hypot(c[0]-a,c[1]-b),e=1-g/d;return arrow(`M${a} ${b}L${a+(c[0]-a)*e} ${b+(c[1]-b)*e}`,BLUE,13)};
+h+=[[585,455],[585,660],[850,455],[760,665],[735,470]].map(p=>aim(...p,p[1]>600?128:74)).join('');
+h+=pic('tree_blue',...M(622,552),170)+pic('tree_red',...M(840,552),170);
+h+=ring(...c,58,RED)+man(...c,RED,'',1)+man(...M(782,557),BLUE,'',1);
+[[585,455,'守','一'],[585,660,'守','三'],[850,455,'攻','三'],[760,665,'攻','一'],[735,470,'守','二'],[926,557,'攻','二']].forEach(([x,y,s,t])=>h+=team(...M(x,y),s,t,1.2));
+layer('文字');h+=T(c[0],c[1]+98,'蓝树车夫',38,`${mid} ${fill(RED)} ${halo}`)+T(M(782,0)[0],c[1]+98,'我们车夫',38,`${mid} ${fill(BLUE)} ${halo}`);
+done(strip(1468,'他就在红树前面，他倒了红树才好走'),[620,560],[300,1330]);
+</script>
